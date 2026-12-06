@@ -9,7 +9,7 @@ class AgentConnectivityTemplate(typing.TypedDict, total=False):
     ]
     accessTypes: _list[typing.Literal["ACCESS_TYPE_UNSPECIFIED", "PUBLIC", "PRIVATE"]]
     agentCompute: typing.Literal[
-        "AGENT_COMPUTE_UNSPECIFIED", "GKE", "CLOUD_RUN", "BORG"
+        "AGENT_COMPUTE_UNSPECIFIED", "GKE", "CLOUD_RUN", "BORG", "GCE_VM"
     ]
     createTime: str
     deploymentModel: typing.Literal[
@@ -115,16 +115,25 @@ class CancelOperationRequest(typing.TypedDict, total=False): ...
 @typing.type_check_only
 class DnsPeeringConfig(typing.TypedDict, total=False):
     domain: str
+    domains: _list[str]
     targetNetwork: str
 
 @typing.type_check_only
 class EgressNetworkConfig(typing.TypedDict, total=False):
     dnsPeeringConfig: DnsPeeringConfig
     networkAttachment: str
+    tlsConfig: EgressNetworkConfigTlsConfig
     trustConfig: str
     vpcEgress: typing.Literal[
         "VPC_EGRESS_UNSPECIFIED", "ALL_TRAFFIC", "PRIVATE_RANGES_ONLY"
     ]
+
+@typing.type_check_only
+class EgressNetworkConfigTlsConfig(typing.TypedDict, total=False):
+    additionalRoots: typing.Literal[
+        "ADDITIONAL_ROOTS_UNSPECIFIED", "NO_ADDITIONAL_ROOTS", "PUBLICLY_TRUSTED_ROOTS"
+    ]
+    trustConfig: str
 
 @typing.type_check_only
 class Empty(typing.TypedDict, total=False): ...
@@ -781,7 +790,6 @@ class MulticastGroupConsumerActivation(typing.TypedDict, total=False):
     labels: dict[str, typing.Any]
     logConfig: MulticastLogConfig
     multicastConsumerAssociation: str
-    multicastGroup: str
     multicastGroupRangeActivation: str
     name: str
     resourceState: typing.Literal[
@@ -846,8 +854,18 @@ class ProducerExtension(typing.TypedDict, total=False):
     updateTime: str
 
 @typing.type_check_only
+class ProducerExtensionExtensionBehavior(typing.TypedDict, total=False):
+    requestBodyAction: typing.Literal[
+        "ACTION_UNSPECIFIED", "OBSERVER", "READONLY", "MUTATOR"
+    ]
+    responseBodyAction: typing.Literal[
+        "ACTION_UNSPECIFIED", "OBSERVER", "READONLY", "MUTATOR"
+    ]
+
+@typing.type_check_only
 class ProducerExtensionExtensionSettings(typing.TypedDict, total=False):
     authority: str
+    extensionBehavior: ProducerExtensionExtensionBehavior
     observabilityMode: bool
     service: str
     supportedEvents: _list[
@@ -1000,6 +1018,8 @@ class TrafficPortSelector(typing.TypedDict, total=False):
 class WasmPlugin(typing.TypedDict, total=False):
     createTime: str
     description: str
+    kmsKeyName: str
+    kmsKeyVersion: str
     labels: dict[str, typing.Any]
     logConfig: WasmPluginLogConfig
     mainVersionId: str

@@ -184,15 +184,20 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                     def getConnectorSecret(
                         self, *, name: str, **kwargs: typing.Any
                     ) -> GoogleCloudDiscoveryengineV1alphaGetConnectorSecretResponseHttpRequest: ...
+                    def invokeConnectorMcp(
+                        self,
+                        *,
+                        name: str,
+                        body: GoogleCloudDiscoveryengineV1alphaInvokeConnectorMcpRequest,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudDiscoveryengineV1alphaInvokeConnectorMcpResponseHttpRequest: ...
                     def mcp(
                         self,
                         *,
-                        projectsId: str,
-                        locationsId: str,
-                        collectionsId: str,
-                        contentType: str | None = ...,
-                        data: str | None = ...,
-                        extensions: dict[str, typing.Any]
+                        name: str,
+                        httpBody_contentType: str | None = ...,
+                        httpBody_data: str | None = ...,
+                        httpBody_extensions: dict[str, typing.Any]
                         | _list[dict[str, typing.Any]]
                         | None = ...,
                         **kwargs: typing.Any,
@@ -1035,7 +1040,10 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                             | None = ...,
                             languageCode: str | None = ...,
                             modelInfoView: typing.Literal[
-                                "MODEL_INFO_VIEW_UNSPECIFIED", "END_USER_WEB", "ADMIN"
+                                "MODEL_INFO_VIEW_UNSPECIFIED",
+                                "END_USER_WEB",
+                                "ADMIN",
+                                "END_USER_MOBILE",
                             ]
                             | None = ...,
                             **kwargs: typing.Any,
@@ -1112,6 +1120,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                     def getDocumentProcessingConfig(
                         self, *, name: str, **kwargs: typing.Any
                     ) -> GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigHttpRequest: ...
+                    def getIamPolicy(
+                        self,
+                        *,
+                        resource: str,
+                        options_requestedPolicyVersion: int | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> GoogleIamV1PolicyHttpRequest: ...
                     def getSiteSearchEngine(
                         self, *, name: str, **kwargs: typing.Any
                     ) -> (
@@ -1162,6 +1177,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                         body: GoogleCloudDiscoveryengineV1alphaReplacePatientFilterRequest,
                         **kwargs: typing.Any,
                     ) -> GoogleLongrunningOperationHttpRequest: ...
+                    def setIamPolicy(
+                        self,
+                        *,
+                        resource: str,
+                        body: GoogleIamV1SetIamPolicyRequest,
+                        **kwargs: typing.Any,
+                    ) -> GoogleIamV1PolicyHttpRequest: ...
                     def trainCustomModel(
                         self,
                         *,
@@ -1295,6 +1317,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                                 updateMask: str | None = ...,
                                 **kwargs: typing.Any,
                             ) -> GoogleCloudDiscoveryengineV1alphaAgentHttpRequest: ...
+                            def transferAgentOwner(
+                                self,
+                                *,
+                                name: str,
+                                body: GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest,
+                                **kwargs: typing.Any,
+                            ) -> GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponseHttpRequest: ...
                             def files(self) -> FilesResource: ...
                             def operations(self) -> OperationsResource: ...
 
@@ -1826,6 +1855,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                             updateMask: str | None = ...,
                             **kwargs: typing.Any,
                         ) -> GoogleCloudDiscoveryengineV1alphaSessionHttpRequest: ...
+                        def validateUserAuthorization(
+                            self,
+                            *,
+                            session: str,
+                            body: GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest,
+                            **kwargs: typing.Any,
+                        ) -> GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponseHttpRequest: ...
                         def alphaEvolveExperiments(
                             self,
                         ) -> AlphaEvolveExperimentsResource: ...
@@ -1844,7 +1880,10 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                             | None = ...,
                             languageCode: str | None = ...,
                             modelInfoView: typing.Literal[
-                                "MODEL_INFO_VIEW_UNSPECIFIED", "END_USER_WEB", "ADMIN"
+                                "MODEL_INFO_VIEW_UNSPECIFIED",
+                                "END_USER_WEB",
+                                "ADMIN",
+                                "END_USER_MOBILE",
                             ]
                             | None = ...,
                             **kwargs: typing.Any,
@@ -1862,6 +1901,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                             GoogleCloudDiscoveryengineV1alphaWidgetConfigHttpRequest
                         ): ...
 
+                    def checkFeaturePolicyMembers(
+                        self,
+                        *,
+                        name: str,
+                        body: GoogleCloudDiscoveryengineV1alphaCheckFeaturePolicyMembersRequest,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudDiscoveryengineV1alphaCheckFeaturePolicyMembersResponseHttpRequest: ...
                     def create(
                         self,
                         *,
@@ -1998,6 +2044,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                 def getDataConnector(
                     self, *, name: str, **kwargs: typing.Any
                 ) -> GoogleCloudDiscoveryengineV1alphaDataConnectorHttpRequest: ...
+                def getIamPolicy(
+                    self,
+                    *,
+                    resource: str,
+                    options_requestedPolicyVersion: int | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1PolicyHttpRequest: ...
                 def list(
                     self,
                     *,
@@ -2025,6 +2078,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                     updateMask: str | None = ...,
                     **kwargs: typing.Any,
                 ) -> GoogleLongrunningOperationHttpRequest: ...
+                def setIamPolicy(
+                    self,
+                    *,
+                    resource: str,
+                    body: GoogleIamV1SetIamPolicyRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1PolicyHttpRequest: ...
                 def updateDataConnector(
                     self,
                     *,
@@ -2730,7 +2790,10 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                         | None = ...,
                         languageCode: str | None = ...,
                         modelInfoView: typing.Literal[
-                            "MODEL_INFO_VIEW_UNSPECIFIED", "END_USER_WEB", "ADMIN"
+                            "MODEL_INFO_VIEW_UNSPECIFIED",
+                            "END_USER_WEB",
+                            "ADMIN",
+                            "END_USER_MOBILE",
                         ]
                         | None = ...,
                         **kwargs: typing.Any,
@@ -2805,6 +2868,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                 ) -> (
                     GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigHttpRequest
                 ): ...
+                def getIamPolicy(
+                    self,
+                    *,
+                    resource: str,
+                    options_requestedPolicyVersion: int | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1PolicyHttpRequest: ...
                 def getSiteSearchEngine(
                     self, *, name: str, **kwargs: typing.Any
                 ) -> GoogleCloudDiscoveryengineV1alphaSiteSearchEngineHttpRequest: ...
@@ -2855,6 +2925,13 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                     body: GoogleCloudDiscoveryengineV1alphaReplacePatientFilterRequest,
                     **kwargs: typing.Any,
                 ) -> GoogleLongrunningOperationHttpRequest: ...
+                def setIamPolicy(
+                    self,
+                    *,
+                    resource: str,
+                    body: GoogleIamV1SetIamPolicyRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1PolicyHttpRequest: ...
                 def updateCompletionConfig(
                     self,
                     *,
@@ -3045,6 +3122,16 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
                     body: GoogleCloudDiscoveryengineV1alphaPurgeIdentityMappingsRequest,
                     **kwargs: typing.Any,
                 ) -> GoogleLongrunningOperationHttpRequest: ...
+                def operations(self) -> OperationsResource: ...
+
+            @typing.type_check_only
+            class KnowledgeSpacesResource(googleapiclient.discovery.Resource):
+                @typing.type_check_only
+                class OperationsResource(googleapiclient.discovery.Resource):
+                    def get(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleLongrunningOperationHttpRequest: ...
+
                 def operations(self) -> OperationsResource: ...
 
             @typing.type_check_only
@@ -3550,6 +3637,7 @@ class DiscoveryEngineResource(googleapiclient.discovery.Resource):
             def evaluations(self) -> EvaluationsResource: ...
             def groundingConfigs(self) -> GroundingConfigsResource: ...
             def identityMappingStores(self) -> IdentityMappingStoresResource: ...
+            def knowledgeSpaces(self) -> KnowledgeSpacesResource: ...
             def licenseConfigs(self) -> LicenseConfigsResource: ...
             def notebooks(self) -> NotebooksResource: ...
             def operations(self) -> OperationsResource: ...
@@ -3791,6 +3879,16 @@ class GoogleCloudDiscoveryengineV1alphaCannedQueryHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudDiscoveryengineV1alphaCannedQuery: ...
+
+@typing.type_check_only
+class GoogleCloudDiscoveryengineV1alphaCheckFeaturePolicyMembersResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudDiscoveryengineV1alphaCheckFeaturePolicyMembersResponse: ...
 
 @typing.type_check_only
 class GoogleCloudDiscoveryengineV1alphaCheckGroundingResponseHttpRequest(
@@ -4061,6 +4159,16 @@ class GoogleCloudDiscoveryengineV1alphaImportAgentFileResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudDiscoveryengineV1alphaImportAgentFileResponse: ...
+
+@typing.type_check_only
+class GoogleCloudDiscoveryengineV1alphaInvokeConnectorMcpResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudDiscoveryengineV1alphaInvokeConnectorMcpResponse: ...
 
 @typing.type_check_only
 class GoogleCloudDiscoveryengineV1alphaLicenseConfigHttpRequest(
@@ -4575,6 +4683,16 @@ class GoogleCloudDiscoveryengineV1alphaTargetSiteHttpRequest(
     ) -> GoogleCloudDiscoveryengineV1alphaTargetSite: ...
 
 @typing.type_check_only
+class GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponse: ...
+
+@typing.type_check_only
 class GoogleCloudDiscoveryengineV1alphaUserEventHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -4593,6 +4711,16 @@ class GoogleCloudDiscoveryengineV1alphaUserStoreHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudDiscoveryengineV1alphaUserStore: ...
+
+@typing.type_check_only
+class GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponse: ...
 
 @typing.type_check_only
 class GoogleCloudDiscoveryengineV1alphaWidgetConfigHttpRequest(

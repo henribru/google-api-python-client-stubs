@@ -18,6 +18,7 @@ class ListPlaceActionTypeMetadataResponse(typing.TypedDict, total=False):
 @typing.type_check_only
 class PlaceActionLink(typing.TypedDict, total=False):
     createTime: str
+    isDisabled: bool
     isEditable: bool
     isPreferred: bool
     name: str

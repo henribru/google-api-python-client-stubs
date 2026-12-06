@@ -209,11 +209,6 @@ class ConsumerQuotaLimit(typing.TypedDict, total=False):
     name: str
     quotaBuckets: _list[QuotaBucket]
     supportedLocations: _list[str]
-    trafficSource: typing.Literal[
-        "TRAFFIC_SOURCE_UNSPECIFIED",
-        "TRAFFIC_SOURCE_NONAGENTIC",
-        "TRAFFIC_SOURCE_AGENTIC",
-    ]
     unit: str
 
 @typing.type_check_only
@@ -324,9 +319,7 @@ class EnableFailure(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class EnableRule(typing.TypedDict, total=False):
-    enableType: typing.Literal[
-        "ENABLE_TYPE_UNSPECIFIED", "CLIENT", "RESOURCE", "V1_COMPATIBLE"
-    ]
+    catalogs: _list[str]
     services: _list[str]
     values: _list[str]
 
@@ -583,6 +576,7 @@ class GoogleApiServiceusageV2betaConsumerPolicy(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class GoogleApiServiceusageV2betaEnableRule(typing.TypedDict, total=False):
+    catalogs: _list[str]
     services: _list[str]
 
 @typing.type_check_only

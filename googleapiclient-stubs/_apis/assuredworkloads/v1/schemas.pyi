@@ -13,26 +13,16 @@ class GoogleCloudAssuredworkloadsV1AcknowledgeViolationRequest(
     ]
     comment: str
     nonCompliantOrgPolicy: str
+    view: typing.Literal[
+        "VIOLATION_VIEW_UNSPECIFIED",
+        "VIOLATION_VIEW_ASSURED_WORKLOADS",
+        "VIOLATION_VIEW_DATA_BOUNDARY",
+    ]
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1AcknowledgeViolationResponse(
     typing.TypedDict, total=False
 ): ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponse(
-    typing.TypedDict, total=False
-):
-    aggregatedComplianceReports: _list[
-        GoogleCloudAssuredworkloadsV1AggregatedComplianceReport
-    ]
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1AggregatedComplianceReport(
-    typing.TypedDict, total=False
-):
-    controlAssessmentDetails: GoogleCloudAssuredworkloadsV1ControlAssessmentDetails
-    reportTime: str
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse(
@@ -62,84 +52,10 @@ class GoogleCloudAssuredworkloadsV1ApplyWorkloadUpdateResponse(
     appliedUpdate: GoogleCloudAssuredworkloadsV1WorkloadUpdate
 
 @typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ArchiveResourceEventsRequest(
-    typing.TypedDict, total=False
-):
-    archiveTime: str
-    batchSize: int
-    eventCutoffTime: str
-    maxEventsMove: int
-    organizationId: str
-    region: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ArchiveResourceEventsResponse(
-    typing.TypedDict, total=False
-):
-    movedEventsCount: int
-
-@typing.type_check_only
 class GoogleCloudAssuredworkloadsV1AssetMoveAnalysis(typing.TypedDict, total=False):
     analysisGroups: _list[GoogleCloudAssuredworkloadsV1MoveAnalysisGroup]
     asset: str
     assetType: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1CELExpression(typing.TypedDict, total=False):
-    expression: str
-    resourceTypesValues: GoogleCloudAssuredworkloadsV1StringList
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1CloudControlAssessmentDetails(
-    typing.TypedDict, total=False
-):
-    evaluationState: typing.Literal[
-        "EVALUATION_STATE_UNSPECIFIED",
-        "EVALUATION_STATE_PASSED",
-        "EVALUATION_STATE_FAILED",
-        "EVALUATION_STATE_NOT_ASSESSED",
-    ]
-    findingsCount: int
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1CloudControlReport(typing.TypedDict, total=False):
-    categories: _list[str]
-    cloudControl: str
-    cloudControlAssessmentDetails: (
-        GoogleCloudAssuredworkloadsV1CloudControlAssessmentDetails
-    )
-    cloudControlDeployment: str
-    cloudControlType: typing.Literal["TYPE_UNSPECIFIED", "CUSTOM", "BUILT_IN"]
-    description: str
-    displayName: str
-    enforcementMode: typing.Literal[
-        "ENFORCEMENT_MODE_UNSPECIFIED", "PREVENTIVE", "DETECTIVE", "AUDIT"
-    ]
-    findingCategory: str
-    findingSeverity: typing.Literal[
-        "SEVERITY_UNSPECIFIED", "CRITICAL", "HIGH", "MEDIUM", "LOW"
-    ]
-    frameworkMajorRevisionIds: _list[str]
-    majorRevisionId: str
-    manualCloudControlAssessmentDetails: (
-        GoogleCloudAssuredworkloadsV1ManualCloudControlAssessmentDetails
-    )
-    minorRevisionId: str
-    rules: _list[GoogleCloudAssuredworkloadsV1Rule]
-    similarControls: _list[GoogleCloudAssuredworkloadsV1SimilarControls]
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ControlAssessmentDetails(
-    typing.TypedDict, total=False
-):
-    assessedPassingControlIds: _list[str]
-    assessedPassingControls: int
-    failingControlIds: _list[str]
-    failingControls: int
-    notAssessedControlIds: _list[str]
-    notAssessedControls: int
-    passingControlIds: _list[str]
-    passingControls: int
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1CreateWorkloadOperationMetadata(
@@ -198,85 +114,6 @@ class GoogleCloudAssuredworkloadsV1CreateWorkloadOperationMetadata(
     parent: str
 
 @typing.type_check_only
-class GoogleCloudAssuredworkloadsV1DbControlComplianceSummary(
-    typing.TypedDict, total=False
-):
-    cloudControlReports: _list[GoogleCloudAssuredworkloadsV1CloudControlReport]
-    complianceFrameworks: _list[str]
-    control: str
-    controlResponsibilityType: typing.Literal[
-        "REGULATORY_CONTROL_RESPONSIBILITY_TYPE_UNSPECIFIED",
-        "GOOGLE",
-        "CUSTOMER",
-        "SHARED",
-    ]
-    description: str
-    displayName: str
-    isFakeControl: bool
-    name: str
-    overallEvaluationState: typing.Literal[
-        "EVALUATION_STATE_UNSPECIFIED",
-        "EVALUATION_STATE_PASSED",
-        "EVALUATION_STATE_FAILED",
-        "EVALUATION_STATE_NOT_ASSESSED",
-    ]
-    similarControls: _list[GoogleCloudAssuredworkloadsV1SimilarControls]
-    totalFindingsCount: int
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1DbFindingSummary(typing.TypedDict, total=False):
-    findingCategory: str
-    findingClass: typing.Literal[
-        "FINDING_CLASS_UNSPECIFIED",
-        "THREAT",
-        "VULNERABILITY",
-        "MISCONFIGURATION",
-        "OBSERVATION",
-        "SCC_ERROR",
-        "POSTURE_VIOLATION",
-        "TOXIC_COMBINATION",
-        "SENSITIVE_DATA_RISK",
-        "CHOKEPOINT",
-    ]
-    findingCount: str
-    name: str
-    organizationPolicyFindingCount: str
-    relatedFrameworks: _list[str]
-    resourceFindingCount: str
-    severity: typing.Literal[
-        "SEVERITY_UNSPECIFIED", "CRITICAL", "HIGH", "MEDIUM", "LOW"
-    ]
-    updateTime: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1DbFrameworkComplianceSummary(
-    typing.TypedDict, total=False
-):
-    controlAssessmentDetails: GoogleCloudAssuredworkloadsV1ControlAssessmentDetails
-    controlsPassingTrend: GoogleCloudAssuredworkloadsV1Trend
-    findingCount: str
-    framework: str
-    frameworkCategories: _list[
-        typing.Literal[
-            "FRAMEWORK_CATEGORY_UNSPECIFIED",
-            "INDUSTRY_DEFINED_STANDARD",
-            "ASSURED_WORKLOADS",
-            "DATA_SECURITY",
-            "GOOGLE_BEST_PRACTICES",
-            "CUSTOM_FRAMEWORK",
-        ]
-    ]
-    frameworkDisplayName: str
-    frameworkType: typing.Literal["FRAMEWORK_TYPE_UNSPECIFIED", "BUILT_IN", "CUSTOM"]
-    majorRevisionId: str
-    minorRevisionId: str
-    name: str
-    supportedCloudProviders: _list[
-        typing.Literal["CLOUD_PROVIDER_UNSPECIFIED", "AWS", "AZURE", "GCP"]
-    ]
-    targetResourceDetails: _list[GoogleCloudAssuredworkloadsV1TargetResourceDetails]
-
-@typing.type_check_only
 class GoogleCloudAssuredworkloadsV1EnableComplianceUpdatesResponse(
     typing.TypedDict, total=False
 ): ...
@@ -285,59 +122,6 @@ class GoogleCloudAssuredworkloadsV1EnableComplianceUpdatesResponse(
 class GoogleCloudAssuredworkloadsV1EnableResourceMonitoringResponse(
     typing.TypedDict, total=False
 ): ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponse(
-    typing.TypedDict, total=False
-):
-    controlAssessmentDetails: GoogleCloudAssuredworkloadsV1ControlAssessmentDetails
-    framework: str
-    frameworkCategories: _list[
-        typing.Literal[
-            "FRAMEWORK_CATEGORY_UNSPECIFIED",
-            "INDUSTRY_DEFINED_STANDARD",
-            "ASSURED_WORKLOADS",
-            "DATA_SECURITY",
-            "GOOGLE_BEST_PRACTICES",
-            "CUSTOM_FRAMEWORK",
-        ]
-    ]
-    frameworkDescription: str
-    frameworkDisplayName: str
-    frameworkType: typing.Literal["FRAMEWORK_TYPE_UNSPECIFIED", "BUILT_IN", "CUSTOM"]
-    majorRevisionId: str
-    minorRevisionId: str
-    name: str
-    supportedCloudProviders: _list[
-        typing.Literal["CLOUD_PROVIDER_UNSPECIFIED", "AWS", "AZURE", "GCP"]
-    ]
-    targetResourceDetails: _list[GoogleCloudAssuredworkloadsV1TargetResourceDetails]
-    updateTime: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse(
-    typing.TypedDict, total=False
-):
-    dbControlComplianceSummaries: _list[
-        GoogleCloudAssuredworkloadsV1DbControlComplianceSummary
-    ]
-    nextPageToken: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse(
-    typing.TypedDict, total=False
-):
-    dbFindingSummaries: _list[GoogleCloudAssuredworkloadsV1DbFindingSummary]
-    nextPageToken: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse(
-    typing.TypedDict, total=False
-):
-    dbFrameworkComplianceSummaries: _list[
-        GoogleCloudAssuredworkloadsV1DbFrameworkComplianceSummary
-    ]
-    nextPageToken: str
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1ListViolationsResponse(
@@ -358,12 +142,6 @@ class GoogleCloudAssuredworkloadsV1ListWorkloadUpdatesResponse(
 class GoogleCloudAssuredworkloadsV1ListWorkloadsResponse(typing.TypedDict, total=False):
     nextPageToken: str
     workloads: _list[GoogleCloudAssuredworkloadsV1Workload]
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ManualCloudControlAssessmentDetails(
-    typing.TypedDict, total=False
-):
-    manualCloudControlGuide: _list[str]
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1MoveAnalysisGroup(typing.TypedDict, total=False):
@@ -432,60 +210,6 @@ class GoogleCloudAssuredworkloadsV1RestrictAllowedResourcesResponse(
 ): ...
 
 @typing.type_check_only
-class GoogleCloudAssuredworkloadsV1RevertArchivedResourceEventsRequest(
-    typing.TypedDict, total=False
-):
-    archiveEndTime: str
-    archiveStartTime: str
-    batchSize: int
-    maxEventsMove: int
-    organizationId: str
-    region: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1RevertArchivedResourceEventsResponse(
-    typing.TypedDict, total=False
-):
-    movedEventsCount: int
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1Rule(typing.TypedDict, total=False):
-    celExpression: GoogleCloudAssuredworkloadsV1CELExpression
-    description: str
-    ruleActionTypes: _list[
-        typing.Literal[
-            "RULE_ACTION_TYPE_UNSPECIFIED",
-            "RULE_ACTION_TYPE_PREVENTIVE",
-            "RULE_ACTION_TYPE_DETECTIVE",
-            "RULE_ACTION_TYPE_AUDIT",
-        ]
-    ]
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1SimilarControls(typing.TypedDict, total=False):
-    controlId: str
-    framework: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1StringList(typing.TypedDict, total=False):
-    values: _list[str]
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1TargetResourceDetails(typing.TypedDict, total=False):
-    createTime: str
-    frameworkDeployment: str
-    majorRevisionId: str
-    minorRevisionId: str
-    targetResource: str
-    targetResourceDisplayName: str
-    updateTime: str
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1Trend(typing.TypedDict, total=False):
-    duration: str
-    valuePercent: float
-
-@typing.type_check_only
 class GoogleCloudAssuredworkloadsV1UpdateDetails(typing.TypedDict, total=False):
     orgPolicyUpdate: GoogleCloudAssuredworkloadsV1OrgPolicyUpdate
 
@@ -493,10 +217,12 @@ class GoogleCloudAssuredworkloadsV1UpdateDetails(typing.TypedDict, total=False):
 class GoogleCloudAssuredworkloadsV1Violation(typing.TypedDict, total=False):
     acknowledged: bool
     acknowledgementTime: str
+    affectedFrameworks: _list[str]
     associatedOrgPolicyViolationId: str
     auditLogLink: str
     beginTime: str
     category: str
+    childResourceViolationCount: int
     description: str
     exceptionAuditLogLink: str
     exceptionContexts: _list[GoogleCloudAssuredworkloadsV1ViolationExceptionContext]
@@ -505,6 +231,7 @@ class GoogleCloudAssuredworkloadsV1Violation(typing.TypedDict, total=False):
     orgPolicyConstraint: str
     parentProjectNumber: str
     remediation: GoogleCloudAssuredworkloadsV1ViolationRemediation
+    remediationMarkdown: str
     resolveTime: str
     resourceName: str
     resourceType: str

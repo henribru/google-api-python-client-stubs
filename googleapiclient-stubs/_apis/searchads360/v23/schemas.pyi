@@ -290,16 +290,6 @@ class GoogleAdsSearchads360V23Common_GoalSetting_RetentionGoal(
     )
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common_LineupAttributeMetadata_SampleChannel(
-    typing.TypedDict, total=False
-):
-    displayName: str
-    youtubeChannel: GoogleAdsSearchads360V23Common__YouTubeChannelInfo
-    youtubeChannelMetadata: (
-        GoogleAdsSearchads360V23Common__YouTubeChannelAttributeMetadata
-    )
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common_PolicyTopicConstraint_CountryConstraint(
     typing.TypedDict, total=False
 ):
@@ -527,15 +517,6 @@ class GoogleAdsSearchads360V23Common__AdVideoAssetLinkFeatureControl(
     allowYoutubeComments: bool
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__AdditionalApplicationInfo(
-    typing.TypedDict, total=False
-):
-    applicationId: str
-    applicationInstance: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "DEVELOPMENT_AND_TESTING", "PRODUCTION"
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__AddressInfo(typing.TypedDict, total=False):
     cityName: str
     countryCode: str
@@ -717,92 +698,6 @@ class GoogleAdsSearchads360V23Common__AudienceInfo(typing.TypedDict, total=False
     audience: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__AudienceInsightsAttribute(
-    typing.TypedDict, total=False
-):
-    ageRange: GoogleAdsSearchads360V23Common__AgeRangeInfo
-    category: GoogleAdsSearchads360V23Common__AudienceInsightsCategory
-    device: GoogleAdsSearchads360V23Common__DeviceInfo
-    entity: GoogleAdsSearchads360V23Common__AudienceInsightsEntity
-    gender: GoogleAdsSearchads360V23Common__GenderInfo
-    incomeRange: GoogleAdsSearchads360V23Common__IncomeRangeInfo
-    lineup: GoogleAdsSearchads360V23Common__AudienceInsightsLineup
-    location: GoogleAdsSearchads360V23Common__LocationInfo
-    parentalStatus: GoogleAdsSearchads360V23Common__ParentalStatusInfo
-    userInterest: GoogleAdsSearchads360V23Common__UserInterestInfo
-    userList: GoogleAdsSearchads360V23Common__UserListInfo
-    youtubeChannel: GoogleAdsSearchads360V23Common__YouTubeChannelInfo
-    youtubeVideo: GoogleAdsSearchads360V23Common__YouTubeVideoInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    attribute: GoogleAdsSearchads360V23Common__AudienceInsightsAttribute
-    dimension: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "CATEGORY",
-        "KNOWLEDGE_GRAPH",
-        "GEO_TARGET_COUNTRY",
-        "SUB_COUNTRY_LOCATION",
-        "YOUTUBE_CHANNEL",
-        "AFFINITY_USER_INTEREST",
-        "IN_MARKET_USER_INTEREST",
-        "PARENTAL_STATUS",
-        "INCOME_RANGE",
-        "AGE_RANGE",
-        "GENDER",
-        "YOUTUBE_VIDEO",
-        "DEVICE",
-        "YOUTUBE_LINEUP",
-        "USER_LIST",
-        "LIFE_EVENT_USER_INTEREST",
-    ]
-    displayInfo: str
-    displayName: str
-    knowledgeGraphAttributeMetadata: (
-        GoogleAdsSearchads360V23Common__KnowledgeGraphAttributeMetadata
-    )
-    lineupAttributeMetadata: GoogleAdsSearchads360V23Common__LineupAttributeMetadata
-    locationAttributeMetadata: GoogleAdsSearchads360V23Common__LocationAttributeMetadata
-    potentialYoutubeReach: str
-    subscriberShare: float
-    userInterestAttributeMetadata: (
-        GoogleAdsSearchads360V23Common__UserInterestAttributeMetadata
-    )
-    userListAttributeMetadata: GoogleAdsSearchads360V23Common__UserListAttributeMetadata
-    viewerShare: float
-    youtubeChannelMetadata: (
-        GoogleAdsSearchads360V23Common__YouTubeChannelAttributeMetadata
-    )
-    youtubeVideoMetadata: GoogleAdsSearchads360V23Common__YouTubeVideoAttributeMetadata
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadataGroup(
-    typing.TypedDict, total=False
-):
-    attributes: _list[GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__AudienceInsightsCategory(
-    typing.TypedDict, total=False
-):
-    categoryId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__AudienceInsightsEntity(
-    typing.TypedDict, total=False
-):
-    knowledgeGraphMachineId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__AudienceInsightsLineup(
-    typing.TypedDict, total=False
-):
-    lineupId: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__AudienceSegment(typing.TypedDict, total=False):
     customAudience: GoogleAdsSearchads360V23Common__CustomAudienceSegment
     detailedDemographic: GoogleAdsSearchads360V23Common__DetailedDemographicSegment
@@ -955,21 +850,6 @@ class GoogleAdsSearchads360V23Common__CallAsset(typing.TypedDict, total=False):
     phoneNumber: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__CallFeedItem(typing.TypedDict, total=False):
-    callConversionAction: str
-    callConversionReportingState: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "DISABLED",
-        "USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION",
-        "USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION",
-    ]
-    callConversionTrackingDisabled: bool
-    callTrackingEnabled: bool
-    countryCode: str
-    phoneNumber: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__CallToActionAsset(typing.TypedDict, total=False):
     callToAction: typing.Literal[
         "UNSPECIFIED",
@@ -999,10 +879,6 @@ class GoogleAdsSearchads360V23Common__CalloutAsset(typing.TypedDict, total=False
     calloutText: str
     endDate: str
     startDate: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__CalloutFeedItem(typing.TypedDict, total=False):
-    calloutText: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__CampaignThirdPartyBrandLiftIntegrationPartner(
@@ -1120,11 +996,6 @@ class GoogleAdsSearchads360V23Common__CombinedAudienceInfo(
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__Commission(typing.TypedDict, total=False):
     commissionRateMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__ConceptGroup(typing.TypedDict, total=False):
-    name: str
-    type: typing.Literal["UNSPECIFIED", "UNKNOWN", "BRAND", "OTHER_BRANDS", "NON_BRAND"]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__Consent(typing.TypedDict, total=False):
@@ -1671,16 +1542,6 @@ class GoogleAdsSearchads360V23Common__DynamicTravelAsset(typing.TypedDict, total
 class GoogleAdsSearchads360V23Common__EnhancedCpc(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__EventAttribute(typing.TypedDict, total=False):
-    event: str
-    eventDateTime: str
-    itemAttribute: _list[GoogleAdsSearchads360V23Common__EventItemAttribute]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__EventItemAttribute(typing.TypedDict, total=False):
-    itemId: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__ExclusionSegment(typing.TypedDict, total=False):
     userList: GoogleAdsSearchads360V23Common__UserListSegment
 
@@ -1762,13 +1623,6 @@ class GoogleAdsSearchads360V23Common__GenderInfo(typing.TypedDict, total=False):
 class GoogleAdsSearchads360V23Common__GeoPointInfo(typing.TypedDict, total=False):
     latitudeInMicroDegrees: int
     longitudeInMicroDegrees: int
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__HistoricalMetricsOptions(
-    typing.TypedDict, total=False
-):
-    includeAverageCpc: bool
-    yearMonthRange: GoogleAdsSearchads360V23Common__YearMonthRange
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__HotelAdInfo(typing.TypedDict, total=False): ...
@@ -1950,26 +1804,9 @@ class GoogleAdsSearchads360V23Common__IpBlockInfo(typing.TypedDict, total=False)
     ipAddress: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__ItemAttribute(typing.TypedDict, total=False):
-    countryCode: str
-    itemId: str
-    languageCode: str
-    merchantId: str
-    quantity: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__Keyword(typing.TypedDict, total=False):
     adGroupCriterion: str
     info: GoogleAdsSearchads360V23Common__KeywordInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__KeywordAnnotations(typing.TypedDict, total=False):
-    concepts: _list[GoogleAdsSearchads360V23Common__KeywordConcept]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__KeywordConcept(typing.TypedDict, total=False):
-    conceptGroup: GoogleAdsSearchads360V23Common__ConceptGroup
-    name: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__KeywordInfo(typing.TypedDict, total=False):
@@ -1977,55 +1814,9 @@ class GoogleAdsSearchads360V23Common__KeywordInfo(typing.TypedDict, total=False)
     text: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__KeywordPlanAggregateMetricResults(
-    typing.TypedDict, total=False
-):
-    deviceSearches: _list[GoogleAdsSearchads360V23Common__KeywordPlanDeviceSearches]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__KeywordPlanAggregateMetrics(
-    typing.TypedDict, total=False
-):
-    aggregateMetricTypes: _list[typing.Literal["UNSPECIFIED", "UNKNOWN", "DEVICE"]]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__KeywordPlanDeviceSearches(
-    typing.TypedDict, total=False
-):
-    device: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "MOBILE", "TABLET", "DESKTOP", "CONNECTED_TV", "OTHER"
-    ]
-    searchCount: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__KeywordPlanHistoricalMetrics(
-    typing.TypedDict, total=False
-):
-    averageCpcMicros: str
-    avgMonthlySearches: str
-    competition: typing.Literal["UNSPECIFIED", "UNKNOWN", "LOW", "MEDIUM", "HIGH"]
-    competitionIndex: str
-    highTopOfPageBidMicros: str
-    lowTopOfPageBidMicros: str
-    monthlySearchVolumes: _list[GoogleAdsSearchads360V23Common__MonthlySearchVolume]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__KeywordThemeInfo(typing.TypedDict, total=False):
     freeFormKeywordTheme: str
     keywordThemeConstant: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__KnowledgeGraphAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    entityCapabilities: _list[
-        typing.Literal[
-            "UNSPECIFIED", "UNKNOWN", "CONTENT_TRENDING_INSIGHTS", "CREATOR_ATTRIBUTE"
-        ]
-    ]
-    relatedCategories: _list[
-        GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata
-    ]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__LanguageInfo(typing.TypedDict, total=False):
@@ -2271,18 +2062,6 @@ class GoogleAdsSearchads360V23Common__LifecycleGoalValueSettings(
     value: float
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__LineupAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    channelCountLowerBound: str
-    channelCountUpperBound: str
-    inventoryCountry: GoogleAdsSearchads360V23Common__LocationInfo
-    medianMonthlyInventory: str
-    sampleChannels: _list[
-        GoogleAdsSearchads360V23Common_LineupAttributeMetadata_SampleChannel
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__ListingDimensionInfo(
     typing.TypedDict, total=False
 ):
@@ -2359,12 +2138,6 @@ class GoogleAdsSearchads360V23Common__LocationAsset(typing.TypedDict, total=Fals
         "UNSPECIFIED", "UNKNOWN", "BUSINESS_OWNER", "AFFILIATE"
     ]
     placeId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__LocationAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    countryLocation: GoogleAdsSearchads360V23Common__LocationInfo
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__LocationGroupInfo(typing.TypedDict, total=False):
@@ -2629,29 +2402,6 @@ class GoogleAdsSearchads360V23Common__MobileDeviceInfo(typing.TypedDict, total=F
 class GoogleAdsSearchads360V23Common__Money(typing.TypedDict, total=False):
     amountMicros: str
     currencyCode: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__MonthlySearchVolume(
-    typing.TypedDict, total=False
-):
-    month: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "JANUARY",
-        "FEBRUARY",
-        "MARCH",
-        "APRIL",
-        "MAY",
-        "JUNE",
-        "JULY",
-        "AUGUST",
-        "SEPTEMBER",
-        "OCTOBER",
-        "NOVEMBER",
-        "DECEMBER",
-    ]
-    monthlySearches: str
-    year: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__NegativeKeywordListInfo(
@@ -3268,6 +3018,8 @@ class GoogleAdsSearchads360V23Common__Segments(typing.TypedDict, total=False):
     verticalAdsListingCity: str
     verticalAdsListingCountry: str
     verticalAdsListingRegion: str
+    verticalAdsListingUserRating: str
+    verticalAdsListingVenue: str
     verticalAdsPartnerAccount: str
     verticalAdsVertical: typing.Literal[
         "UNSPECIFIED",
@@ -3287,10 +3039,6 @@ class GoogleAdsSearchads360V23Common__ShoppingComparisonListingAdInfo(
     typing.TypedDict, total=False
 ):
     headline: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__ShoppingLoyalty(typing.TypedDict, total=False):
-    loyaltyTier: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__ShoppingProductAdInfo(
@@ -3318,26 +3066,11 @@ class GoogleAdsSearchads360V23Common__SitelinkAsset(typing.TypedDict, total=Fals
     startDate: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__SitelinkFeedItem(typing.TypedDict, total=False):
-    finalMobileUrls: _list[str]
-    finalUrlSuffix: str
-    finalUrls: _list[str]
-    line1: str
-    line2: str
-    linkText: str
-    trackingUrlTemplate: str
-    urlCustomParameters: _list[GoogleAdsSearchads360V23Common__CustomParameter]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__SmartCampaignAdInfo(
     typing.TypedDict, total=False
 ):
     descriptions: _list[GoogleAdsSearchads360V23Common__AdTextAsset]
     headlines: _list[GoogleAdsSearchads360V23Common__AdTextAsset]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__StoreAttribute(typing.TypedDict, total=False):
-    storeCode: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__StoreSalesMetadata(typing.TypedDict, total=False):
@@ -3558,19 +3291,6 @@ class GoogleAdsSearchads360V23Common__TopicInfo(typing.TypedDict, total=False):
     topicConstant: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__TransactionAttribute(
-    typing.TypedDict, total=False
-):
-    conversionAction: str
-    currencyCode: str
-    customValue: str
-    itemAttribute: GoogleAdsSearchads360V23Common__ItemAttribute
-    orderId: str
-    storeAttribute: GoogleAdsSearchads360V23Common__StoreAttribute
-    transactionAmountMicros: float
-    transactionDateTime: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__TravelAdInfo(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
@@ -3648,26 +3368,6 @@ class GoogleAdsSearchads360V23Common__UrlCollection(typing.TypedDict, total=Fals
     urlCollectionId: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__UserAttribute(typing.TypedDict, total=False):
-    acquisitionDateTime: str
-    averagePurchaseCount: int
-    averagePurchaseValueMicros: str
-    eventAttribute: _list[GoogleAdsSearchads360V23Common__EventAttribute]
-    firstPurchaseDateTime: str
-    lastPurchaseDateTime: str
-    lifecycleStage: str
-    lifetimeValueBucket: int
-    lifetimeValueMicros: str
-    shoppingLoyalty: GoogleAdsSearchads360V23Common__ShoppingLoyalty
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__UserData(typing.TypedDict, total=False):
-    consent: GoogleAdsSearchads360V23Common__Consent
-    transactionAttribute: GoogleAdsSearchads360V23Common__TransactionAttribute
-    userAttribute: GoogleAdsSearchads360V23Common__UserAttribute
-    userIdentifiers: _list[GoogleAdsSearchads360V23Common__UserIdentifier]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__UserIdentifier(typing.TypedDict, total=False):
     addressInfo: GoogleAdsSearchads360V23Common__OfflineUserAddressInfo
     hashedEmail: str
@@ -3677,12 +3377,6 @@ class GoogleAdsSearchads360V23Common__UserIdentifier(typing.TypedDict, total=Fal
     userIdentifierSource: typing.Literal[
         "UNSPECIFIED", "UNKNOWN", "FIRST_PARTY", "THIRD_PARTY"
     ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__UserInterestAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    userInterestDescription: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__UserInterestInfo(typing.TypedDict, total=False):
@@ -3698,22 +3392,6 @@ class GoogleAdsSearchads360V23Common__UserInterestSegment(
 class GoogleAdsSearchads360V23Common__UserListActionInfo(typing.TypedDict, total=False):
     conversionAction: str
     remarketingAction: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__UserListAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    userListType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "REMARKETING",
-        "LOGICAL",
-        "EXTERNAL_REMARKETING",
-        "RULE_BASED",
-        "SIMILAR",
-        "CRM_BASED",
-        "LOOKALIKE",
-    ]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__UserListDateRuleItemInfo(
@@ -3867,53 +3545,8 @@ class GoogleAdsSearchads360V23Common__WhatsappBusinessMessageInfo(
     phoneNumber: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Common__YearMonth(typing.TypedDict, total=False):
-    month: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "JANUARY",
-        "FEBRUARY",
-        "MARCH",
-        "APRIL",
-        "MAY",
-        "JUNE",
-        "JULY",
-        "AUGUST",
-        "SEPTEMBER",
-        "OCTOBER",
-        "NOVEMBER",
-        "DECEMBER",
-    ]
-    year: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__YearMonthRange(typing.TypedDict, total=False):
-    end: GoogleAdsSearchads360V23Common__YearMonth
-    start: GoogleAdsSearchads360V23Common__YearMonth
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__YouTubeChannelAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    subscriberCount: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Common__YouTubeChannelInfo(typing.TypedDict, total=False):
     channelId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Common__YouTubeVideoAttributeMetadata(
-    typing.TypedDict, total=False
-):
-    commentsCount: str
-    likesCount: str
-    publishDate: str
-    thumbnailUrl: str
-    videoProperties: _list[
-        typing.Literal["UNSPECIFIED", "UNKNOWN", "LIVE_STREAM", "SHORTS"]
-    ]
-    videoUrl: str
-    viewsCount: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Common__YouTubeVideoInfo(typing.TypedDict, total=False):
@@ -4615,6 +4248,11 @@ class GoogleAdsSearchads360V23Errors__ErrorCode(typing.TypedDict, total=False):
         "CANNOT_REMOVE_ASSOCIATED_STRATEGY",
         "BIDDING_STRATEGY_NOT_SUPPORTED",
         "INCOMPATIBLE_BIDDING_STRATEGY_AND_BIDDING_STRATEGY_GOAL_TYPE",
+        "CANNOT_ATTACH_BIDDING_STRATEGY_TO_NON_PORTFOLIO_GROUP",
+        "DIFFERENT_AUCTION_TIME_BIDDING_STATUS_IN_PORTFOLIO_GROUP",
+        "DIFFERENT_BIDDING_STRATEGY_TYPE_IN_PORTFOLIO_GROUP",
+        "DIFFERENT_CURRENCY_IN_PORTFOLIO_GROUP",
+        "CANNOT_ATTACH_PORTFOLIO_GROUP_TO_PORTFOLIO_GROUP",
     ]
     billingSetupError: typing.Literal[
         "UNSPECIFIED",
@@ -7577,135 +7215,6 @@ class GoogleAdsSearchads360V23Resources_ExperimentArm_AssetGroupInfo(
     ]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Resources_Invoice_AccountBudgetSummary(
-    typing.TypedDict, total=False
-):
-    accountBudget: str
-    accountBudgetName: str
-    billableActivityDateRange: GoogleAdsSearchads360V23Common__DateRange
-    billedAmountMicros: str
-    campaignSummaries: _list[GoogleAdsSearchads360V23Resources_Invoice_CampaignSummary]
-    customer: str
-    customerDescriptiveName: str
-    invalidActivityAmountMicros: str
-    invalidActivitySummaries: _list[
-        GoogleAdsSearchads360V23Resources_Invoice_InvalidActivitySummary
-    ]
-    overdeliveryAmountMicros: str
-    purchaseOrderNumber: str
-    servedAmountMicros: str
-    subtotalAmountMicros: str
-    taxAmountMicros: str
-    totalAmountMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Resources_Invoice_AccountSummary(
-    typing.TypedDict, total=False
-):
-    adjustmentSummaries: _list[
-        GoogleAdsSearchads360V23Resources_Invoice_AdjustmentSummary
-    ]
-    billingCorrectionSubtotalAmountMicros: str
-    billingCorrectionTaxAmountMicros: str
-    billingCorrectionTotalAmountMicros: str
-    couponAdjustmentSubtotalAmountMicros: str
-    couponAdjustmentTaxAmountMicros: str
-    couponAdjustmentTotalAmountMicros: str
-    customer: str
-    excessCreditAdjustmentSubtotalAmountMicros: str
-    excessCreditAdjustmentTaxAmountMicros: str
-    excessCreditAdjustmentTotalAmountMicros: str
-    exportChargeSubtotalAmountMicros: str
-    exportChargeTaxAmountMicros: str
-    exportChargeTotalAmountMicros: str
-    regulatoryCostSummaries: _list[
-        GoogleAdsSearchads360V23Resources_Invoice_RegulatoryCostSummary
-    ]
-    regulatoryCostsSubtotalAmountMicros: str
-    regulatoryCostsTaxAmountMicros: str
-    regulatoryCostsTotalAmountMicros: str
-    subtotalAmountMicros: str
-    taxAmountMicros: str
-    totalAmountMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Resources_Invoice_AdjustmentSummary(
-    typing.TypedDict, total=False
-):
-    adjustmentDescription: str
-    amountMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Resources_Invoice_CampaignSummary(
-    typing.TypedDict, total=False
-):
-    amountMicros: str
-    campaignDescription: str
-    quantity: str
-    unitOfMeasure: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "CLICKS",
-        "IMPRESSIONS",
-        "ACQUISITIONS",
-        "PHONE_CALLS",
-        "VIDEO_PLAYS",
-        "DAYS",
-        "AUDIO_PLAYS",
-        "ENGAGEMENTS",
-        "SECONDS",
-        "LEADS",
-        "GUEST_STAYS",
-        "HOURS",
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Resources_Invoice_InvalidActivitySummary(
-    typing.TypedDict, total=False
-):
-    amountMicros: str
-    originalAccountBudgetName: str
-    originalInvoiceId: str
-    originalMonthOfService: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "JANUARY",
-        "FEBRUARY",
-        "MARCH",
-        "APRIL",
-        "MAY",
-        "JUNE",
-        "JULY",
-        "AUGUST",
-        "SEPTEMBER",
-        "OCTOBER",
-        "NOVEMBER",
-        "DECEMBER",
-    ]
-    originalPurchaseOrderNumber: str
-    originalYearOfService: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Resources_Invoice_RegulatoryCostSummary(
-    typing.TypedDict, total=False
-):
-    amountMicros: str
-    regulatoryFeeType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "AUSTRIA_DST_FEE",
-        "TURKIYE_REGULATORY_OPERATING_COST",
-        "UK_DST_FEE",
-        "SPAIN_REGULATORY_OPERATING_COST",
-        "FRANCE_REGULATORY_OPERATING_COST",
-        "ITALY_REGULATORY_OPERATING_COST",
-        "INDIA_REGULATORY_OPERATING_COST",
-        "POLAND_REGULATORY_OPERATING_COST",
-        "OPERATING_CHARGES",
-        "CANADA_DST_FEE",
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Resources_ListingGroupFilterDimension_ProductBrand(
     typing.TypedDict, total=False
 ):
@@ -10027,6 +9536,7 @@ class GoogleAdsSearchads360V23Resources__BiddingSeasonalityAdjustment(
 @typing.type_check_only
 class GoogleAdsSearchads360V23Resources__BiddingStrategy(typing.TypedDict, total=False):
     alignedCampaignBudgetId: str
+    auctionTimeBiddingEnabled: bool
     campaignCount: str
     currencyCode: str
     effectiveCurrencyCode: str
@@ -10036,6 +9546,7 @@ class GoogleAdsSearchads360V23Resources__BiddingStrategy(typing.TypedDict, total
     maximizeConversions: GoogleAdsSearchads360V23Common__MaximizeConversions
     name: str
     nonRemovedCampaignCount: str
+    portfolioGroupEnabled: bool
     resourceName: str
     status: typing.Literal["UNSPECIFIED", "UNKNOWN", "ENABLED", "REMOVED"]
     targetCpa: GoogleAdsSearchads360V23Common__TargetCpa
@@ -10841,7 +10352,13 @@ class GoogleAdsSearchads360V23Resources__CampaignGoalConfig(
     campaignNewCustomerAcquisitionSettings: GoogleAdsSearchads360V23Common_CampaignGoalSettings_CampaignNewCustomerAcquisitionGoalSettings
     campaignRetentionSettings: GoogleAdsSearchads360V23Common_CampaignGoalSettings_CampaignRetentionGoalSettings
     goal: str
-    goalType: typing.Literal["UNSPECIFIED", "UNKNOWN", "CUSTOMER_RETENTION"]
+    goalType: typing.Literal[
+        "UNSPECIFIED",
+        "UNKNOWN",
+        "CUSTOMER_RETENTION",
+        "NEW_CUSTOMER_ACQUISITION",
+        "LOYALTY_RETENTION",
+    ]
     resourceName: str
 
 @typing.type_check_only
@@ -12189,7 +11706,13 @@ class GoogleAdsSearchads360V23Resources__GeographicView(typing.TypedDict, total=
 @typing.type_check_only
 class GoogleAdsSearchads360V23Resources__Goal(typing.TypedDict, total=False):
     goalId: str
-    goalType: typing.Literal["UNSPECIFIED", "UNKNOWN", "CUSTOMER_RETENTION"]
+    goalType: typing.Literal[
+        "UNSPECIFIED",
+        "UNKNOWN",
+        "CUSTOMER_RETENTION",
+        "NEW_CUSTOMER_ACQUISITION",
+        "LOYALTY_RETENTION",
+    ]
     optimizationEligibility: typing.Literal[
         "UNSPECIFIED", "UNKNOWN", "ELIGIBLE", "INELIGIBLE"
     ]
@@ -12347,38 +11870,6 @@ class GoogleAdsSearchads360V23Resources__InsuranceVerificationArtifact(
         "NON_FINAL",
         "OTHER",
     ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Resources__Invoice(typing.TypedDict, total=False):
-    accountBudgetSummaries: _list[
-        GoogleAdsSearchads360V23Resources_Invoice_AccountBudgetSummary
-    ]
-    accountSummaries: _list[GoogleAdsSearchads360V23Resources_Invoice_AccountSummary]
-    adjustmentsSubtotalAmountMicros: str
-    adjustmentsTaxAmountMicros: str
-    adjustmentsTotalAmountMicros: str
-    billingSetup: str
-    correctedInvoice: str
-    currencyCode: str
-    dueDate: str
-    exportChargeSubtotalAmountMicros: str
-    exportChargeTaxAmountMicros: str
-    exportChargeTotalAmountMicros: str
-    id: str
-    issueDate: str
-    paymentsAccountId: str
-    paymentsProfileId: str
-    pdfUrl: str
-    regulatoryCostsSubtotalAmountMicros: str
-    regulatoryCostsTaxAmountMicros: str
-    regulatoryCostsTotalAmountMicros: str
-    replacedInvoices: _list[str]
-    resourceName: str
-    serviceDateRange: GoogleAdsSearchads360V23Common__DateRange
-    subtotalAmountMicros: str
-    taxAmountMicros: str
-    totalAmountMicros: str
-    type: typing.Literal["UNSPECIFIED", "UNKNOWN", "CREDIT_MEMO", "INVOICE"]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Resources__KeywordPlan(typing.TypedDict, total=False):
@@ -13234,16 +12725,6 @@ class GoogleAdsSearchads360V23Resources__ParentalStatusView(
     resourceName: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Resources__PaymentsAccount(typing.TypedDict, total=False):
-    currencyCode: str
-    name: str
-    payingManagerCustomer: str
-    paymentsAccountId: str
-    paymentsProfileId: str
-    resourceName: str
-    secondaryPaymentsProfileId: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Resources__PerStoreView(typing.TypedDict, total=False):
     address1: str
     address2: str
@@ -13603,6 +13084,13 @@ class GoogleAdsSearchads360V23Resources__RemarketingSetting(
 class GoogleAdsSearchads360V23Resources__Residency(typing.TypedDict, total=False):
     completionYear: int
     institutionName: str
+
+@typing.type_check_only
+class GoogleAdsSearchads360V23Resources__SearchAds360BiddingStrategy(
+    typing.TypedDict, total=False
+):
+    portfolioGroupBiddingStrategy: str
+    resourceName: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Resources__SearchAds360Campaign(
@@ -14097,285 +13585,10 @@ class GoogleAdsSearchads360V23Resources__YoutubeVideoIdentifier(
     videoId: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_AdAssetApplyParameters(
-    typing.TypedDict, total=False
-):
-    existingAssets: _list[str]
-    newAssets: _list[GoogleAdsSearchads360V23Resources__Asset]
-    scope: typing.Literal["UNSPECIFIED", "UNKNOWN", "CUSTOMER", "CAMPAIGN"]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CallAssetParameters(
-    typing.TypedDict, total=False
-):
-    adAssetApplyParameters: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_AdAssetApplyParameters
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CallExtensionParameters(
-    typing.TypedDict, total=False
-):
-    callExtensions: _list[GoogleAdsSearchads360V23Common__CallFeedItem]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CalloutAssetParameters(
-    typing.TypedDict, total=False
-):
-    adAssetApplyParameters: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_AdAssetApplyParameters
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CalloutExtensionParameters(
-    typing.TypedDict, total=False
-):
-    calloutExtensions: _list[GoogleAdsSearchads360V23Common__CalloutFeedItem]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CampaignBudgetParameters(
-    typing.TypedDict, total=False
-):
-    newBudgetAmountMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ForecastingSetTargetCpaParameters(
-    typing.TypedDict, total=False
-):
-    campaignBudgetAmountMicros: str
-    targetCpaMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ForecastingSetTargetRoasParameters(
-    typing.TypedDict, total=False
-):
-    campaignBudgetAmountMicros: str
-    targetRoas: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_KeywordParameters(
-    typing.TypedDict, total=False
-):
-    adGroup: str
-    cpcBidMicros: str
-    matchType: typing.Literal["UNSPECIFIED", "UNKNOWN", "EXACT", "PHRASE", "BROAD"]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_LeadFormAssetParameters(
-    typing.TypedDict, total=False
-):
-    adAssetApplyParameters: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_AdAssetApplyParameters
-    setSubmitLeadFormAssetCampaignGoal: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_LowerTargetRoasParameters(
-    typing.TypedDict, total=False
-):
-    targetRoasMultiplier: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_MoveUnusedBudgetParameters(
-    typing.TypedDict, total=False
-):
-    budgetMicrosToMove: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_RaiseTargetCpaBidTooLowParameters(
-    typing.TypedDict, total=False
-):
-    targetMultiplier: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_RaiseTargetCpaParameters(
-    typing.TypedDict, total=False
-):
-    targetCpaMultiplier: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ResponsiveSearchAdAssetParameters(
-    typing.TypedDict, total=False
-):
-    updatedAd: GoogleAdsSearchads360V23Resources__Ad
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ResponsiveSearchAdImproveAdStrengthParameters(
-    typing.TypedDict, total=False
-):
-    updatedAd: GoogleAdsSearchads360V23Resources__Ad
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ResponsiveSearchAdParameters(
-    typing.TypedDict, total=False
-):
-    ad: GoogleAdsSearchads360V23Resources__Ad
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_SitelinkAssetParameters(
-    typing.TypedDict, total=False
-):
-    adAssetApplyParameters: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_AdAssetApplyParameters
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_SitelinkExtensionParameters(
-    typing.TypedDict, total=False
-):
-    sitelinkExtensions: _list[GoogleAdsSearchads360V23Common__SitelinkFeedItem]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_TargetCpaOptInParameters(
-    typing.TypedDict, total=False
-):
-    newCampaignBudgetAmountMicros: str
-    targetCpaMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_TargetRoasOptInParameters(
-    typing.TypedDict, total=False
-):
-    newCampaignBudgetAmountMicros: str
-    targetRoas: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_TextAdParameters(
-    typing.TypedDict, total=False
-):
-    ad: GoogleAdsSearchads360V23Resources__Ad
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_UseBroadMatchKeywordParameters(
-    typing.TypedDict, total=False
-):
-    newBudgetAmountMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_CampaignToForecast_CampaignBiddingStrategy(
-    typing.TypedDict, total=False
-):
-    manualCpcBiddingStrategy: GoogleAdsSearchads360V23Services__ManualCpcBiddingStrategy
-    maximizeClicksBiddingStrategy: (
-        GoogleAdsSearchads360V23Services__MaximizeClicksBiddingStrategy
-    )
-    maximizeConversionsBiddingStrategy: (
-        GoogleAdsSearchads360V23Services__MaximizeConversionsBiddingStrategy
-    )
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services_CartData_Item(typing.TypedDict, total=False):
     productId: str
     quantity: int
     unitPrice: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_DismissRecommendationRequest_DismissRecommendationOperation(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_DismissRecommendationResponse_DismissRecommendationResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_AdGroupInfo(
-    typing.TypedDict, total=False
-):
-    adGroupType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "SEARCH_STANDARD",
-        "DISPLAY_STANDARD",
-        "SHOPPING_PRODUCT_ADS",
-        "HOTEL_ADS",
-        "SHOPPING_SMART_ADS",
-        "VIDEO_BUMPER",
-        "VIDEO_TRUE_VIEW_IN_STREAM",
-        "VIDEO_TRUE_VIEW_IN_DISPLAY",
-        "VIDEO_NON_SKIPPABLE_IN_STREAM",
-        "SEARCH_DYNAMIC_ADS",
-        "SHOPPING_COMPARISON_LISTING_ADS",
-        "PROMOTED_HOTEL_ADS",
-        "VIDEO_RESPONSIVE",
-        "VIDEO_EFFICIENT_REACH",
-        "SMART_CAMPAIGN_ADS",
-        "TRAVEL_ADS",
-    ]
-    keywords: _list[GoogleAdsSearchads360V23Common__KeywordInfo]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_AssetGroupInfo(
-    typing.TypedDict, total=False
-):
-    description: _list[str]
-    finalUrl: str
-    headline: _list[str]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_BiddingInfo(
-    typing.TypedDict, total=False
-):
-    biddingStrategyType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "COMMISSION",
-        "ENHANCED_CPC",
-        "INVALID",
-        "MANUAL_CPA",
-        "MANUAL_CPC",
-        "MANUAL_CPM",
-        "MANUAL_CPV",
-        "MAXIMIZE_CONVERSIONS",
-        "MAXIMIZE_CONVERSION_VALUE",
-        "PAGE_ONE_PROMOTED",
-        "PERCENT_CPC",
-        "TARGET_CPA",
-        "TARGET_CPC",
-        "TARGET_CPM",
-        "TARGET_IMPRESSION_SHARE",
-        "TARGET_OUTRANK_SHARE",
-        "TARGET_ROAS",
-        "TARGET_SPEND",
-    ]
-    targetCpaMicros: str
-    targetImpressionShareInfo: GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_TargetImpressionShareInfo
-    targetRoas: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_BudgetInfo(
-    typing.TypedDict, total=False
-):
-    currentBudget: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_SeedInfo(
-    typing.TypedDict, total=False
-):
-    keywordSeeds: _list[str]
-    urlSeed: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_TargetImpressionShareInfo(
-    typing.TypedDict, total=False
-):
-    location: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "ANYWHERE_ON_PAGE",
-        "TOP_OF_PAGE",
-        "ABSOLUTE_TOP_OF_PAGE",
-    ]
-    maxCpcBidCeiling: str
-    targetImpressionShareMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_IncentiveRequirement_Spend(
-    typing.TypedDict, total=False
-):
-    awardAmount: GoogleType__Money
-    requiredAmount: GoogleType__Money
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_Incentive_Requirement(
-    typing.TypedDict, total=False
-):
-    spend: GoogleAdsSearchads360V23Services_IncentiveRequirement_Spend
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services_MetricAttributes_Attribute(
@@ -14383,32 +13596,6 @@ class GoogleAdsSearchads360V23Services_MetricAttributes_Attribute(
 ):
     key: str
     value: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ProductFilter_MarketingObjectiveList(
-    typing.TypedDict, total=False
-):
-    marketingObjectives: _list[
-        typing.Literal["UNSPECIFIED", "UNKNOWN", "AWARENESS", "CONSIDERATION", "ACTION"]
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_ProductFilter_ProductList(
-    typing.TypedDict, total=False
-):
-    productCodes: _list[str]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_SmartCampaignSuggestionInfo_BusinessContext(
-    typing.TypedDict, total=False
-):
-    businessName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_SmartCampaignSuggestionInfo_LocationList(
-    typing.TypedDict, total=False
-):
-    locations: _list[GoogleAdsSearchads360V23Common__LocationInfo]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services_SuggestGeoTargetConstantsRequest_GeoTargets(
@@ -14421,43 +13608,6 @@ class GoogleAdsSearchads360V23Services_SuggestGeoTargetConstantsRequest_Location
     typing.TypedDict, total=False
 ):
     names: _list[str]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_SuggestKeywordThemesResponse_KeywordTheme(
-    typing.TypedDict, total=False
-):
-    freeFormKeywordTheme: str
-    keywordThemeConstant: GoogleAdsSearchads360V23Resources__KeywordThemeConstant
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_SuggestSmartCampaignBudgetOptionsResponse_BudgetOption(
-    typing.TypedDict, total=False
-):
-    dailyAmountMicros: str
-    metrics: GoogleAdsSearchads360V23Services_SuggestSmartCampaignBudgetOptionsResponse_Metrics
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services_SuggestSmartCampaignBudgetOptionsResponse_Metrics(
-    typing.TypedDict, total=False
-):
-    maxDailyClicks: str
-    minDailyClicks: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AccountBudgetProposalOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__AccountBudgetProposal
-    remove: str
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AccountLinkOperation(
-    typing.TypedDict, total=False
-):
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__AccountLink
-    updateMask: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__AdGroupAdLabelOperation(
@@ -14533,18 +13683,6 @@ class GoogleAdsSearchads360V23Services__AdGroupCustomizerOperation(
     remove: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__AdGroupKeywordSuggestion(
-    typing.TypedDict, total=False
-):
-    keywordText: str
-    suggestedAdGroup: str
-    suggestedCampaign: str
-    suggestedKeywordText: str
-    suggestedMatchType: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "EXACT", "PHRASE", "BROAD"
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__AdGroupLabelOperation(
     typing.TypedDict, total=False
 ):
@@ -14588,30 +13726,6 @@ class GoogleAdsSearchads360V23Services__AddBatchJobOperationsResponse(
     totalOperations: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__AddOfflineUserDataJobOperationsRequest(
-    typing.TypedDict, total=False
-):
-    enablePartialFailure: bool
-    enableWarnings: bool
-    operations: _list[GoogleAdsSearchads360V23Services__OfflineUserDataJobOperation]
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AddOfflineUserDataJobOperationsResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    warning: GoogleRpc__Status
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AdvancedProductTargeting(
-    typing.TypedDict, total=False
-):
-    surfaceTargetingSettings: GoogleAdsSearchads360V23Services__SurfaceTargeting
-    targetFrequencySettings: GoogleAdsSearchads360V23Services__TargetFrequencySettings
-    youtubeSelectSettings: GoogleAdsSearchads360V23Services__YouTubeSelectSettings
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__AppendLeadConversationRequest(
     typing.TypedDict, total=False
 ):
@@ -14622,73 +13736,6 @@ class GoogleAdsSearchads360V23Services__AppendLeadConversationResponse(
     typing.TypedDict, total=False
 ):
     responses: _list[GoogleAdsSearchads360V23Services__ConversationOrError]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyIncentiveRequest(
-    typing.TypedDict, total=False
-):
-    countryCode: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyIncentiveResponse(
-    typing.TypedDict, total=False
-):
-    couponCode: str
-    creationTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyRecommendationOperation(
-    typing.TypedDict, total=False
-):
-    callAsset: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CallAssetParameters
-    callExtension: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CallExtensionParameters
-    calloutAsset: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CalloutAssetParameters
-    calloutExtension: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CalloutExtensionParameters
-    campaignBudget: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_CampaignBudgetParameters
-    forecastingSetTargetCpa: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ForecastingSetTargetCpaParameters
-    forecastingSetTargetRoas: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ForecastingSetTargetRoasParameters
-    keyword: (
-        GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_KeywordParameters
-    )
-    leadFormAsset: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_LeadFormAssetParameters
-    lowerTargetRoas: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_LowerTargetRoasParameters
-    moveUnusedBudget: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_MoveUnusedBudgetParameters
-    raiseTargetCpa: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_RaiseTargetCpaParameters
-    raiseTargetCpaBidTooLow: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_RaiseTargetCpaBidTooLowParameters
-    resourceName: str
-    responsiveSearchAd: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ResponsiveSearchAdParameters
-    responsiveSearchAdAsset: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ResponsiveSearchAdAssetParameters
-    responsiveSearchAdImproveAdStrength: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ResponsiveSearchAdImproveAdStrengthParameters
-    setTargetCpa: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ForecastingSetTargetCpaParameters
-    setTargetRoas: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_ForecastingSetTargetRoasParameters
-    sitelinkAsset: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_SitelinkAssetParameters
-    sitelinkExtension: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_SitelinkExtensionParameters
-    targetCpaOptIn: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_TargetCpaOptInParameters
-    targetRoasOptIn: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_TargetRoasOptInParameters
-    textAd: (
-        GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_TextAdParameters
-    )
-    useBroadMatchKeyword: GoogleAdsSearchads360V23Services_ApplyRecommendationOperation_UseBroadMatchKeywordParameters
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyRecommendationRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[GoogleAdsSearchads360V23Services__ApplyRecommendationOperation]
-    partialFailure: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyRecommendationResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[GoogleAdsSearchads360V23Services__ApplyRecommendationResult]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyRecommendationResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__AssetGroupAssetOperation(
@@ -14791,106 +13838,12 @@ class GoogleAdsSearchads360V23Services__AssetsWithFieldType(
     ]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceCompositionAttribute(
-    typing.TypedDict, total=False
-):
-    attributeMetadata: GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata
-    metrics: GoogleAdsSearchads360V23Services__AudienceCompositionMetrics
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceCompositionAttributeCluster(
-    typing.TypedDict, total=False
-):
-    attributes: _list[GoogleAdsSearchads360V23Services__AudienceCompositionAttribute]
-    clusterDisplayName: str
-    clusterMetrics: GoogleAdsSearchads360V23Services__AudienceCompositionMetrics
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceCompositionMetrics(
-    typing.TypedDict, total=False
-):
-    audienceShare: float
-    baselineAudienceShare: float
-    index: float
-    score: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceCompositionSection(
-    typing.TypedDict, total=False
-):
-    clusteredAttributes: _list[
-        GoogleAdsSearchads360V23Services__AudienceCompositionAttributeCluster
-    ]
-    dimension: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "CATEGORY",
-        "KNOWLEDGE_GRAPH",
-        "GEO_TARGET_COUNTRY",
-        "SUB_COUNTRY_LOCATION",
-        "YOUTUBE_CHANNEL",
-        "AFFINITY_USER_INTEREST",
-        "IN_MARKET_USER_INTEREST",
-        "PARENTAL_STATUS",
-        "INCOME_RANGE",
-        "AGE_RANGE",
-        "GENDER",
-        "YOUTUBE_VIDEO",
-        "DEVICE",
-        "YOUTUBE_LINEUP",
-        "USER_LIST",
-        "LIFE_EVENT_USER_INTEREST",
-    ]
-    topAttributes: _list[GoogleAdsSearchads360V23Services__AudienceCompositionAttribute]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceInsightsDimensions(
-    typing.TypedDict, total=False
-):
-    dimensions: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "CATEGORY",
-            "KNOWLEDGE_GRAPH",
-            "GEO_TARGET_COUNTRY",
-            "SUB_COUNTRY_LOCATION",
-            "YOUTUBE_CHANNEL",
-            "AFFINITY_USER_INTEREST",
-            "IN_MARKET_USER_INTEREST",
-            "PARENTAL_STATUS",
-            "INCOME_RANGE",
-            "AGE_RANGE",
-            "GENDER",
-            "YOUTUBE_VIDEO",
-            "DEVICE",
-            "YOUTUBE_LINEUP",
-            "USER_LIST",
-            "LIFE_EVENT_USER_INTEREST",
-        ]
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__AudienceOperation(
     typing.TypedDict, total=False
 ):
     create: GoogleAdsSearchads360V23Resources__Audience
     update: GoogleAdsSearchads360V23Resources__Audience
     updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceOverlapItem(
-    typing.TypedDict, total=False
-):
-    attributeMetadata: GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata
-    potentialYoutubeReachIntersection: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__AudienceTargeting(
-    typing.TypedDict, total=False
-):
-    userInterest: _list[GoogleAdsSearchads360V23Common__UserInterestInfo]
-    userLists: _list[GoogleAdsSearchads360V23Common__UserListInfo]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__BatchJobOperation(
@@ -14904,40 +13857,6 @@ class GoogleAdsSearchads360V23Services__BatchJobResult(typing.TypedDict, total=F
     mutateOperationResponse: GoogleAdsSearchads360V23Services__MutateOperationResponse
     operationIndex: str
     status: GoogleRpc__Status
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__BenchmarksLocation(
-    typing.TypedDict, total=False
-):
-    locationInfo: GoogleAdsSearchads360V23Common__LocationInfo
-    locationName: str
-    locationType: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__BenchmarksProductMetadata(
-    typing.TypedDict, total=False
-):
-    marketingObjective: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "AWARENESS", "CONSIDERATION", "ACTION"
-    ]
-    productCode: str
-    productName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__BenchmarksSource(typing.TypedDict, total=False):
-    industryVerticalId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__BenchmarksSourceMetadata(
-    typing.TypedDict, total=False
-):
-    benchmarksSourceType: typing.Literal["UNSPECIFIED", "UNKNOWN", "INDUSTRY_VERTICAL"]
-    industryVerticalInfo: GoogleAdsSearchads360V23Services__IndustryVerticalInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__BiddableKeyword(typing.TypedDict, total=False):
-    keyword: GoogleAdsSearchads360V23Common__KeywordInfo
-    maxCpcBidMicros: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__BiddingDataExclusionOperation(
@@ -14965,13 +13884,6 @@ class GoogleAdsSearchads360V23Services__BiddingStrategyOperation(
     remove: str
     update: GoogleAdsSearchads360V23Resources__BiddingStrategy
     updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__BillingSetupOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__BillingSetup
-    remove: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__BrandCampaignAssets(
@@ -15075,11 +13987,6 @@ class GoogleAdsSearchads360V23Services__CampaignDraftOperation(
     updateMask: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__CampaignDuration(typing.TypedDict, total=False):
-    dateRange: GoogleAdsSearchads360V23Common__DateRange
-    durationInDays: int
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__CampaignGoalConfigOperation(
     typing.TypedDict, total=False
 ):
@@ -15127,22 +14034,6 @@ class GoogleAdsSearchads360V23Services__CampaignSharedSetOperation(
 ):
     create: GoogleAdsSearchads360V23Resources__CampaignSharedSet
     remove: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CampaignToForecast(
-    typing.TypedDict, total=False
-):
-    adGroups: _list[GoogleAdsSearchads360V23Services__ForecastAdGroup]
-    biddingStrategy: (
-        GoogleAdsSearchads360V23Services_CampaignToForecast_CampaignBiddingStrategy
-    )
-    conversionRate: float
-    geoModifiers: _list[GoogleAdsSearchads360V23Services__CriterionBidModifier]
-    keywordPlanNetwork: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "GOOGLE_SEARCH", "GOOGLE_SEARCH_AND_PARTNERS"
-    ]
-    languageConstants: _list[str]
-    negativeKeywords: _list[GoogleAdsSearchads360V23Common__KeywordInfo]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__CartData(typing.TypedDict, total=False):
@@ -15302,22 +14193,6 @@ class GoogleAdsSearchads360V23Services__ConversionGoalCampaignConfigOperation(
     updateMask: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__ConversionRateSuggestion(
-    typing.TypedDict, total=False
-):
-    conversionRate: float
-    conversionRateModel: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "CUSTOMER_HISTORY",
-        "INVENTORY_AGGRESSIVE",
-        "INVENTORY_CONSERVATIVE",
-        "INVENTORY_MEDIAN",
-    ]
-    plannableProductCode: str
-    surfaceTargeting: GoogleAdsSearchads360V23Services__SurfaceTargeting
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__ConversionValueRuleOperation(
     typing.TypedDict, total=False
 ):
@@ -15336,18 +14211,6 @@ class GoogleAdsSearchads360V23Services__ConversionValueRuleSetOperation(
     updateMask: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateAccountLinkRequest(
-    typing.TypedDict, total=False
-):
-    accountLink: GoogleAdsSearchads360V23Resources__AccountLink
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateAccountLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__CreateCustomerClientRequest(
     typing.TypedDict, total=False
 ):
@@ -15364,63 +14227,6 @@ class GoogleAdsSearchads360V23Services__CreateCustomerClientResponse(
 ):
     invitationLink: str
     resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateDataLinkRequest(
-    typing.TypedDict, total=False
-):
-    dataLink: GoogleAdsSearchads360V23Resources__DataLink
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateDataLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateOfflineUserDataJobRequest(
-    typing.TypedDict, total=False
-):
-    enableMatchRateRangePreview: bool
-    job: GoogleAdsSearchads360V23Resources__OfflineUserDataJob
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateOfflineUserDataJobResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateProductLinkInvitationRequest(
-    typing.TypedDict, total=False
-):
-    productLinkInvitation: GoogleAdsSearchads360V23Resources__ProductLinkInvitation
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateProductLinkInvitationResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateProductLinkRequest(
-    typing.TypedDict, total=False
-):
-    productLink: GoogleAdsSearchads360V23Resources__ProductLink
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateProductLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CriterionBidModifier(
-    typing.TypedDict, total=False
-):
-    bidModifier: float
-    geoTargetConstant: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__CustomAudienceOperation(
@@ -15542,93 +14348,12 @@ class GoogleAdsSearchads360V23Services__CustomerSkAdNetworkConversionValueSchema
     update: GoogleAdsSearchads360V23Resources__CustomerSkAdNetworkConversionValueSchema
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__CustomerUserAccessInvitationOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__CustomerUserAccessInvitation
-    remove: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CustomerUserAccessOperation(
-    typing.TypedDict, total=False
-):
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__CustomerUserAccess
-    updateMask: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__CustomizerAttributeOperation(
     typing.TypedDict, total=False
 ):
     create: GoogleAdsSearchads360V23Resources__CustomizerAttribute
     remove: str
     updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CyoIncentives(typing.TypedDict, total=False):
-    highOffer: GoogleAdsSearchads360V23Services__Incentive
-    lowOffer: GoogleAdsSearchads360V23Services__Incentive
-    mediumOffer: GoogleAdsSearchads360V23Services__Incentive
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__DimensionOverlapResult(
-    typing.TypedDict, total=False
-):
-    dimension: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "CATEGORY",
-        "KNOWLEDGE_GRAPH",
-        "GEO_TARGET_COUNTRY",
-        "SUB_COUNTRY_LOCATION",
-        "YOUTUBE_CHANNEL",
-        "AFFINITY_USER_INTEREST",
-        "IN_MARKET_USER_INTEREST",
-        "PARENTAL_STATUS",
-        "INCOME_RANGE",
-        "AGE_RANGE",
-        "GENDER",
-        "YOUTUBE_VIDEO",
-        "DEVICE",
-        "YOUTUBE_LINEUP",
-        "USER_LIST",
-        "LIFE_EVENT_USER_INTEREST",
-    ]
-    items: _list[GoogleAdsSearchads360V23Services__AudienceOverlapItem]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__DismissRecommendationRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[
-        GoogleAdsSearchads360V23Services_DismissRecommendationRequest_DismissRecommendationOperation
-    ]
-    partialFailure: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__DismissRecommendationResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[
-        GoogleAdsSearchads360V23Services_DismissRecommendationResponse_DismissRecommendationResult
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__EffectiveFrequencyBreakdown(
-    typing.TypedDict, total=False
-):
-    effectiveCoviewReach: str
-    effectiveFrequency: int
-    onTargetEffectiveCoviewReach: str
-    onTargetReach: str
-    totalReach: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__EffectiveFrequencyLimit(
-    typing.TypedDict, total=False
-):
-    effectiveFrequencyBreakdownLimit: int
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__EnableOperation(typing.TypedDict, total=False):
@@ -15689,475 +14414,11 @@ class GoogleAdsSearchads360V23Services__ExternalAttributionData(
     externalAttributionModel: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__FetchIncentiveResponse(
-    typing.TypedDict, total=False
-):
-    incentiveOffer: GoogleAdsSearchads360V23Services__IncentiveOffer
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__Forecast(typing.TypedDict, total=False):
-    conversions: float
-    effectiveFrequencyBreakdowns: _list[
-        GoogleAdsSearchads360V23Services__EffectiveFrequencyBreakdown
-    ]
-    onTargetCoviewImpressions: str
-    onTargetCoviewReach: str
-    onTargetImpressions: str
-    onTargetReach: str
-    totalCoviewImpressions: str
-    totalCoviewReach: str
-    totalImpressions: str
-    totalReach: str
-    trueviewViews: str
-    viewableImpressions: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ForecastAdGroup(typing.TypedDict, total=False):
-    biddableKeywords: _list[GoogleAdsSearchads360V23Services__BiddableKeyword]
-    maxCpcBidMicros: str
-    negativeKeywords: _list[GoogleAdsSearchads360V23Common__KeywordInfo]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ForecastMetricOptions(
-    typing.TypedDict, total=False
-):
-    includeCoview: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__FrequencyCap(typing.TypedDict, total=False):
-    impressions: int
-    timeUnit: typing.Literal["UNSPECIFIED", "UNKNOWN", "DAY", "WEEK", "MONTH"]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__GclidDateTimePair(
     typing.TypedDict, total=False
 ):
     conversionDateTime: str
     gclid: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAdGroupThemesRequest(
-    typing.TypedDict, total=False
-):
-    adGroups: _list[str]
-    keywords: _list[str]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAdGroupThemesResponse(
-    typing.TypedDict, total=False
-):
-    adGroupKeywordSuggestions: _list[
-        GoogleAdsSearchads360V23Services__AdGroupKeywordSuggestion
-    ]
-    unusableAdGroups: _list[GoogleAdsSearchads360V23Services__UnusableAdGroup]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceCompositionInsightsRequest(
-    typing.TypedDict, total=False
-):
-    audience: GoogleAdsSearchads360V23Services__InsightsAudience
-    baselineAudience: GoogleAdsSearchads360V23Services__InsightsAudience
-    customerInsightsGroup: str
-    dataMonth: str
-    dimensions: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "CATEGORY",
-            "KNOWLEDGE_GRAPH",
-            "GEO_TARGET_COUNTRY",
-            "SUB_COUNTRY_LOCATION",
-            "YOUTUBE_CHANNEL",
-            "AFFINITY_USER_INTEREST",
-            "IN_MARKET_USER_INTEREST",
-            "PARENTAL_STATUS",
-            "INCOME_RANGE",
-            "AGE_RANGE",
-            "GENDER",
-            "YOUTUBE_VIDEO",
-            "DEVICE",
-            "YOUTUBE_LINEUP",
-            "USER_LIST",
-            "LIFE_EVENT_USER_INTEREST",
-        ]
-    ]
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceCompositionInsightsResponse(
-    typing.TypedDict, total=False
-):
-    sections: _list[GoogleAdsSearchads360V23Services__AudienceCompositionSection]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceDefinitionRequest(
-    typing.TypedDict, total=False
-):
-    audienceDescription: GoogleAdsSearchads360V23Services__InsightsAudienceDescription
-    customerInsightsGroup: str
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceDefinitionResponse(
-    typing.TypedDict, total=False
-):
-    highRelevanceAttributes: _list[
-        GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata
-    ]
-    mediumRelevanceAttributes: _list[
-        GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceOverlapInsightsRequest(
-    typing.TypedDict, total=False
-):
-    countryLocation: GoogleAdsSearchads360V23Common__LocationInfo
-    customerInsightsGroup: str
-    dimensions: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "CATEGORY",
-            "KNOWLEDGE_GRAPH",
-            "GEO_TARGET_COUNTRY",
-            "SUB_COUNTRY_LOCATION",
-            "YOUTUBE_CHANNEL",
-            "AFFINITY_USER_INTEREST",
-            "IN_MARKET_USER_INTEREST",
-            "PARENTAL_STATUS",
-            "INCOME_RANGE",
-            "AGE_RANGE",
-            "GENDER",
-            "YOUTUBE_VIDEO",
-            "DEVICE",
-            "YOUTUBE_LINEUP",
-            "USER_LIST",
-            "LIFE_EVENT_USER_INTEREST",
-        ]
-    ]
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    primaryAttribute: GoogleAdsSearchads360V23Common__AudienceInsightsAttribute
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceOverlapInsightsResponse(
-    typing.TypedDict, total=False
-):
-    dimensionResults: _list[GoogleAdsSearchads360V23Services__DimensionOverlapResult]
-    primaryAttributeMetadata: (
-        GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata
-    )
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateBenchmarksMetricsRequest(
-    typing.TypedDict, total=False
-):
-    applicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    benchmarksSource: GoogleAdsSearchads360V23Services__BenchmarksSource
-    currencyCode: str
-    customerBenchmarksGroup: str
-    dateRange: GoogleAdsSearchads360V23Common__DateRange
-    location: GoogleAdsSearchads360V23Common__LocationInfo
-    productFilter: GoogleAdsSearchads360V23Services__ProductFilter
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateBenchmarksMetricsResponse(
-    typing.TypedDict, total=False
-):
-    averageBenchmarksMetrics: GoogleAdsSearchads360V23Services__Metrics
-    customerMetrics: GoogleAdsSearchads360V23Services__Metrics
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateConversionRatesRequest(
-    typing.TypedDict, total=False
-):
-    customerId: str
-    customerReachGroup: str
-    reachApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateConversionRatesResponse(
-    typing.TypedDict, total=False
-):
-    conversionRateSuggestions: _list[
-        GoogleAdsSearchads360V23Services__ConversionRateSuggestion
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateInsightsFinderReportRequest(
-    typing.TypedDict, total=False
-):
-    baselineAudience: GoogleAdsSearchads360V23Services__InsightsAudience
-    customerInsightsGroup: str
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    specificAudience: GoogleAdsSearchads360V23Services__InsightsAudience
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateInsightsFinderReportResponse(
-    typing.TypedDict, total=False
-):
-    savedReportUrl: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordForecastMetricsRequest(
-    typing.TypedDict, total=False
-):
-    campaign: GoogleAdsSearchads360V23Services__CampaignToForecast
-    currencyCode: str
-    forecastPeriod: GoogleAdsSearchads360V23Common__DateRange
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordForecastMetricsResponse(
-    typing.TypedDict, total=False
-):
-    campaignForecastMetrics: GoogleAdsSearchads360V23Services__KeywordForecastMetrics
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsRequest(
-    typing.TypedDict, total=False
-):
-    aggregateMetrics: GoogleAdsSearchads360V23Common__KeywordPlanAggregateMetrics
-    geoTargetConstants: _list[str]
-    historicalMetricsOptions: GoogleAdsSearchads360V23Common__HistoricalMetricsOptions
-    includeAdultKeywords: bool
-    keywordPlanNetwork: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "GOOGLE_SEARCH", "GOOGLE_SEARCH_AND_PARTNERS"
-    ]
-    keywords: _list[str]
-    language: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsResponse(
-    typing.TypedDict, total=False
-):
-    aggregateMetricResults: (
-        GoogleAdsSearchads360V23Common__KeywordPlanAggregateMetricResults
-    )
-    results: _list[
-        GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsResult
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsResult(
-    typing.TypedDict, total=False
-):
-    closeVariants: _list[str]
-    keywordMetrics: GoogleAdsSearchads360V23Common__KeywordPlanHistoricalMetrics
-    text: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponse(
-    typing.TypedDict, total=False
-):
-    aggregateMetricResults: (
-        GoogleAdsSearchads360V23Common__KeywordPlanAggregateMetricResults
-    )
-    nextPageToken: str
-    results: _list[GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResult]
-    totalSize: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResult(
-    typing.TypedDict, total=False
-):
-    closeVariants: _list[str]
-    keywordAnnotations: GoogleAdsSearchads360V23Common__KeywordAnnotations
-    keywordIdeaMetrics: GoogleAdsSearchads360V23Common__KeywordPlanHistoricalMetrics
-    text: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordIdeasRequest(
-    typing.TypedDict, total=False
-):
-    aggregateMetrics: GoogleAdsSearchads360V23Common__KeywordPlanAggregateMetrics
-    geoTargetConstants: _list[str]
-    historicalMetricsOptions: GoogleAdsSearchads360V23Common__HistoricalMetricsOptions
-    includeAdultKeywords: bool
-    keywordAndUrlSeed: GoogleAdsSearchads360V23Services__KeywordAndUrlSeed
-    keywordAnnotation: _list[
-        typing.Literal["UNSPECIFIED", "UNKNOWN", "KEYWORD_CONCEPT"]
-    ]
-    keywordPlanNetwork: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "GOOGLE_SEARCH", "GOOGLE_SEARCH_AND_PARTNERS"
-    ]
-    keywordSeed: GoogleAdsSearchads360V23Services__KeywordSeed
-    language: str
-    pageSize: int
-    pageToken: str
-    siteSeed: GoogleAdsSearchads360V23Services__SiteSeed
-    urlSeed: GoogleAdsSearchads360V23Services__UrlSeed
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateReachForecastRequest(
-    typing.TypedDict, total=False
-):
-    campaignDuration: GoogleAdsSearchads360V23Services__CampaignDuration
-    cookieFrequencyCap: int
-    cookieFrequencyCapSetting: GoogleAdsSearchads360V23Services__FrequencyCap
-    currencyCode: str
-    customerReachGroup: str
-    effectiveFrequencyLimit: GoogleAdsSearchads360V23Services__EffectiveFrequencyLimit
-    forecastMetricOptions: GoogleAdsSearchads360V23Services__ForecastMetricOptions
-    minEffectiveFrequency: int
-    plannedProducts: _list[GoogleAdsSearchads360V23Services__PlannedProduct]
-    reachApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    targeting: GoogleAdsSearchads360V23Services__Targeting
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateReachForecastResponse(
-    typing.TypedDict, total=False
-):
-    onTargetAudienceMetrics: GoogleAdsSearchads360V23Services__OnTargetAudienceMetrics
-    reachCurve: GoogleAdsSearchads360V23Services__ReachCurve
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateRecommendationsRequest(
-    typing.TypedDict, total=False
-):
-    adGroupInfo: _list[
-        GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_AdGroupInfo
-    ]
-    advertisingChannelType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "SEARCH",
-        "DISPLAY",
-        "SHOPPING",
-        "HOTEL",
-        "VIDEO",
-        "MULTI_CHANNEL",
-        "LOCAL",
-        "SMART",
-        "PERFORMANCE_MAX",
-        "LOCAL_SERVICES",
-        "TRAVEL",
-        "DEMAND_GEN",
-        "SOCIAL",
-    ]
-    assetGroupInfo: _list[
-        GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_AssetGroupInfo
-    ]
-    biddingInfo: (
-        GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_BiddingInfo
-    )
-    budgetInfo: (
-        GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_BudgetInfo
-    )
-    campaignCallAssetCount: int
-    campaignImageAssetCount: int
-    campaignSitelinkCount: int
-    conversionTrackingStatus: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "NOT_CONVERSION_TRACKED",
-        "CONVERSION_TRACKING_MANAGED_BY_SELF",
-        "CONVERSION_TRACKING_MANAGED_BY_THIS_MANAGER",
-        "CONVERSION_TRACKING_MANAGED_BY_ANOTHER_MANAGER",
-    ]
-    countryCodes: _list[str]
-    isNewCustomer: bool
-    languageCodes: _list[str]
-    merchantCenterAccountId: str
-    negativeLocationsIds: _list[str]
-    positiveLocationsIds: _list[str]
-    recommendationTypes: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "CAMPAIGN_BUDGET",
-            "KEYWORD",
-            "TEXT_AD",
-            "TARGET_CPA_OPT_IN",
-            "MAXIMIZE_CONVERSIONS_OPT_IN",
-            "ENHANCED_CPC_OPT_IN",
-            "SEARCH_PARTNERS_OPT_IN",
-            "MAXIMIZE_CLICKS_OPT_IN",
-            "OPTIMIZE_AD_ROTATION",
-            "KEYWORD_MATCH_TYPE",
-            "MOVE_UNUSED_BUDGET",
-            "FORECASTING_CAMPAIGN_BUDGET",
-            "TARGET_ROAS_OPT_IN",
-            "RESPONSIVE_SEARCH_AD",
-            "MARGINAL_ROI_CAMPAIGN_BUDGET",
-            "USE_BROAD_MATCH_KEYWORD",
-            "RESPONSIVE_SEARCH_AD_ASSET",
-            "UPGRADE_SMART_SHOPPING_CAMPAIGN_TO_PERFORMANCE_MAX",
-            "RESPONSIVE_SEARCH_AD_IMPROVE_AD_STRENGTH",
-            "DISPLAY_EXPANSION_OPT_IN",
-            "UPGRADE_LOCAL_CAMPAIGN_TO_PERFORMANCE_MAX",
-            "RAISE_TARGET_CPA_BID_TOO_LOW",
-            "FORECASTING_SET_TARGET_ROAS",
-            "CALLOUT_ASSET",
-            "SITELINK_ASSET",
-            "CALL_ASSET",
-            "SHOPPING_ADD_AGE_GROUP",
-            "SHOPPING_ADD_COLOR",
-            "SHOPPING_ADD_GENDER",
-            "SHOPPING_ADD_GTIN",
-            "SHOPPING_ADD_MORE_IDENTIFIERS",
-            "SHOPPING_ADD_SIZE",
-            "SHOPPING_ADD_PRODUCTS_TO_CAMPAIGN",
-            "SHOPPING_FIX_DISAPPROVED_PRODUCTS",
-            "SHOPPING_TARGET_ALL_OFFERS",
-            "SHOPPING_FIX_SUSPENDED_MERCHANT_CENTER_ACCOUNT",
-            "SHOPPING_FIX_MERCHANT_CENTER_ACCOUNT_SUSPENSION_WARNING",
-            "SHOPPING_MIGRATE_REGULAR_SHOPPING_CAMPAIGN_OFFERS_TO_PERFORMANCE_MAX",
-            "DYNAMIC_IMAGE_EXTENSION_OPT_IN",
-            "RAISE_TARGET_CPA",
-            "LOWER_TARGET_ROAS",
-            "PERFORMANCE_MAX_OPT_IN",
-            "IMPROVE_PERFORMANCE_MAX_AD_STRENGTH",
-            "MIGRATE_DYNAMIC_SEARCH_ADS_CAMPAIGN_TO_PERFORMANCE_MAX",
-            "FORECASTING_SET_TARGET_CPA",
-            "SET_TARGET_CPA",
-            "SET_TARGET_ROAS",
-            "MAXIMIZE_CONVERSION_VALUE_OPT_IN",
-            "IMPROVE_GOOGLE_TAG_COVERAGE",
-            "PERFORMANCE_MAX_FINAL_URL_OPT_IN",
-            "REFRESH_CUSTOMER_MATCH_LIST",
-            "CUSTOM_AUDIENCE_OPT_IN",
-            "LEAD_FORM_ASSET",
-            "IMPROVE_DEMAND_GEN_AD_STRENGTH",
-        ]
-    ]
-    seedInfo: GoogleAdsSearchads360V23Services_GenerateRecommendationsRequest_SeedInfo
-    targetContentNetwork: bool
-    targetPartnerSearchNetwork: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateRecommendationsResponse(
-    typing.TypedDict, total=False
-):
-    recommendations: _list[GoogleAdsSearchads360V23Resources__Recommendation]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateSuggestedTargetingInsightsRequest(
-    typing.TypedDict, total=False
-):
-    audienceDefinition: GoogleAdsSearchads360V23Services__InsightsAudienceDefinition
-    audienceDescription: GoogleAdsSearchads360V23Services__InsightsAudienceDescription
-    customerInsightsGroup: str
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateSuggestedTargetingInsightsResponse(
-    typing.TypedDict, total=False
-):
-    suggestions: _list[GoogleAdsSearchads360V23Services__TargetingSuggestionMetrics]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateTargetingSuggestionMetricsRequest(
-    typing.TypedDict, total=False
-):
-    audiences: _list[GoogleAdsSearchads360V23Services__InsightsAudience]
-    customerInsightsGroup: str
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateTargetingSuggestionMetricsResponse(
-    typing.TypedDict, total=False
-):
-    suggestions: _list[GoogleAdsSearchads360V23Services__TargetingSuggestionMetrics]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__GeoTargetConstantSuggestion(
@@ -16170,34 +14431,6 @@ class GoogleAdsSearchads360V23Services__GeoTargetConstantSuggestion(
     locale: str
     reach: str
     searchTerm: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GetIdentityVerificationResponse(
-    typing.TypedDict, total=False
-):
-    identityVerification: _list[GoogleAdsSearchads360V23Services__IdentityVerification]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GetSmartCampaignStatusResponse(
-    typing.TypedDict, total=False
-):
-    eligibleDetails: GoogleAdsSearchads360V23Services__SmartCampaignEligibleDetails
-    endedDetails: GoogleAdsSearchads360V23Services__SmartCampaignEndedDetails
-    notEligibleDetails: (
-        GoogleAdsSearchads360V23Services__SmartCampaignNotEligibleDetails
-    )
-    pausedDetails: GoogleAdsSearchads360V23Services__SmartCampaignPausedDetails
-    removedDetails: GoogleAdsSearchads360V23Services__SmartCampaignRemovedDetails
-    smartCampaignStatus: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "PAUSED",
-        "NOT_ELIGIBLE",
-        "PENDING",
-        "ELIGIBLE",
-        "REMOVED",
-        "ENDED",
-    ]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__GoalOperation(typing.TypedDict, total=False):
@@ -16331,169 +14564,6 @@ class GoogleAdsSearchads360V23Services__HotelTextAsset(typing.TypedDict, total=F
     text: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__IdentityVerification(
-    typing.TypedDict, total=False
-):
-    identityVerificationRequirement: (
-        GoogleAdsSearchads360V23Services__IdentityVerificationRequirement
-    )
-    verificationProgram: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "ADVERTISER_IDENTITY_VERIFICATION"
-    ]
-    verificationProgress: GoogleAdsSearchads360V23Services__IdentityVerificationProgress
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__IdentityVerificationProgress(
-    typing.TypedDict, total=False
-):
-    actionUrl: str
-    invitationLinkExpirationTime: str
-    programStatus: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "PENDING_USER_ACTION",
-        "PENDING_REVIEW",
-        "SUCCESS",
-        "FAILURE",
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__IdentityVerificationRequirement(
-    typing.TypedDict, total=False
-):
-    verificationCompletionDeadlineTime: str
-    verificationStartDeadlineTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__Incentive(typing.TypedDict, total=False):
-    incentiveId: str
-    incentiveTermsAndConditionsUrl: str
-    requirement: GoogleAdsSearchads360V23Services_Incentive_Requirement
-    type: typing.Literal["UNSPECIFIED", "UNKNOWN", "ACQUISITION"]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__IncentiveOffer(typing.TypedDict, total=False):
-    consolidatedTermsAndConditionsUrl: str
-    cyoIncentives: GoogleAdsSearchads360V23Services__CyoIncentives
-    type: typing.Literal["UNSPECIFIED", "UNKNOWN", "NO_INCENTIVE", "CYO_INCENTIVE"]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__IndustryVerticalInfo(
-    typing.TypedDict, total=False
-):
-    industryVerticalId: str
-    industryVerticalName: str
-    parentIndustryVerticalId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__InsightsAudience(typing.TypedDict, total=False):
-    ageRanges: _list[GoogleAdsSearchads360V23Common__AgeRangeInfo]
-    countryLocations: _list[GoogleAdsSearchads360V23Common__LocationInfo]
-    gender: GoogleAdsSearchads360V23Common__GenderInfo
-    incomeRanges: _list[GoogleAdsSearchads360V23Common__IncomeRangeInfo]
-    lineups: _list[GoogleAdsSearchads360V23Common__AudienceInsightsLineup]
-    parentalStatus: GoogleAdsSearchads360V23Common__ParentalStatusInfo
-    subCountryLocations: _list[GoogleAdsSearchads360V23Common__LocationInfo]
-    topicAudienceCombinations: _list[
-        GoogleAdsSearchads360V23Services__InsightsAudienceAttributeGroup
-    ]
-    userList: GoogleAdsSearchads360V23Common__UserListInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__InsightsAudienceAttributeGroup(
-    typing.TypedDict, total=False
-):
-    attributes: _list[GoogleAdsSearchads360V23Common__AudienceInsightsAttribute]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__InsightsAudienceDefinition(
-    typing.TypedDict, total=False
-):
-    audience: GoogleAdsSearchads360V23Services__InsightsAudience
-    baselineAudience: GoogleAdsSearchads360V23Services__InsightsAudience
-    dataMonth: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__InsightsAudienceDescription(
-    typing.TypedDict, total=False
-):
-    audienceDescription: str
-    audienceDimensions: GoogleAdsSearchads360V23Services__AudienceInsightsDimensions
-    countryLocations: _list[GoogleAdsSearchads360V23Common__LocationInfo]
-    marketingObjective: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "AWARENESS", "CONSIDERATION", "RESEARCH"
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordAndUrlSeed(
-    typing.TypedDict, total=False
-):
-    keywords: _list[str]
-    url: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordForecastMetrics(
-    typing.TypedDict, total=False
-):
-    averageCpaMicros: str
-    averageCpcMicros: str
-    clickThroughRate: float
-    clicks: float
-    conversionRate: float
-    conversions: float
-    costMicros: str
-    impressions: float
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordPlanAdGroupKeywordOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeyword
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__KeywordPlanAdGroupKeyword
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordPlanAdGroupOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__KeywordPlanAdGroup
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__KeywordPlanAdGroup
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordPlanCampaignKeywordOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__KeywordPlanCampaignKeyword
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__KeywordPlanCampaignKeyword
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordPlanCampaignOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__KeywordPlanCampaign
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__KeywordPlanCampaign
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordPlanOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Resources__KeywordPlan
-    remove: str
-    update: GoogleAdsSearchads360V23Resources__KeywordPlan
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__KeywordSeed(typing.TypedDict, total=False):
-    keywords: _list[str]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__LabelOperation(typing.TypedDict, total=False):
     create: GoogleAdsSearchads360V23Resources__Label
     remove: str
@@ -16507,102 +14577,11 @@ class GoogleAdsSearchads360V23Services__ListAccessibleCustomersResponse(
     resourceNames: _list[str]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListAudienceInsightsAttributesRequest(
-    typing.TypedDict, total=False
-):
-    customerInsightsGroup: str
-    dimensions: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "CATEGORY",
-            "KNOWLEDGE_GRAPH",
-            "GEO_TARGET_COUNTRY",
-            "SUB_COUNTRY_LOCATION",
-            "YOUTUBE_CHANNEL",
-            "AFFINITY_USER_INTEREST",
-            "IN_MARKET_USER_INTEREST",
-            "PARENTAL_STATUS",
-            "INCOME_RANGE",
-            "AGE_RANGE",
-            "GENDER",
-            "YOUTUBE_VIDEO",
-            "DEVICE",
-            "YOUTUBE_LINEUP",
-            "USER_LIST",
-            "LIFE_EVENT_USER_INTEREST",
-        ]
-    ]
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    locationCountryFilters: _list[GoogleAdsSearchads360V23Common__LocationInfo]
-    queryText: str
-    youtubeReachLocation: GoogleAdsSearchads360V23Common__LocationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListAudienceInsightsAttributesResponse(
-    typing.TypedDict, total=False
-):
-    attributes: _list[GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__ListBatchJobResultsResponse(
     typing.TypedDict, total=False
 ):
     nextPageToken: str
     results: _list[GoogleAdsSearchads360V23Services__BatchJobResult]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksAvailableDatesRequest(
-    typing.TypedDict, total=False
-):
-    applicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksAvailableDatesResponse(
-    typing.TypedDict, total=False
-):
-    supportedDates: GoogleAdsSearchads360V23Common__DateRange
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksLocationsRequest(
-    typing.TypedDict, total=False
-):
-    applicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksLocationsResponse(
-    typing.TypedDict, total=False
-):
-    benchmarksLocations: _list[GoogleAdsSearchads360V23Services__BenchmarksLocation]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksProductsRequest(
-    typing.TypedDict, total=False
-):
-    applicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksProductsResponse(
-    typing.TypedDict, total=False
-):
-    benchmarksProducts: _list[
-        GoogleAdsSearchads360V23Services__BenchmarksProductMetadata
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksSourcesRequest(
-    typing.TypedDict, total=False
-):
-    applicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    benchmarksSources: _list[
-        typing.Literal["UNSPECIFIED", "UNKNOWN", "INDUSTRY_VERTICAL"]
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksSourcesResponse(
-    typing.TypedDict, total=False
-):
-    benchmarksSources: _list[GoogleAdsSearchads360V23Services__BenchmarksSourceMetadata]
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__ListCampaignDraftAsyncErrorsResponse(
@@ -16625,125 +14604,9 @@ class GoogleAdsSearchads360V23Services__ListExperimentAsyncErrorsResponse(
     nextPageToken: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListInsightsEligibleDatesRequest(
-    typing.TypedDict, total=False
-):
-    insightsApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListInsightsEligibleDatesResponse(
-    typing.TypedDict, total=False
-):
-    dataMonths: _list[str]
-    lastThirtyDays: GoogleAdsSearchads360V23Common__DateRange
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListInvoicesResponse(
-    typing.TypedDict, total=False
-):
-    invoices: _list[GoogleAdsSearchads360V23Resources__Invoice]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPaymentsAccountsResponse(
-    typing.TypedDict, total=False
-):
-    paymentsAccounts: _list[GoogleAdsSearchads360V23Resources__PaymentsAccount]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableLocationsRequest(
-    typing.TypedDict, total=False
-):
-    reachApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableLocationsResponse(
-    typing.TypedDict, total=False
-):
-    plannableLocations: _list[GoogleAdsSearchads360V23Services__PlannableLocation]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableProductsRequest(
-    typing.TypedDict, total=False
-):
-    plannableLocationId: str
-    reachApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableProductsResponse(
-    typing.TypedDict, total=False
-):
-    productMetadata: _list[GoogleAdsSearchads360V23Services__ProductMetadata]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableUserInterestsRequest(
-    typing.TypedDict, total=False
-):
-    customerId: str
-    nameQuery: str
-    pathQuery: str
-    reachApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-    userInterestTaxonomyTypes: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "AFFINITY",
-            "IN_MARKET",
-            "MOBILE_APP_INSTALL_USER",
-            "VERTICAL_GEO",
-            "NEW_SMART_PHONE_USER",
-        ]
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableUserInterestsResponse(
-    typing.TypedDict, total=False
-):
-    plannableUserInterests: _list[
-        GoogleAdsSearchads360V23Services__PlannableUserInterest
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableUserListsRequest(
-    typing.TypedDict, total=False
-):
-    customerId: str
-    customerReachGroup: str
-    reachApplicationInfo: GoogleAdsSearchads360V23Common__AdditionalApplicationInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableUserListsResponse(
-    typing.TypedDict, total=False
-):
-    plannableUserLists: _list[GoogleAdsSearchads360V23Services__PlannableUserList]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ManualCpcBiddingStrategy(
-    typing.TypedDict, total=False
-):
-    dailyBudgetMicros: str
-    maxCpcBidMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MaximizeClicksBiddingStrategy(
-    typing.TypedDict, total=False
-):
-    dailyTargetSpendMicros: str
-    maxCpcBidCeilingMicros: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MaximizeConversionsBiddingStrategy(
-    typing.TypedDict, total=False
-):
-    dailyTargetSpendMicros: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MetricAttributes(typing.TypedDict, total=False):
     attributes: _list[GoogleAdsSearchads360V23Services_MetricAttributes_Attribute]
     name: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__Metrics(typing.TypedDict, total=False):
-    averageRateMetrics: GoogleAdsSearchads360V23Services__RateMetrics
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__MoveManagerLinkRequest(
@@ -16755,46 +14618,6 @@ class GoogleAdsSearchads360V23Services__MoveManagerLinkRequest(
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__MoveManagerLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalRequest(
-    typing.TypedDict, total=False
-):
-    operation: GoogleAdsSearchads360V23Services__AccountBudgetProposalOperation
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalResponse(
-    typing.TypedDict, total=False
-):
-    result: GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalResult
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountLinkRequest(
-    typing.TypedDict, total=False
-):
-    operation: GoogleAdsSearchads360V23Services__AccountLinkOperation
-    partialFailure: bool
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountLinkResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    result: GoogleAdsSearchads360V23Services__MutateAccountLinkResult
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountLinkResult(
     typing.TypedDict, total=False
 ):
     resourceName: str
@@ -17406,24 +15229,6 @@ class GoogleAdsSearchads360V23Services__MutateBiddingStrategyResult(
     typing.TypedDict, total=False
 ):
     biddingStrategy: GoogleAdsSearchads360V23Resources__BiddingStrategy
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateBillingSetupRequest(
-    typing.TypedDict, total=False
-):
-    operation: GoogleAdsSearchads360V23Services__BillingSetupOperation
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateBillingSetupResponse(
-    typing.TypedDict, total=False
-):
-    result: GoogleAdsSearchads360V23Services__MutateBillingSetupResult
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateBillingSetupResult(
-    typing.TypedDict, total=False
-):
     resourceName: str
 
 @typing.type_check_only
@@ -18163,42 +15968,6 @@ class GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConversionValue
     resourceName: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationRequest(
-    typing.TypedDict, total=False
-):
-    operation: GoogleAdsSearchads360V23Services__CustomerUserAccessInvitationOperation
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationResponse(
-    typing.TypedDict, total=False
-):
-    result: GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationResult
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessRequest(
-    typing.TypedDict, total=False
-):
-    operation: GoogleAdsSearchads360V23Services__CustomerUserAccessOperation
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessResponse(
-    typing.TypedDict, total=False
-):
-    result: GoogleAdsSearchads360V23Services__MutateCustomerUserAccessResult
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateCustomizerAttributeResult(
     typing.TypedDict, total=False
 ):
@@ -18289,119 +16058,6 @@ class GoogleAdsSearchads360V23Services__MutateGoalsResponse(
     results: _list[GoogleAdsSearchads360V23Services__MutateGoalResult]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordsRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[
-        GoogleAdsSearchads360V23Services__KeywordPlanAdGroupKeywordOperation
-    ]
-    partialFailure: bool
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordsResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordResult
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupsRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[GoogleAdsSearchads360V23Services__KeywordPlanAdGroupOperation]
-    partialFailure: bool
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupsResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupResult]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordsRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[
-        GoogleAdsSearchads360V23Services__KeywordPlanCampaignKeywordOperation
-    ]
-    partialFailure: bool
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordsResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordResult
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignsRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[GoogleAdsSearchads360V23Services__KeywordPlanCampaignOperation]
-    partialFailure: bool
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignsResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignResult]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlansRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[GoogleAdsSearchads360V23Services__KeywordPlanOperation]
-    partialFailure: bool
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlansResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[GoogleAdsSearchads360V23Services__MutateKeywordPlansResult]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlansResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateLabelResult(
     typing.TypedDict, total=False
 ):
@@ -18487,6 +16143,9 @@ class GoogleAdsSearchads360V23Services__MutateOperation(typing.TypedDict, total=
         GoogleAdsSearchads360V23Services__CampaignCustomizerOperation
     )
     campaignDraftOperation: GoogleAdsSearchads360V23Services__CampaignDraftOperation
+    campaignGoalConfigOperation: (
+        GoogleAdsSearchads360V23Services__CampaignGoalConfigOperation
+    )
     campaignGroupOperation: GoogleAdsSearchads360V23Services__CampaignGroupOperation
     campaignLabelOperation: GoogleAdsSearchads360V23Services__CampaignLabelOperation
     campaignOperation: GoogleAdsSearchads360V23Services__CampaignOperation
@@ -18528,19 +16187,6 @@ class GoogleAdsSearchads360V23Services__MutateOperation(typing.TypedDict, total=
     )
     experimentArmOperation: GoogleAdsSearchads360V23Services__ExperimentArmOperation
     experimentOperation: GoogleAdsSearchads360V23Services__ExperimentOperation
-    keywordPlanAdGroupKeywordOperation: (
-        GoogleAdsSearchads360V23Services__KeywordPlanAdGroupKeywordOperation
-    )
-    keywordPlanAdGroupOperation: (
-        GoogleAdsSearchads360V23Services__KeywordPlanAdGroupOperation
-    )
-    keywordPlanCampaignKeywordOperation: (
-        GoogleAdsSearchads360V23Services__KeywordPlanCampaignKeywordOperation
-    )
-    keywordPlanCampaignOperation: (
-        GoogleAdsSearchads360V23Services__KeywordPlanCampaignOperation
-    )
-    keywordPlanOperation: GoogleAdsSearchads360V23Services__KeywordPlanOperation
     labelOperation: GoogleAdsSearchads360V23Services__LabelOperation
     recommendationSubscriptionOperation: (
         GoogleAdsSearchads360V23Services__RecommendationSubscriptionOperation
@@ -18548,14 +16194,14 @@ class GoogleAdsSearchads360V23Services__MutateOperation(typing.TypedDict, total=
     remarketingActionOperation: (
         GoogleAdsSearchads360V23Services__RemarketingActionOperation
     )
+    searchAds360BiddingStrategyOperation: (
+        GoogleAdsSearchads360V23Services__SearchAds360BiddingStrategyOperation
+    )
     searchAds360CampaignOperation: (
         GoogleAdsSearchads360V23Services__SearchAds360CampaignOperation
     )
     sharedCriterionOperation: GoogleAdsSearchads360V23Services__SharedCriterionOperation
     sharedSetOperation: GoogleAdsSearchads360V23Services__SharedSetOperation
-    smartCampaignSettingOperation: (
-        GoogleAdsSearchads360V23Services__SmartCampaignSettingOperation
-    )
     userListOperation: GoogleAdsSearchads360V23Services__UserListOperation
 
 @typing.type_check_only
@@ -18621,6 +16267,9 @@ class GoogleAdsSearchads360V23Services__MutateOperationResponse(
         GoogleAdsSearchads360V23Services__MutateCampaignCustomizerResult
     )
     campaignDraftResult: GoogleAdsSearchads360V23Services__MutateCampaignDraftResult
+    campaignGoalConfigResult: (
+        GoogleAdsSearchads360V23Services__MutateCampaignGoalConfigResult
+    )
     campaignGroupResult: GoogleAdsSearchads360V23Services__MutateCampaignGroupResult
     campaignLabelResult: GoogleAdsSearchads360V23Services__MutateCampaignLabelResult
     campaignResult: GoogleAdsSearchads360V23Services__MutateCampaignResult
@@ -18662,19 +16311,6 @@ class GoogleAdsSearchads360V23Services__MutateOperationResponse(
     )
     experimentArmResult: GoogleAdsSearchads360V23Services__MutateExperimentArmResult
     experimentResult: GoogleAdsSearchads360V23Services__MutateExperimentResult
-    keywordPlanAdGroupKeywordResult: (
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordResult
-    )
-    keywordPlanAdGroupResult: (
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupResult
-    )
-    keywordPlanCampaignKeywordResult: (
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordResult
-    )
-    keywordPlanCampaignResult: (
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignResult
-    )
-    keywordPlanResult: GoogleAdsSearchads360V23Services__MutateKeywordPlansResult
     labelResult: GoogleAdsSearchads360V23Services__MutateLabelResult
     recommendationSubscriptionResult: (
         GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionResult
@@ -18682,14 +16318,14 @@ class GoogleAdsSearchads360V23Services__MutateOperationResponse(
     remarketingActionResult: (
         GoogleAdsSearchads360V23Services__MutateRemarketingActionResult
     )
+    searchAds360BiddingStrategyResult: (
+        GoogleAdsSearchads360V23Services__MutateSearchAds360BiddingStrategyResult
+    )
     searchAds360CampaignResult: (
         GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignResult
     )
     sharedCriterionResult: GoogleAdsSearchads360V23Services__MutateSharedCriterionResult
     sharedSetResult: GoogleAdsSearchads360V23Services__MutateSharedSetResult
-    smartCampaignSettingResult: (
-        GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingResult
-    )
     userListResult: GoogleAdsSearchads360V23Services__MutateUserListResult
 
 @typing.type_check_only
@@ -18743,6 +16379,15 @@ class GoogleAdsSearchads360V23Services__MutateRemarketingActionsResponse(
 ):
     partialFailureError: GoogleRpc__Status
     results: _list[GoogleAdsSearchads360V23Services__MutateRemarketingActionResult]
+
+@typing.type_check_only
+class GoogleAdsSearchads360V23Services__MutateSearchAds360BiddingStrategyResult(
+    typing.TypedDict, total=False
+):
+    resourceName: str
+    searchAds360BiddingStrategy: (
+        GoogleAdsSearchads360V23Resources__SearchAds360BiddingStrategy
+    )
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateSearchAds360CampaignResult(
@@ -18839,31 +16484,6 @@ class GoogleAdsSearchads360V23Services__MutateSharedSetsResponse(
     results: _list[GoogleAdsSearchads360V23Services__MutateSharedSetResult]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingResult(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-    smartCampaignSetting: GoogleAdsSearchads360V23Resources__SmartCampaignSetting
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingsRequest(
-    typing.TypedDict, total=False
-):
-    operations: _list[GoogleAdsSearchads360V23Services__SmartCampaignSettingOperation]
-    partialFailure: bool
-    responseContentType: typing.Literal[
-        "UNSPECIFIED", "RESOURCE_NAME_ONLY", "MUTABLE_RESOURCE"
-    ]
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingsResponse(
-    typing.TypedDict, total=False
-):
-    partialFailureError: GoogleRpc__Status
-    results: _list[GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingResult]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateUserListCustomerTypeResult(
     typing.TypedDict, total=False
 ):
@@ -18904,180 +16524,6 @@ class GoogleAdsSearchads360V23Services__MutateUserListsResponse(
 ):
     partialFailureError: GoogleRpc__Status
     results: _list[GoogleAdsSearchads360V23Services__MutateUserListResult]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__OfflineUserDataJobOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Common__UserData
-    remove: GoogleAdsSearchads360V23Common__UserData
-    removeAll: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__OnTargetAudienceMetrics(
-    typing.TypedDict, total=False
-):
-    censusAudienceSize: str
-    youtubeAudienceSize: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannableLocation(
-    typing.TypedDict, total=False
-):
-    countryCode: str
-    id: str
-    locationType: str
-    name: str
-    parentCountryId: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannableTargeting(
-    typing.TypedDict, total=False
-):
-    ageRanges: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "AGE_RANGE_18_24",
-            "AGE_RANGE_18_34",
-            "AGE_RANGE_18_44",
-            "AGE_RANGE_18_49",
-            "AGE_RANGE_18_54",
-            "AGE_RANGE_18_64",
-            "AGE_RANGE_18_65_UP",
-            "AGE_RANGE_21_34",
-            "AGE_RANGE_25_34",
-            "AGE_RANGE_25_44",
-            "AGE_RANGE_25_49",
-            "AGE_RANGE_25_54",
-            "AGE_RANGE_25_64",
-            "AGE_RANGE_25_65_UP",
-            "AGE_RANGE_35_44",
-            "AGE_RANGE_35_49",
-            "AGE_RANGE_35_54",
-            "AGE_RANGE_35_64",
-            "AGE_RANGE_35_65_UP",
-            "AGE_RANGE_45_54",
-            "AGE_RANGE_45_64",
-            "AGE_RANGE_45_65_UP",
-            "AGE_RANGE_50_65_UP",
-            "AGE_RANGE_55_64",
-            "AGE_RANGE_55_65_UP",
-            "AGE_RANGE_65_UP",
-        ]
-    ]
-    devices: _list[GoogleAdsSearchads360V23Common__DeviceInfo]
-    genders: _list[GoogleAdsSearchads360V23Common__GenderInfo]
-    networks: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "YOUTUBE",
-            "GOOGLE_VIDEO_PARTNERS",
-            "YOUTUBE_AND_GOOGLE_VIDEO_PARTNERS",
-        ]
-    ]
-    surfaceTargeting: GoogleAdsSearchads360V23Services__SurfaceTargetingCombinations
-    youtubeSelectLineups: _list[GoogleAdsSearchads360V23Services__YouTubeSelectLineUp]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannableUserInterest(
-    typing.TypedDict, total=False
-):
-    userInterest: GoogleAdsSearchads360V23Common__UserInterestInfo
-    userInterestDisplayName: str
-    userInterestPath: str
-    userInterestType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "AFFINITY",
-        "IN_MARKET",
-        "MOBILE_APP_INSTALL_USER",
-        "VERTICAL_GEO",
-        "NEW_SMART_PHONE_USER",
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannableUserList(
-    typing.TypedDict, total=False
-):
-    displayName: str
-    plannableStatus: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "PLANNABLE", "UNPLANNABLE"
-    ]
-    plannableUserListMetadata: (
-        GoogleAdsSearchads360V23Services__PlannableUserListMetadata
-    )
-    userListInfo: GoogleAdsSearchads360V23Common__UserListInfo
-    userListType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "REMARKETING",
-        "LOGICAL",
-        "EXTERNAL_REMARKETING",
-        "RULE_BASED",
-        "SIMILAR",
-        "CRM_BASED",
-        "LOOKALIKE",
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannableUserListMetadata(
-    typing.TypedDict, total=False
-):
-    userListCrmDataSourceType: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "FIRST_PARTY",
-        "THIRD_PARTY_CREDIT_BUREAU",
-        "THIRD_PARTY_VOTER_FILE",
-        "THIRD_PARTY_PARTNER_DATA",
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannedProduct(typing.TypedDict, total=False):
-    advancedProductTargeting: GoogleAdsSearchads360V23Services__AdvancedProductTargeting
-    budgetMicros: str
-    conversionRate: float
-    plannableProductCode: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannedProductForecast(
-    typing.TypedDict, total=False
-):
-    averageFrequency: float
-    conversions: float
-    onTargetCoviewImpressions: str
-    onTargetCoviewReach: str
-    onTargetImpressions: str
-    onTargetReach: str
-    totalCoviewImpressions: str
-    totalCoviewReach: str
-    totalImpressions: str
-    totalReach: str
-    trueviewViews: str
-    viewableImpressions: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__PlannedProductReachForecast(
-    typing.TypedDict, total=False
-):
-    costMicros: str
-    plannableProductCode: str
-    plannedProductForecast: GoogleAdsSearchads360V23Services__PlannedProductForecast
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ProductFilter(typing.TypedDict, total=False):
-    marketingObjectiveList: (
-        GoogleAdsSearchads360V23Services_ProductFilter_MarketingObjectiveList
-    )
-    productList: GoogleAdsSearchads360V23Services_ProductFilter_ProductList
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ProductMetadata(typing.TypedDict, total=False):
-    plannableProductCode: str
-    plannableProductName: str
-    plannableTargeting: GoogleAdsSearchads360V23Services__PlannableTargeting
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__PromoteCampaignDraftRequest(
@@ -19127,24 +16573,6 @@ class GoogleAdsSearchads360V23Services__ProvideLeadFeedbackResponse(
     ]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__RateMetrics(typing.TypedDict, total=False):
-    activeViewViewability: float
-    averageActiveViewCpm: float
-    averageCpc: float
-    averageCpe: float
-    averageCpi: float
-    averageCpm: float
-    clickThroughRate: float
-    engagementRate: float
-    interactionRate: float
-    trueviewAverageCpv: float
-    trueviewViewRate: float
-    videoCompletionP100Rate: float
-    videoCompletionP25Rate: float
-    videoCompletionP50Rate: float
-    videoCompletionP75Rate: float
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__RawEventConversionDimensionHeader(
     typing.TypedDict, total=False
 ):
@@ -19159,34 +16587,12 @@ class GoogleAdsSearchads360V23Services__RawEventConversionMetricHeader(
     name: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__ReachCurve(typing.TypedDict, total=False):
-    reachForecasts: _list[GoogleAdsSearchads360V23Services__ReachForecast]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ReachForecast(typing.TypedDict, total=False):
-    costMicros: str
-    forecast: GoogleAdsSearchads360V23Services__Forecast
-    plannedProductReachForecasts: _list[
-        GoogleAdsSearchads360V23Services__PlannedProductReachForecast
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__RecommendationSubscriptionOperation(
     typing.TypedDict, total=False
 ):
     create: GoogleAdsSearchads360V23Resources__RecommendationSubscription
     update: GoogleAdsSearchads360V23Resources__RecommendationSubscription
     updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RegenerateShareableLinkIdRequest(
-    typing.TypedDict, total=False
-): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RegenerateShareableLinkIdResponse(
-    typing.TypedDict, total=False
-): ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__RemarketingActionOperation(
@@ -19262,43 +16668,6 @@ class GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetR
     partialFailureError: GoogleRpc__Status
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveDataLinkRequest(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveDataLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveProductLinkInvitationRequest(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveProductLinkInvitationResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveProductLinkRequest(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-    validateOnly: bool
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveProductLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__RestatementValue(typing.TypedDict, total=False):
     adjustedValue: float
     currencyCode: str
@@ -19307,12 +16676,6 @@ class GoogleAdsSearchads360V23Services__RestatementValue(typing.TypedDict, total
 class GoogleAdsSearchads360V23Services__RunBatchJobRequest(
     typing.TypedDict, total=False
 ): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RunOfflineUserDataJobRequest(
-    typing.TypedDict, total=False
-):
-    validateOnly: bool
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__ScheduleExperimentMetadata(
@@ -19325,6 +16688,13 @@ class GoogleAdsSearchads360V23Services__ScheduleExperimentRequest(
     typing.TypedDict, total=False
 ):
     validateOnly: bool
+
+@typing.type_check_only
+class GoogleAdsSearchads360V23Services__SearchAds360BiddingStrategyOperation(
+    typing.TypedDict, total=False
+):
+    update: GoogleAdsSearchads360V23Resources__SearchAds360BiddingStrategy
+    updateMask: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__SearchAds360CampaignOperation(
@@ -19568,6 +16938,9 @@ class GoogleAdsSearchads360V23Services__SearchAds360Row(typing.TypedDict, total=
         GoogleAdsSearchads360V23Resources__RecommendationSubscription
     )
     remarketingAction: GoogleAdsSearchads360V23Resources__RemarketingAction
+    searchAds360BiddingStrategy: (
+        GoogleAdsSearchads360V23Resources__SearchAds360BiddingStrategy
+    )
     searchAds360Campaign: GoogleAdsSearchads360V23Resources__SearchAds360Campaign
     searchTermView: GoogleAdsSearchads360V23Resources__SearchTermView
     segments: GoogleAdsSearchads360V23Common__Segments
@@ -19684,80 +17057,6 @@ class GoogleAdsSearchads360V23Services__SharedSetOperation(
     updateMask: str
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__SiteSeed(typing.TypedDict, total=False):
-    site: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignEligibleDetails(
-    typing.TypedDict, total=False
-):
-    endDateTime: str
-    lastImpressionDateTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignEndedDetails(
-    typing.TypedDict, total=False
-):
-    endDateTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignNotEligibleDetails(
-    typing.TypedDict, total=False
-):
-    notEligibleReason: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "ACCOUNT_ISSUE",
-        "BILLING_ISSUE",
-        "BUSINESS_PROFILE_LOCATION_REMOVED",
-        "ALL_ADS_DISAPPROVED",
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignPausedDetails(
-    typing.TypedDict, total=False
-):
-    pausedDateTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignRemovedDetails(
-    typing.TypedDict, total=False
-):
-    removedDateTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignSettingOperation(
-    typing.TypedDict, total=False
-):
-    update: GoogleAdsSearchads360V23Resources__SmartCampaignSetting
-    updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SmartCampaignSuggestionInfo(
-    typing.TypedDict, total=False
-):
-    adSchedules: _list[GoogleAdsSearchads360V23Common__AdScheduleInfo]
-    businessContext: (
-        GoogleAdsSearchads360V23Services_SmartCampaignSuggestionInfo_BusinessContext
-    )
-    businessProfileLocation: str
-    finalUrl: str
-    keywordThemes: _list[GoogleAdsSearchads360V23Common__KeywordThemeInfo]
-    languageCode: str
-    locationList: (
-        GoogleAdsSearchads360V23Services_SmartCampaignSuggestionInfo_LocationList
-    )
-    proximity: GoogleAdsSearchads360V23Common__ProximityInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__StartIdentityVerificationRequest(
-    typing.TypedDict, total=False
-):
-    verificationProgram: typing.Literal[
-        "UNSPECIFIED", "UNKNOWN", "ADVERTISER_IDENTITY_VERIFICATION"
-    ]
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsRequest(
     typing.TypedDict, total=False
 ):
@@ -19779,63 +17078,6 @@ class GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsResponse(
     ]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestKeywordThemeConstantsRequest(
-    typing.TypedDict, total=False
-):
-    countryCode: str
-    languageCode: str
-    queryText: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestKeywordThemeConstantsResponse(
-    typing.TypedDict, total=False
-):
-    keywordThemeConstants: _list[
-        GoogleAdsSearchads360V23Resources__KeywordThemeConstant
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestKeywordThemesRequest(
-    typing.TypedDict, total=False
-):
-    suggestionInfo: GoogleAdsSearchads360V23Services__SmartCampaignSuggestionInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestKeywordThemesResponse(
-    typing.TypedDict, total=False
-):
-    keywordThemes: _list[
-        GoogleAdsSearchads360V23Services_SuggestKeywordThemesResponse_KeywordTheme
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestSmartCampaignAdRequest(
-    typing.TypedDict, total=False
-):
-    suggestionInfo: GoogleAdsSearchads360V23Services__SmartCampaignSuggestionInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestSmartCampaignAdResponse(
-    typing.TypedDict, total=False
-):
-    adInfo: GoogleAdsSearchads360V23Common__SmartCampaignAdInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestSmartCampaignBudgetOptionsRequest(
-    typing.TypedDict, total=False
-):
-    campaign: str
-    suggestionInfo: GoogleAdsSearchads360V23Services__SmartCampaignSuggestionInfo
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestSmartCampaignBudgetOptionsResponse(
-    typing.TypedDict, total=False
-):
-    high: GoogleAdsSearchads360V23Services_SuggestSmartCampaignBudgetOptionsResponse_BudgetOption
-    low: GoogleAdsSearchads360V23Services_SuggestSmartCampaignBudgetOptionsResponse_BudgetOption
-    recommended: GoogleAdsSearchads360V23Services_SuggestSmartCampaignBudgetOptionsResponse_BudgetOption
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__SuggestTravelAssetsRequest(
     typing.TypedDict, total=False
 ):
@@ -19847,31 +17089,6 @@ class GoogleAdsSearchads360V23Services__SuggestTravelAssetsResponse(
     typing.TypedDict, total=False
 ):
     hotelAssetSuggestions: _list[GoogleAdsSearchads360V23Services__HotelAssetSuggestion]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SurfaceTargeting(typing.TypedDict, total=False):
-    surfaces: _list[
-        typing.Literal[
-            "UNSPECIFIED",
-            "UNKNOWN",
-            "DISCOVER_FEED",
-            "GMAIL",
-            "IN_FEED",
-            "IN_STREAM_BUMPER",
-            "IN_STREAM_NON_SKIPPABLE",
-            "IN_STREAM_SKIPPABLE",
-            "SHORTS",
-        ]
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SurfaceTargetingCombinations(
-    typing.TypedDict, total=False
-):
-    availableTargetingCombinations: _list[
-        GoogleAdsSearchads360V23Services__SurfaceTargeting
-    ]
-    defaultTargeting: GoogleAdsSearchads360V23Services__SurfaceTargeting
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__SurveyDissatisfied(
@@ -19902,122 +17119,6 @@ class GoogleAdsSearchads360V23Services__SurveySatisfied(typing.TypedDict, total=
         "SERVICE_RELATED",
         "HIGH_VALUE_SERVICE",
     ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__TargetFrequencySettings(
-    typing.TypedDict, total=False
-):
-    targetFrequency: int
-    timeUnit: typing.Literal["UNSPECIFIED", "UNKNOWN", "WEEKLY", "MONTHLY"]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__Targeting(typing.TypedDict, total=False):
-    ageRange: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "AGE_RANGE_18_24",
-        "AGE_RANGE_18_34",
-        "AGE_RANGE_18_44",
-        "AGE_RANGE_18_49",
-        "AGE_RANGE_18_54",
-        "AGE_RANGE_18_64",
-        "AGE_RANGE_18_65_UP",
-        "AGE_RANGE_21_34",
-        "AGE_RANGE_25_34",
-        "AGE_RANGE_25_44",
-        "AGE_RANGE_25_49",
-        "AGE_RANGE_25_54",
-        "AGE_RANGE_25_64",
-        "AGE_RANGE_25_65_UP",
-        "AGE_RANGE_35_44",
-        "AGE_RANGE_35_49",
-        "AGE_RANGE_35_54",
-        "AGE_RANGE_35_64",
-        "AGE_RANGE_35_65_UP",
-        "AGE_RANGE_45_54",
-        "AGE_RANGE_45_64",
-        "AGE_RANGE_45_65_UP",
-        "AGE_RANGE_50_65_UP",
-        "AGE_RANGE_55_64",
-        "AGE_RANGE_55_65_UP",
-        "AGE_RANGE_65_UP",
-    ]
-    audienceTargeting: GoogleAdsSearchads360V23Services__AudienceTargeting
-    devices: _list[GoogleAdsSearchads360V23Common__DeviceInfo]
-    genders: _list[GoogleAdsSearchads360V23Common__GenderInfo]
-    network: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "YOUTUBE",
-        "GOOGLE_VIDEO_PARTNERS",
-        "YOUTUBE_AND_GOOGLE_VIDEO_PARTNERS",
-    ]
-    plannableLocationId: str
-    plannableLocationIds: _list[str]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__TargetingSuggestionMetrics(
-    typing.TypedDict, total=False
-):
-    ageRanges: _list[GoogleAdsSearchads360V23Common__AgeRangeInfo]
-    coverage: float
-    gender: GoogleAdsSearchads360V23Common__GenderInfo
-    index: float
-    locations: _list[GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadata]
-    parentalStatus: GoogleAdsSearchads360V23Common__ParentalStatusInfo
-    potentialYoutubeReach: str
-    userInterests: _list[
-        GoogleAdsSearchads360V23Common__AudienceInsightsAttributeMetadataGroup
-    ]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UnusableAdGroup(typing.TypedDict, total=False):
-    adGroup: str
-    campaign: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UpdateDataLinkRequest(
-    typing.TypedDict, total=False
-):
-    dataLinkStatus: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "REQUESTED",
-        "PENDING_APPROVAL",
-        "ENABLED",
-        "DISABLED",
-        "REVOKED",
-        "REJECTED",
-    ]
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UpdateDataLinkResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UpdateProductLinkInvitationRequest(
-    typing.TypedDict, total=False
-):
-    productLinkInvitationStatus: typing.Literal[
-        "UNSPECIFIED",
-        "UNKNOWN",
-        "ACCEPTED",
-        "REQUESTED",
-        "PENDING_APPROVAL",
-        "REVOKED",
-        "REJECTED",
-        "EXPIRED",
-    ]
-    resourceName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UpdateProductLinkInvitationResponse(
-    typing.TypedDict, total=False
-):
-    resourceName: str
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__UploadCallConversionsRequest(
@@ -20069,33 +17170,6 @@ class GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsResponse(
     results: _list[GoogleAdsSearchads360V23Services__ConversionAdjustmentResult]
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__UploadUserDataRequest(
-    typing.TypedDict, total=False
-):
-    customerMatchUserListMetadata: (
-        GoogleAdsSearchads360V23Common__CustomerMatchUserListMetadata
-    )
-    operations: _list[GoogleAdsSearchads360V23Services__UserDataOperation]
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UploadUserDataResponse(
-    typing.TypedDict, total=False
-):
-    receivedOperationsCount: int
-    uploadDateTime: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UrlSeed(typing.TypedDict, total=False):
-    url: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UserDataOperation(
-    typing.TypedDict, total=False
-):
-    create: GoogleAdsSearchads360V23Common__UserData
-    remove: GoogleAdsSearchads360V23Common__UserData
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__UserListCustomerTypeOperation(
     typing.TypedDict, total=False
 ):
@@ -20110,19 +17184,6 @@ class GoogleAdsSearchads360V23Services__UserListOperation(
     remove: str
     update: GoogleAdsSearchads360V23Resources__UserList
     updateMask: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__YouTubeSelectLineUp(
-    typing.TypedDict, total=False
-):
-    lineupId: str
-    lineupName: str
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__YouTubeSelectSettings(
-    typing.TypedDict, total=False
-):
-    lineupId: str
 
 @typing.type_check_only
 class GoogleLongrunning__Operation(typing.TypedDict, total=False):
@@ -20140,9 +17201,3 @@ class GoogleRpc__Status(typing.TypedDict, total=False):
     code: int
     details: _list[dict[str, typing.Any]]
     message: str
-
-@typing.type_check_only
-class GoogleType__Money(typing.TypedDict, total=False):
-    currencyCode: str
-    nanos: int
-    units: str

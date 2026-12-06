@@ -97,6 +97,7 @@ class BucketStorageLayout(typing.TypedDict, total=False):
     kind: str
     location: str
     locationType: str
+    rapidCacheInfo: dict[str, typing.Any]
 
 @typing.type_check_only
 class Buckets(typing.TypedDict, total=False):
@@ -114,19 +115,6 @@ class BulkRestoreObjectsRequest(typing.TypedDict, total=False):
     matchGlobs: _list[str]
     softDeletedAfterTime: str
     softDeletedBeforeTime: str
-
-@typing.type_check_only
-class Channel(typing.TypedDict, total=False):
-    address: str
-    expiration: str
-    id: str
-    kind: str
-    params: dict[str, typing.Any]
-    payload: bool
-    resourceId: str
-    resourceUri: str
-    token: str
-    type: str
 
 @typing.type_check_only
 class ComposeRequest(typing.TypedDict, total=False):
@@ -282,6 +270,7 @@ class Object(typing.TypedDict, total=False):
     timeFinalized: str
     timeStorageClassUpdated: str
     updated: str
+    zonalAvailabilityInfo: dict[str, typing.Any]
 
 @typing.type_check_only
 class ObjectAccessControl(typing.TypedDict, total=False):
@@ -307,6 +296,17 @@ class ObjectAccessControls(typing.TypedDict, total=False):
 @typing.type_check_only
 class ObjectCustomContextPayload(typing.TypedDict, total=False):
     createTime: str
+    extendedDataTypeUrl: str
+    updateTime: str
+    value: str
+
+@typing.type_check_only
+class ObjectFullContext(typing.TypedDict, total=False):
+    createTime: str
+    extendedData: dict[str, typing.Any]
+    key: str
+    kind: str
+    type: typing.Literal["CUSTOM"]
     updateTime: str
     value: str
 

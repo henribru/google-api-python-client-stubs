@@ -250,6 +250,7 @@ class WebApp(typing.TypedDict, total=False):
     displayName: str
     etag: str
     expireTime: str
+    labels: dict[str, typing.Any]
     name: str
     projectId: str
     state: typing.Literal["STATE_UNSPECIFIED", "ACTIVE", "DELETED"]

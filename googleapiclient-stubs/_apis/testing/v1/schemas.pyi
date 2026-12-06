@@ -28,6 +28,7 @@ class AndroidInstrumentationTest(typing.TypedDict, total=False):
     appApk: FileReference
     appBundle: AppBundle
     appPackageId: str
+    instrumentInPrivateComputeCore: bool
     orchestratorOption: typing.Literal[
         "ORCHESTRATOR_OPTION_UNSPECIFIED", "USE_ORCHESTRATOR", "DO_NOT_USE_ORCHESTRATOR"
     ]

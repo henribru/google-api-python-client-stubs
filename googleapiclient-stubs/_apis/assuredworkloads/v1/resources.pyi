@@ -13,230 +13,9 @@ _list = list
 @typing.type_check_only
 class AssuredworkloadsResource(googleapiclient.discovery.Resource):
     @typing.type_check_only
-    class AssuredworkloadsResource(googleapiclient.discovery.Resource):
-        def archiveResourceEvents(
-            self,
-            *,
-            body: GoogleCloudAssuredworkloadsV1ArchiveResourceEventsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleCloudAssuredworkloadsV1ArchiveResourceEventsResponseHttpRequest: ...
-        def revertArchivedResourceEvents(
-            self,
-            *,
-            body: GoogleCloudAssuredworkloadsV1RevertArchivedResourceEventsRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleCloudAssuredworkloadsV1RevertArchivedResourceEventsResponseHttpRequest
-        ): ...
-
-    @typing.type_check_only
-    class FoldersResource(googleapiclient.discovery.Resource):
-        @typing.type_check_only
-        class LocationsResource(googleapiclient.discovery.Resource):
-            @typing.type_check_only
-            class DbFindingSummariesResource(googleapiclient.discovery.Resource):
-                def list(
-                    self,
-                    *,
-                    parent: str,
-                    filter: str | None = ...,
-                    pageSize: int | None = ...,
-                    pageToken: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest: ...
-                def list_next(
-                    self,
-                    previous_request: GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest,
-                    previous_response: GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse,
-                ) -> (
-                    GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest
-                    | None
-                ): ...
-
-            @typing.type_check_only
-            class DbFrameworkComplianceReportsResource(
-                googleapiclient.discovery.Resource
-            ):
-                @typing.type_check_only
-                class DbControlComplianceSummariesResource(
-                    googleapiclient.discovery.Resource
-                ):
-                    def list(
-                        self,
-                        *,
-                        parent: str,
-                        filter: str | None = ...,
-                        pageSize: int | None = ...,
-                        pageToken: str | None = ...,
-                        **kwargs: typing.Any,
-                    ) -> GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest: ...
-                    def list_next(
-                        self,
-                        previous_request: GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest,
-                        previous_response: GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse,
-                    ) -> (
-                        GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest
-                        | None
-                    ): ...
-
-                def aggregate(
-                    self,
-                    *,
-                    name: str,
-                    filter: str | None = ...,
-                    interval_endTime: str | None = ...,
-                    interval_startTime: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponseHttpRequest: ...
-                def fetch(
-                    self,
-                    *,
-                    name: str,
-                    endTime: str | None = ...,
-                    filter: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponseHttpRequest: ...
-                def dbControlComplianceSummaries(
-                    self,
-                ) -> DbControlComplianceSummariesResource: ...
-
-            @typing.type_check_only
-            class DbFrameworkComplianceSummariesResource(
-                googleapiclient.discovery.Resource
-            ):
-                def list(
-                    self,
-                    *,
-                    parent: str,
-                    filter: str | None = ...,
-                    pageSize: int | None = ...,
-                    pageToken: str | None = ...,
-                    view: typing.Literal[
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_UNSPECIFIED",
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_BASIC",
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL",
-                    ]
-                    | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest: ...
-                def list_next(
-                    self,
-                    previous_request: GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest,
-                    previous_response: GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse,
-                ) -> (
-                    GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest
-                    | None
-                ): ...
-
-            def dbFindingSummaries(self) -> DbFindingSummariesResource: ...
-            def dbFrameworkComplianceReports(
-                self,
-            ) -> DbFrameworkComplianceReportsResource: ...
-            def dbFrameworkComplianceSummaries(
-                self,
-            ) -> DbFrameworkComplianceSummariesResource: ...
-
-        def locations(self) -> LocationsResource: ...
-
-    @typing.type_check_only
     class OrganizationsResource(googleapiclient.discovery.Resource):
         @typing.type_check_only
         class LocationsResource(googleapiclient.discovery.Resource):
-            @typing.type_check_only
-            class DbFindingSummariesResource(googleapiclient.discovery.Resource):
-                def list(
-                    self,
-                    *,
-                    parent: str,
-                    filter: str | None = ...,
-                    pageSize: int | None = ...,
-                    pageToken: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest: ...
-                def list_next(
-                    self,
-                    previous_request: GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest,
-                    previous_response: GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse,
-                ) -> (
-                    GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest
-                    | None
-                ): ...
-
-            @typing.type_check_only
-            class DbFrameworkComplianceReportsResource(
-                googleapiclient.discovery.Resource
-            ):
-                @typing.type_check_only
-                class DbControlComplianceSummariesResource(
-                    googleapiclient.discovery.Resource
-                ):
-                    def list(
-                        self,
-                        *,
-                        parent: str,
-                        filter: str | None = ...,
-                        pageSize: int | None = ...,
-                        pageToken: str | None = ...,
-                        **kwargs: typing.Any,
-                    ) -> GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest: ...
-                    def list_next(
-                        self,
-                        previous_request: GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest,
-                        previous_response: GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse,
-                    ) -> (
-                        GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest
-                        | None
-                    ): ...
-
-                def aggregate(
-                    self,
-                    *,
-                    name: str,
-                    filter: str | None = ...,
-                    interval_endTime: str | None = ...,
-                    interval_startTime: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponseHttpRequest: ...
-                def fetch(
-                    self,
-                    *,
-                    name: str,
-                    endTime: str | None = ...,
-                    filter: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponseHttpRequest: ...
-                def dbControlComplianceSummaries(
-                    self,
-                ) -> DbControlComplianceSummariesResource: ...
-
-            @typing.type_check_only
-            class DbFrameworkComplianceSummariesResource(
-                googleapiclient.discovery.Resource
-            ):
-                def list(
-                    self,
-                    *,
-                    parent: str,
-                    filter: str | None = ...,
-                    pageSize: int | None = ...,
-                    pageToken: str | None = ...,
-                    view: typing.Literal[
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_UNSPECIFIED",
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_BASIC",
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL",
-                    ]
-                    | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest: ...
-                def list_next(
-                    self,
-                    previous_request: GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest,
-                    previous_response: GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse,
-                ) -> (
-                    GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest
-                    | None
-                ): ...
-
             @typing.type_check_only
             class OperationsResource(googleapiclient.discovery.Resource):
                 def get(
@@ -296,7 +75,16 @@ class AssuredworkloadsResource(googleapiclient.discovery.Resource):
                         **kwargs: typing.Any,
                     ) -> GoogleCloudAssuredworkloadsV1AcknowledgeViolationResponseHttpRequest: ...
                     def get(
-                        self, *, name: str, **kwargs: typing.Any
+                        self,
+                        *,
+                        name: str,
+                        view: typing.Literal[
+                            "VIOLATION_VIEW_UNSPECIFIED",
+                            "VIOLATION_VIEW_ASSURED_WORKLOADS",
+                            "VIOLATION_VIEW_DATA_BOUNDARY",
+                        ]
+                        | None = ...,
+                        **kwargs: typing.Any,
                     ) -> GoogleCloudAssuredworkloadsV1ViolationHttpRequest: ...
                     def list(
                         self,
@@ -308,6 +96,12 @@ class AssuredworkloadsResource(googleapiclient.discovery.Resource):
                         orderBy: str | None = ...,
                         pageSize: int | None = ...,
                         pageToken: str | None = ...,
+                        view: typing.Literal[
+                            "VIOLATION_VIEW_UNSPECIFIED",
+                            "VIOLATION_VIEW_ASSURED_WORKLOADS",
+                            "VIOLATION_VIEW_DATA_BOUNDARY",
+                        ]
+                        | None = ...,
                         **kwargs: typing.Any,
                     ) -> (
                         GoogleCloudAssuredworkloadsV1ListViolationsResponseHttpRequest
@@ -402,124 +196,8 @@ class AssuredworkloadsResource(googleapiclient.discovery.Resource):
                 def updates(self) -> UpdatesResource: ...
                 def violations(self) -> ViolationsResource: ...
 
-            def dbFindingSummaries(self) -> DbFindingSummariesResource: ...
-            def dbFrameworkComplianceReports(
-                self,
-            ) -> DbFrameworkComplianceReportsResource: ...
-            def dbFrameworkComplianceSummaries(
-                self,
-            ) -> DbFrameworkComplianceSummariesResource: ...
             def operations(self) -> OperationsResource: ...
             def workloads(self) -> WorkloadsResource: ...
-
-        def locations(self) -> LocationsResource: ...
-
-    @typing.type_check_only
-    class ProjectsResource(googleapiclient.discovery.Resource):
-        @typing.type_check_only
-        class LocationsResource(googleapiclient.discovery.Resource):
-            @typing.type_check_only
-            class DbFindingSummariesResource(googleapiclient.discovery.Resource):
-                def list(
-                    self,
-                    *,
-                    parent: str,
-                    filter: str | None = ...,
-                    pageSize: int | None = ...,
-                    pageToken: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest: ...
-                def list_next(
-                    self,
-                    previous_request: GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest,
-                    previous_response: GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse,
-                ) -> (
-                    GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest
-                    | None
-                ): ...
-
-            @typing.type_check_only
-            class DbFrameworkComplianceReportsResource(
-                googleapiclient.discovery.Resource
-            ):
-                @typing.type_check_only
-                class DbControlComplianceSummariesResource(
-                    googleapiclient.discovery.Resource
-                ):
-                    def list(
-                        self,
-                        *,
-                        parent: str,
-                        filter: str | None = ...,
-                        pageSize: int | None = ...,
-                        pageToken: str | None = ...,
-                        **kwargs: typing.Any,
-                    ) -> GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest: ...
-                    def list_next(
-                        self,
-                        previous_request: GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest,
-                        previous_response: GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse,
-                    ) -> (
-                        GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest
-                        | None
-                    ): ...
-
-                def aggregate(
-                    self,
-                    *,
-                    name: str,
-                    filter: str | None = ...,
-                    interval_endTime: str | None = ...,
-                    interval_startTime: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponseHttpRequest: ...
-                def fetch(
-                    self,
-                    *,
-                    name: str,
-                    endTime: str | None = ...,
-                    filter: str | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponseHttpRequest: ...
-                def dbControlComplianceSummaries(
-                    self,
-                ) -> DbControlComplianceSummariesResource: ...
-
-            @typing.type_check_only
-            class DbFrameworkComplianceSummariesResource(
-                googleapiclient.discovery.Resource
-            ):
-                def list(
-                    self,
-                    *,
-                    parent: str,
-                    filter: str | None = ...,
-                    pageSize: int | None = ...,
-                    pageToken: str | None = ...,
-                    view: typing.Literal[
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_UNSPECIFIED",
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_BASIC",
-                        "FRAMEWORK_COMPLIANCE_SUMMARY_VIEW_FULL",
-                    ]
-                    | None = ...,
-                    **kwargs: typing.Any,
-                ) -> GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest: ...
-                def list_next(
-                    self,
-                    previous_request: GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest,
-                    previous_response: GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse,
-                ) -> (
-                    GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest
-                    | None
-                ): ...
-
-            def dbFindingSummaries(self) -> DbFindingSummariesResource: ...
-            def dbFrameworkComplianceReports(
-                self,
-            ) -> DbFrameworkComplianceReportsResource: ...
-            def dbFrameworkComplianceSummaries(
-                self,
-            ) -> DbFrameworkComplianceSummariesResource: ...
 
         def locations(self) -> LocationsResource: ...
 
@@ -535,10 +213,7 @@ class AssuredworkloadsResource(googleapiclient.discovery.Resource):
         ]
         | None = None,
     ) -> googleapiclient.http.BatchHttpRequest: ...
-    def assuredworkloads(self) -> AssuredworkloadsResource: ...
-    def folders(self) -> FoldersResource: ...
     def organizations(self) -> OrganizationsResource: ...
-    def projects(self) -> ProjectsResource: ...
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1AcknowledgeViolationResponseHttpRequest(
@@ -551,16 +226,6 @@ class GoogleCloudAssuredworkloadsV1AcknowledgeViolationResponseHttpRequest(
     ) -> GoogleCloudAssuredworkloadsV1AcknowledgeViolationResponse: ...
 
 @typing.type_check_only
-class GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1AggregateDbFrameworkComplianceReportResponse: ...
-
-@typing.type_check_only
 class GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -569,16 +234,6 @@ class GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse: ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ArchiveResourceEventsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1ArchiveResourceEventsResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1EnableComplianceUpdatesResponseHttpRequest(
@@ -599,46 +254,6 @@ class GoogleCloudAssuredworkloadsV1EnableResourceMonitoringResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAssuredworkloadsV1EnableResourceMonitoringResponse: ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1FetchDbFrameworkComplianceReportResponse: ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1ListDbControlComplianceSummariesResponse: ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1ListDbFindingSummariesResponse: ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1ListDbFrameworkComplianceSummariesResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1ListViolationsResponseHttpRequest(
@@ -679,16 +294,6 @@ class GoogleCloudAssuredworkloadsV1RestrictAllowedResourcesResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAssuredworkloadsV1RestrictAllowedResourcesResponse: ...
-
-@typing.type_check_only
-class GoogleCloudAssuredworkloadsV1RevertArchivedResourceEventsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleCloudAssuredworkloadsV1RevertArchivedResourceEventsResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAssuredworkloadsV1ViolationHttpRequest(

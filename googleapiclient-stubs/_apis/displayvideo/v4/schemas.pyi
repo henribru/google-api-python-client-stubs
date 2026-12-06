@@ -1408,27 +1408,6 @@ class BusinessChainTargetingOptionDetails(typing.TypedDict, total=False):
         "GEO_REGION_TYPE_COLLOQUIAL_AREA",
         "GEO_REGION_TYPE_POST_TOWN",
         "GEO_REGION_TYPE_WARD",
-        "GEO_REGION_TYPE_TOWN",
-        "GEO_REGION_TYPE_VILLAGE",
-        "GEO_REGION_TYPE_CITY_DISTRICT",
-        "GEO_REGION_TYPE_SUBURB",
-        "GEO_REGION_TYPE_HAMLET",
-        "GEO_REGION_TYPE_MUNICIPAL_DISTRICT",
-        "GEO_REGION_TYPE_COMMUNITY",
-        "GEO_REGION_TYPE_TOWNSHIP",
-        "GEO_REGION_TYPE_URBAN_DISTRICT",
-        "GEO_REGION_TYPE_RESIDENTIAL_AREA",
-        "GEO_REGION_TYPE_INDEPENDENT_CITY",
-        "GEO_REGION_TYPE_SECTOR",
-        "GEO_REGION_TYPE_AREA",
-        "GEO_REGION_TYPE_ESTATE",
-        "GEO_REGION_TYPE_PARISH",
-        "GEO_REGION_TYPE_SETTLEMENT",
-        "GEO_REGION_TYPE_ZONE",
-        "GEO_REGION_TYPE_COLONY",
-        "GEO_REGION_TYPE_INDUSTRIAL_AREA",
-        "GEO_REGION_TYPE_PROVINCIAL_CITY",
-        "GEO_REGION_TYPE_RURAL_DISTRICT",
     ]
 
 @typing.type_check_only
@@ -1518,12 +1497,24 @@ class CarrierAndIspTargetingOptionDetails(typing.TypedDict, total=False):
 @typing.type_check_only
 class CategoryAssignedTargetingOptionDetails(typing.TypedDict, total=False):
     displayName: str
+    exclusionStatus: typing.Literal[
+        "CATEGORY_EXCLUSION_STATUS_UNSPECIFIED",
+        "CATEGORY_EXCLUSION_STATUS_ALLOWED",
+        "CATEGORY_EXCLUSION_STATUS_DEPRECATED",
+        "CATEGORY_EXCLUSION_STATUS_NOT_ALLOWED",
+    ]
     negative: bool
     targetingOptionId: str
 
 @typing.type_check_only
 class CategoryTargetingOptionDetails(typing.TypedDict, total=False):
     displayName: str
+    exclusionStatus: typing.Literal[
+        "CATEGORY_EXCLUSION_STATUS_UNSPECIFIED",
+        "CATEGORY_EXCLUSION_STATUS_ALLOWED",
+        "CATEGORY_EXCLUSION_STATUS_DEPRECATED",
+        "CATEGORY_EXCLUSION_STATUS_NOT_ALLOWED",
+    ]
 
 @typing.type_check_only
 class Channel(typing.TypedDict, total=False):
@@ -3223,27 +3214,6 @@ class GeoRegionAssignedTargetingOptionDetails(typing.TypedDict, total=False):
         "GEO_REGION_TYPE_COLLOQUIAL_AREA",
         "GEO_REGION_TYPE_POST_TOWN",
         "GEO_REGION_TYPE_WARD",
-        "GEO_REGION_TYPE_TOWN",
-        "GEO_REGION_TYPE_VILLAGE",
-        "GEO_REGION_TYPE_CITY_DISTRICT",
-        "GEO_REGION_TYPE_SUBURB",
-        "GEO_REGION_TYPE_HAMLET",
-        "GEO_REGION_TYPE_MUNICIPAL_DISTRICT",
-        "GEO_REGION_TYPE_COMMUNITY",
-        "GEO_REGION_TYPE_TOWNSHIP",
-        "GEO_REGION_TYPE_URBAN_DISTRICT",
-        "GEO_REGION_TYPE_RESIDENTIAL_AREA",
-        "GEO_REGION_TYPE_INDEPENDENT_CITY",
-        "GEO_REGION_TYPE_SECTOR",
-        "GEO_REGION_TYPE_AREA",
-        "GEO_REGION_TYPE_ESTATE",
-        "GEO_REGION_TYPE_PARISH",
-        "GEO_REGION_TYPE_SETTLEMENT",
-        "GEO_REGION_TYPE_ZONE",
-        "GEO_REGION_TYPE_COLONY",
-        "GEO_REGION_TYPE_INDUSTRIAL_AREA",
-        "GEO_REGION_TYPE_PROVINCIAL_CITY",
-        "GEO_REGION_TYPE_RURAL_DISTRICT",
     ]
     negative: bool
     targetingOptionId: str
@@ -3296,27 +3266,6 @@ class GeoRegionTargetingOptionDetails(typing.TypedDict, total=False):
         "GEO_REGION_TYPE_COLLOQUIAL_AREA",
         "GEO_REGION_TYPE_POST_TOWN",
         "GEO_REGION_TYPE_WARD",
-        "GEO_REGION_TYPE_TOWN",
-        "GEO_REGION_TYPE_VILLAGE",
-        "GEO_REGION_TYPE_CITY_DISTRICT",
-        "GEO_REGION_TYPE_SUBURB",
-        "GEO_REGION_TYPE_HAMLET",
-        "GEO_REGION_TYPE_MUNICIPAL_DISTRICT",
-        "GEO_REGION_TYPE_COMMUNITY",
-        "GEO_REGION_TYPE_TOWNSHIP",
-        "GEO_REGION_TYPE_URBAN_DISTRICT",
-        "GEO_REGION_TYPE_RESIDENTIAL_AREA",
-        "GEO_REGION_TYPE_INDEPENDENT_CITY",
-        "GEO_REGION_TYPE_SECTOR",
-        "GEO_REGION_TYPE_AREA",
-        "GEO_REGION_TYPE_ESTATE",
-        "GEO_REGION_TYPE_PARISH",
-        "GEO_REGION_TYPE_SETTLEMENT",
-        "GEO_REGION_TYPE_ZONE",
-        "GEO_REGION_TYPE_COLONY",
-        "GEO_REGION_TYPE_INDUSTRIAL_AREA",
-        "GEO_REGION_TYPE_PROVINCIAL_CITY",
-        "GEO_REGION_TYPE_RURAL_DISTRICT",
     ]
 
 @typing.type_check_only
@@ -4637,27 +4586,6 @@ class PlannableLocation(typing.TypedDict, total=False):
         "GEO_REGION_TYPE_COLLOQUIAL_AREA",
         "GEO_REGION_TYPE_POST_TOWN",
         "GEO_REGION_TYPE_WARD",
-        "GEO_REGION_TYPE_TOWN",
-        "GEO_REGION_TYPE_VILLAGE",
-        "GEO_REGION_TYPE_CITY_DISTRICT",
-        "GEO_REGION_TYPE_SUBURB",
-        "GEO_REGION_TYPE_HAMLET",
-        "GEO_REGION_TYPE_MUNICIPAL_DISTRICT",
-        "GEO_REGION_TYPE_COMMUNITY",
-        "GEO_REGION_TYPE_TOWNSHIP",
-        "GEO_REGION_TYPE_URBAN_DISTRICT",
-        "GEO_REGION_TYPE_RESIDENTIAL_AREA",
-        "GEO_REGION_TYPE_INDEPENDENT_CITY",
-        "GEO_REGION_TYPE_SECTOR",
-        "GEO_REGION_TYPE_AREA",
-        "GEO_REGION_TYPE_ESTATE",
-        "GEO_REGION_TYPE_PARISH",
-        "GEO_REGION_TYPE_SETTLEMENT",
-        "GEO_REGION_TYPE_ZONE",
-        "GEO_REGION_TYPE_COLONY",
-        "GEO_REGION_TYPE_INDUSTRIAL_AREA",
-        "GEO_REGION_TYPE_PROVINCIAL_CITY",
-        "GEO_REGION_TYPE_RURAL_DISTRICT",
     ]
     name: str
     parentPlannableLocationId: str
@@ -5417,6 +5345,7 @@ class ThirdPartyVendorConfig(typing.TypedDict, total=False):
         "THIRD_PARTY_VENDOR_INTAGE",
         "THIRD_PARTY_VENDOR_MACROMILL",
         "THIRD_PARTY_VENDOR_VIDEO_RESEARCH",
+        "THIRD_PARTY_VENDOR_AQUILA",
     ]
 
 @typing.type_check_only
@@ -5565,6 +5494,7 @@ class VideoDiscoveryAd(typing.TypedDict, total=False):
 @typing.type_check_only
 class VideoPerformanceAd(typing.TypedDict, total=False):
     actionButtonLabels: _list[str]
+    businessName: str
     companionBanners: _list[ImageAsset]
     customParameters: dict[str, typing.Any]
     descriptions: _list[str]
@@ -5573,6 +5503,7 @@ class VideoPerformanceAd(typing.TypedDict, total=False):
     domain: str
     finalUrl: str
     headlines: _list[str]
+    logo: ImageAsset
     longHeadlines: _list[str]
     trackingUrl: str
     videos: _list[YoutubeVideoDetails]

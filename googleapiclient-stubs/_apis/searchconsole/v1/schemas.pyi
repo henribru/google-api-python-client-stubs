@@ -50,7 +50,14 @@ class ApiDataRow(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class ApiDimensionFilter(typing.TypedDict, total=False):
-    dimension: typing.Literal["QUERY", "PAGE", "COUNTRY", "DEVICE", "SEARCH_APPEARANCE"]
+    dimension: typing.Literal[
+        "QUERY",
+        "PAGE",
+        "COUNTRY",
+        "DEVICE",
+        "SEARCH_APPEARANCE",
+        "BRANDED_CLASSIFICATION",
+    ]
     expression: str
     operator: typing.Literal[
         "EQUALS",
@@ -63,8 +70,21 @@ class ApiDimensionFilter(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class ApiDimensionFilterGroup(typing.TypedDict, total=False):
+    filterLists: _list[ApiDimensionFilterList]
     filters: _list[ApiDimensionFilter]
     groupType: typing.Literal["AND"]
+
+@typing.type_check_only
+class ApiDimensionFilterList(typing.TypedDict, total=False):
+    dimension: typing.Literal[
+        "QUERY",
+        "PAGE",
+        "COUNTRY",
+        "DEVICE",
+        "SEARCH_APPEARANCE",
+        "BRANDED_CLASSIFICATION",
+    ]
+    expressions: _list[str]
 
 @typing.type_check_only
 class BlockedResource(typing.TypedDict, total=False):
@@ -206,17 +226,26 @@ class SearchAnalyticsQueryRequest(typing.TypedDict, total=False):
     dimensionFilterGroups: _list[ApiDimensionFilterGroup]
     dimensions: _list[
         typing.Literal[
-            "DATE", "QUERY", "PAGE", "COUNTRY", "DEVICE", "SEARCH_APPEARANCE", "HOUR"
+            "DATE",
+            "QUERY",
+            "PAGE",
+            "COUNTRY",
+            "DEVICE",
+            "SEARCH_APPEARANCE",
+            "HOUR",
+            "BRANDED_CLASSIFICATION",
         ]
     ]
     endDate: str
     rowLimit: int
     searchType: typing.Literal[
-        "WEB", "IMAGE", "VIDEO", "NEWS", "DISCOVER", "GOOGLE_NEWS"
+        "WEB", "IMAGE", "VIDEO", "NEWS", "DISCOVER", "GOOGLE_NEWS", "WEB_MULTIMODAL"
     ]
     startDate: str
     startRow: int
-    type: typing.Literal["WEB", "IMAGE", "VIDEO", "NEWS", "DISCOVER", "GOOGLE_NEWS"]
+    type: typing.Literal[
+        "WEB", "IMAGE", "VIDEO", "NEWS", "DISCOVER", "GOOGLE_NEWS", "WEB_MULTIMODAL"
+    ]
 
 @typing.type_check_only
 class SearchAnalyticsQueryResponse(typing.TypedDict, total=False):

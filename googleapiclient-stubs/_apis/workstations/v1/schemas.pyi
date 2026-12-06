@@ -29,6 +29,7 @@ class Binding(typing.TypedDict, total=False):
 class BoostConfig(typing.TypedDict, total=False):
     accelerators: _list[Accelerator]
     bootDiskSizeGb: int
+    enableAutomaticFailover: bool
     enableNestedVirtualization: bool
     id: str
     machineType: str
@@ -79,6 +80,8 @@ class GceConfidentialInstanceConfig(typing.TypedDict, total=False):
 class GceHyperdiskBalancedHighAvailability(typing.TypedDict, total=False):
     archiveTimeout: str
     maxSizeGb: int
+    provisionedIops: str
+    provisionedThroughput: str
     reclaimPolicy: typing.Literal["RECLAIM_POLICY_UNSPECIFIED", "DELETE", "RETAIN"]
     sizeGb: int
     sourceSnapshot: str
@@ -274,6 +277,11 @@ class StopWorkstationRequest(typing.TypedDict, total=False):
     validateOnly: bool
 
 @typing.type_check_only
+class SuspendWorkstationRequest(typing.TypedDict, total=False):
+    etag: str
+    validateOnly: bool
+
+@typing.type_check_only
 class TestIamPermissionsRequest(typing.TypedDict, total=False):
     permissions: _list[str]
 
@@ -304,6 +312,8 @@ class Workstation(typing.TypedDict, total=False):
         "STATE_RUNNING",
         "STATE_STOPPING",
         "STATE_STOPPED",
+        "STATE_SUSPENDING",
+        "STATE_SUSPENDED",
     ]
     uid: str
     updateTime: str
@@ -312,6 +322,7 @@ class Workstation(typing.TypedDict, total=False):
 class WorkstationCluster(typing.TypedDict, total=False):
     annotations: dict[str, typing.Any]
     conditions: _list[Status]
+    consoleBaseUrl: str
     controlPlaneIp: str
     createTime: str
     degraded: bool
@@ -349,6 +360,7 @@ class WorkstationConfig(typing.TypedDict, total=False):
     etag: str
     grantWorkstationAdminRoleOnCreate: bool
     host: Host
+    idleAction: typing.Literal["IDLE_ACTION_UNSPECIFIED", "STOP", "SUSPEND"]
     idleTimeout: str
     labels: dict[str, typing.Any]
     maxUsableWorkstations: int

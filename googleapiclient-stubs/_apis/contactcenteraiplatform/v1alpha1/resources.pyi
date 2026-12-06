@@ -18,6 +18,22 @@ class CCAIPlatformResource(googleapiclient.discovery.Resource):
         class LocationsResource(googleapiclient.discovery.Resource):
             @typing.type_check_only
             class ContactCentersResource(googleapiclient.discovery.Resource):
+                @typing.type_check_only
+                class PhoneNumbersResource(googleapiclient.discovery.Resource):
+                    def list(
+                        self,
+                        *,
+                        parent: str,
+                        pageSize: int | None = ...,
+                        pageToken: str | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> ListPhoneNumbersResponseHttpRequest: ...
+                    def list_next(
+                        self,
+                        previous_request: ListPhoneNumbersResponseHttpRequest,
+                        previous_response: ListPhoneNumbersResponse,
+                    ) -> ListPhoneNumbersResponseHttpRequest | None: ...
+
                 def create(
                     self,
                     *,
@@ -61,6 +77,7 @@ class CCAIPlatformResource(googleapiclient.discovery.Resource):
                     updateMask: str | None = ...,
                     **kwargs: typing.Any,
                 ) -> OperationHttpRequest: ...
+                def phoneNumbers(self) -> PhoneNumbersResource: ...
 
             @typing.type_check_only
             class OperationsResource(googleapiclient.discovery.Resource):
@@ -183,6 +200,14 @@ class ListOperationsResponseHttpRequest(googleapiclient.http.HttpRequest):
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> ListOperationsResponse: ...
+
+@typing.type_check_only
+class ListPhoneNumbersResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> ListPhoneNumbersResponse: ...
 
 @typing.type_check_only
 class LocationHttpRequest(googleapiclient.http.HttpRequest):

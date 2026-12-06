@@ -35,6 +35,13 @@ class ActivateBasePlanRequest(typing.TypedDict, total=False):
     productId: str
 
 @typing.type_check_only
+class ActivateOfferTargetingRequest(typing.TypedDict, total=False):
+    offerId: str
+
+@typing.type_check_only
+class ActivateOfferTargetingResponse(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
 class ActivateOneTimeProductOfferRequest(typing.TypedDict, total=False):
     latencyTolerance: typing.Literal[
         "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED",
@@ -168,8 +175,10 @@ class AppRecoveryAction(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class AppStoreAppActiveApkSet(typing.TypedDict, total=False):
+    alreadyPublishedOnPlay: bool
     baseApkId: str
     splitApkId: _list[str]
+    versionCode: str
 
 @typing.type_check_only
 class AppStoreAppActiveApks(typing.TypedDict, total=False):
@@ -246,6 +255,7 @@ class AutoRenewingBasePlanType(typing.TypedDict, total=False):
 class AutoRenewingPlan(typing.TypedDict, total=False):
     autoRenewEnabled: bool
     installmentDetails: InstallmentPlan
+    planTransitionDetails: PlanTransitionDetails
     priceChangeDetails: SubscriptionItemPriceChangeDetails
     priceStepUpConsentDetails: PriceStepUpConsentDetails
     recurringPrice: Money
@@ -263,6 +273,7 @@ class BasePlan(typing.TypedDict, total=False):
     prepaidBasePlanType: PrepaidBasePlanType
     regionalConfigs: _list[RegionalBasePlanConfig]
     state: typing.Literal["STATE_UNSPECIFIED", "DRAFT", "ACTIVE", "INACTIVE"]
+    transitionTargetConfig: TransitionTargetConfig
 
 @typing.type_check_only
 class BasePriceOfferPhase(typing.TypedDict, total=False): ...
@@ -415,6 +426,14 @@ class CancelOneTimeProductOfferRequest(typing.TypedDict, total=False):
     purchaseOptionId: str
 
 @typing.type_check_only
+class CancelPlanTransitionRequest(typing.TypedDict, total=False):
+    etag: str
+    productId: str
+
+@typing.type_check_only
+class CancelPlanTransitionResponse(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
 class CancelSubscriptionPurchaseRequest(typing.TypedDict, total=False):
     cancellationContext: CancellationContext
 
@@ -447,6 +466,7 @@ class CancellationContext(typing.TypedDict, total=False):
         "USER_REQUESTED_STOP_RENEWALS",
         "DEVELOPER_REQUESTED_STOP_PAYMENTS",
     ]
+    etag: str
 
 @typing.type_check_only
 class CancellationEvent(typing.TypedDict, total=False):
@@ -493,6 +513,21 @@ class CatalogSdkVersion(typing.TypedDict, total=False):
     maxSdkVersion: str
     minSdkVersion: str
     targetSdkVersion: str
+
+@typing.type_check_only
+class CertificateHashes(typing.TypedDict, total=False):
+    certificateHashMd5: str
+    certificateHashSha1: str
+    certificateHashSha256: str
+
+@typing.type_check_only
+class CloudKmsKey(typing.TypedDict, total=False):
+    cryptoKeyVersionResource: str
+
+@typing.type_check_only
+class CloudKmsKeyAndCert(typing.TypedDict, total=False):
+    cloudKmsKey: CloudKmsKey
+    pemCertificate: str
 
 @typing.type_check_only
 class CoarseLocation(typing.TypedDict, total=False):
@@ -598,6 +633,13 @@ class DeactivateBasePlanRequest(typing.TypedDict, total=False):
     productId: str
 
 @typing.type_check_only
+class DeactivateOfferTargetingRequest(typing.TypedDict, total=False):
+    offerId: str
+
+@typing.type_check_only
+class DeactivateOfferTargetingResponse(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
 class DeactivateOneTimeProductOfferRequest(typing.TypedDict, total=False):
     latencyTolerance: typing.Literal[
         "PRODUCT_UPDATE_LATENCY_TOLERANCE_UNSPECIFIED",
@@ -652,6 +694,9 @@ class DeferredItemRemoval(typing.TypedDict, total=False): ...
 @typing.type_check_only
 class DeferredItemReplacement(typing.TypedDict, total=False):
     productId: str
+
+@typing.type_check_only
+class DefiniteTransition(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
 class DeleteOneTimeProductOfferRequest(typing.TypedDict, total=False):
@@ -718,6 +763,11 @@ class DeveloperDetails(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class DeveloperInitiatedCancellation(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
+class DeveloperTargetedOffer(typing.TypedDict, total=False):
+    activateTime: str
+    offerId: str
 
 @typing.type_check_only
 class DeviceCompatibilityRequirements(typing.TypedDict, total=False):
@@ -819,6 +869,25 @@ class DeviceTierSet(typing.TypedDict, total=False):
     deviceTiers: _list[DeviceTier]
 
 @typing.type_check_only
+class EnrollAppRequest(typing.TypedDict, total=False):
+    enrollExistingApp: EnrollExistingApp
+    enrollNewApp: EnrollNewApp
+    pemUploadCertificate: str
+
+@typing.type_check_only
+class EnrollAppResponse(typing.TypedDict, total=False):
+    signingCertificate: CertificateHashes
+    uploadCertificate: CertificateHashes
+
+@typing.type_check_only
+class EnrollExistingApp(typing.TypedDict, total=False):
+    cloudKmsKey: CloudKmsKey
+
+@typing.type_check_only
+class EnrollNewApp(typing.TypedDict, total=False):
+    cloudKmsKeyAndCert: CloudKmsKeyAndCert
+
+@typing.type_check_only
 class ExpansionFile(typing.TypedDict, total=False):
     fileSize: str
     referencesVersion: int
@@ -837,6 +906,18 @@ class ExternalAccountIdentifiers(typing.TypedDict, total=False):
 class ExternalAccountIds(typing.TypedDict, total=False):
     obfuscatedAccountId: str
     obfuscatedProfileId: str
+
+@typing.type_check_only
+class ExternalContentLinkDetails(typing.TypedDict, total=False):
+    externalAppCategory: typing.Literal[
+        "EXTERNAL_CONTENT_APP_CATEGORY_UNSPECIFIED", "APP", "GAME"
+    ]
+    installedAppPackage: str
+    linkType: typing.Literal[
+        "EXTERNAL_CONTENT_LINK_TYPE_UNSPECIFIED",
+        "LINK_TO_DIGITAL_CONTENT_OFFER",
+        "LINK_TO_APP_DOWNLOAD",
+    ]
 
 @typing.type_check_only
 class ExternalOfferDetails(typing.TypedDict, total=False):
@@ -862,6 +943,7 @@ class ExternalTransaction(typing.TypedDict, total=False):
     createTime: str
     currentPreTaxAmount: Price
     currentTaxAmount: Price
+    externalContentLinkDetails: ExternalContentLinkDetails
     externalOfferDetails: ExternalOfferDetails
     externalTransactionId: str
     oneTimeTransaction: OneTimeExternalTransaction
@@ -1396,6 +1478,10 @@ class OneTimeProductDiscountedOffer(typing.TypedDict, total=False):
     startTime: str
 
 @typing.type_check_only
+class OneTimeProductGameRewardOffer(typing.TypedDict, total=False):
+    redemptionLimit: str
+
+@typing.type_check_only
 class OneTimeProductListing(typing.TypedDict, total=False):
     description: str
     languageCode: str
@@ -1404,6 +1490,7 @@ class OneTimeProductListing(typing.TypedDict, total=False):
 @typing.type_check_only
 class OneTimeProductOffer(typing.TypedDict, total=False):
     discountedOffer: OneTimeProductDiscountedOffer
+    gameRewardOffer: OneTimeProductGameRewardOffer
     offerId: str
     offerTags: _list[OfferTag]
     packageName: str
@@ -1616,6 +1703,13 @@ class PausedStateContext(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class PendingCancellation(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
+class PlanTransitionDetails(typing.TypedDict, total=False):
+    basePlanId: str
+    offerId: str
+    productId: str
+    transitionInfo: TransitionInfo
 
 @typing.type_check_only
 class PointsDetails(typing.TypedDict, total=False):
@@ -1972,6 +2066,16 @@ class RestrictedPaymentCountries(typing.TypedDict, total=False):
     regionCodes: _list[str]
 
 @typing.type_check_only
+class RetentionPerUserTargetingRule(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
+class RetentionTargetingRule(typing.TypedDict, total=False):
+    allowMultipleClaims: bool
+    minDuration: str
+    minOfferCooldownDuration: str
+    scope: TargetingRuleScope
+
+@typing.type_check_only
 class Review(typing.TypedDict, total=False):
     authorName: str
     comments: _list[Comment]
@@ -1998,6 +2102,7 @@ class ReviewsReplyResponse(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class RevocationContext(typing.TypedDict, total=False):
+    etag: str
     fullRefund: RevocationContextFullRefund
     itemBasedRefund: RevocationContextItemBasedRefund
     proratedRefund: RevocationContextProratedRefund
@@ -2020,11 +2125,44 @@ class RevokeSubscriptionPurchaseRequest(typing.TypedDict, total=False):
 class RevokeSubscriptionPurchaseResponse(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
+class RotateAppSigningKeyRequest(typing.TypedDict, total=False):
+    keyRotationReason: typing.Literal[
+        "KEY_ROTATION_REASON_UNSPECIFIED",
+        "COMPROMISED_KEY",
+        "USE_STRONGER_KEY",
+        "USE_SAME_KEY_FOR_MULTIPLE_APPS",
+        "ROUTINE_KEY_UPGRADE",
+        "OTHER",
+    ]
+    rotatedCloudKmsKey: RotatedCloudKmsKey
+
+@typing.type_check_only
+class RotateAppSigningKeyResponse(typing.TypedDict, total=False):
+    rotatedKeyCertificate: CertificateHashes
+
+@typing.type_check_only
+class RotatedCloudKmsKey(typing.TypedDict, total=False):
+    cloudKmsKeyAndCert: CloudKmsKeyAndCert
+    signingCertificateLineage: str
+
+@typing.type_check_only
 class SafetyLabelsUpdateRequest(typing.TypedDict, total=False):
     safetyLabels: str
 
 @typing.type_check_only
 class SafetyLabelsUpdateResponse(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
+class SchedulePlanTransitionRequest(typing.TypedDict, total=False):
+    definiteTransition: DefiniteTransition
+    earliestTransitionEffectiveTime: str
+    etag: str
+    productId: str
+    tentativeTransition: TentativeTransition
+
+@typing.type_check_only
+class SchedulePlanTransitionResponse(typing.TypedDict, total=False):
+    planTransitionDetails: PlanTransitionDetails
 
 @typing.type_check_only
 class ScreenDensity(typing.TypedDict, total=False):
@@ -2146,6 +2284,7 @@ class SubscriptionListing(typing.TypedDict, total=False):
 @typing.type_check_only
 class SubscriptionOffer(typing.TypedDict, total=False):
     basePlanId: str
+    endTime: str
     offerId: str
     offerTags: _list[OfferTag]
     otherRegionsConfig: OtherRegionsSubscriptionOfferConfig
@@ -2153,6 +2292,7 @@ class SubscriptionOffer(typing.TypedDict, total=False):
     phases: _list[SubscriptionOfferPhase]
     productId: str
     regionalConfigs: _list[RegionalSubscriptionOfferConfig]
+    startTime: str
     state: typing.Literal["STATE_UNSPECIFIED", "DRAFT", "ACTIVE", "INACTIVE"]
     targeting: SubscriptionOfferTargeting
 
@@ -2166,6 +2306,8 @@ class SubscriptionOfferPhase(typing.TypedDict, total=False):
 @typing.type_check_only
 class SubscriptionOfferTargeting(typing.TypedDict, total=False):
     acquisitionRule: AcquisitionTargetingRule
+    retentionPerUserRule: RetentionPerUserTargetingRule
+    retentionRule: RetentionTargetingRule
     upgradeRule: UpgradeTargetingRule
 
 @typing.type_check_only
@@ -2173,6 +2315,7 @@ class SubscriptionPurchaseLineItem(typing.TypedDict, total=False):
     autoRenewingPlan: AutoRenewingPlan
     deferredItemRemoval: DeferredItemRemoval
     deferredItemReplacement: DeferredItemReplacement
+    developerTargetedOffers: _list[DeveloperTargetedOffer]
     expiryTime: str
     itemReplacement: ItemReplacement
     latestSuccessfulOrderId: str
@@ -2295,6 +2438,9 @@ class TargetingUpdate(typing.TypedDict, total=False):
     regions: Regions
 
 @typing.type_check_only
+class TentativeTransition(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
 class TestPurchase(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
@@ -2377,6 +2523,23 @@ class TracksListResponse(typing.TypedDict, total=False):
     tracks: _list[Track]
 
 @typing.type_check_only
+class TransitionInfo(typing.TypedDict, total=False):
+    expectedTransitionTime: str
+    price: Money
+    transitionState: typing.Literal[
+        "TRANSITION_STATE_UNSPECIFIED",
+        "SCHEDULED",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "CANCELED",
+    ]
+
+@typing.type_check_only
+class TransitionTargetConfig(typing.TypedDict, total=False):
+    basePlanId: str
+    productId: str
+
+@typing.type_check_only
 class UpdateAppStoreHostedAppPublishStatusRequest(typing.TypedDict, total=False):
     publishState: typing.Literal[
         "APP_STORE_APP_PUBLISH_STATE_UNSPECIFIED",
@@ -2396,7 +2559,8 @@ class UpdateAppStoreHostedAppRequest(typing.TypedDict, total=False):
     policyDeclarations: _list[AppStoreAppPolicyDeclaration]
 
 @typing.type_check_only
-class UpdateAppStoreHostedAppResponse(typing.TypedDict, total=False): ...
+class UpdateAppStoreHostedAppResponse(typing.TypedDict, total=False):
+    updateId: str
 
 @typing.type_check_only
 class UpdateBasePlanStateRequest(typing.TypedDict, total=False):

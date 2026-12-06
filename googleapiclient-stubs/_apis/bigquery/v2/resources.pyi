@@ -29,7 +29,12 @@ class BigqueryResource(googleapiclient.discovery.Resource):
             datasetId: str,
             accessPolicyVersion: int | None = ...,
             datasetView: typing.Literal[
-                "DATASET_VIEW_UNSPECIFIED", "METADATA", "ACL", "FULL"
+                "DATASET_VIEW_UNSPECIFIED",
+                "METADATA",
+                "ACL",
+                "FULL",
+                "BASIC",
+                "BASIC_REPLICA_METADATA_VIEW",
             ]
             | None = ...,
             **kwargs: typing.Any,

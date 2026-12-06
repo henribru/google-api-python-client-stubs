@@ -152,6 +152,11 @@ class DeploymentOperationMetadata(typing.TypedDict, total=False):
         "FAILED",
         "VALIDATING_REPOSITORY",
         "RUNNING_QUOTA_VALIDATION",
+        "RUNNING_ENGINE_INIT",
+        "RUNNING_ENGINE_PLAN",
+        "RUNNING_ENGINE_APPLY",
+        "RUNNING_ENGINE_DESTROY",
+        "RUNNING_ENGINE_VALIDATE",
     ]
 
 @typing.type_check_only
@@ -173,6 +178,11 @@ class DeploymentOperationSummary(typing.TypedDict, total=False):
         "FAILED",
         "VALIDATING_REPOSITORY",
         "RUNNING_QUOTA_VALIDATION",
+        "RUNNING_ENGINE_INIT",
+        "RUNNING_ENGINE_PLAN",
+        "RUNNING_ENGINE_APPLY",
+        "RUNNING_ENGINE_DESTROY",
+        "RUNNING_ENGINE_VALIDATE",
     ]
     logs: str
 
@@ -440,6 +450,8 @@ class PreviewOperationMetadata(typing.TypedDict, total=False):
         "SUCCEEDED",
         "FAILED",
         "VALIDATING_REPOSITORY",
+        "RUNNING_ENGINE_INIT",
+        "RUNNING_ENGINE_PLAN",
     ]
 
 @typing.type_check_only
