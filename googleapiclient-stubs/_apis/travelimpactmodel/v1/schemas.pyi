@@ -21,6 +21,16 @@ class ComputeFlightEmissionsResponse(typing.TypedDict, total=False):
     modelVersion: ModelVersion
 
 @typing.type_check_only
+class ComputeScope3DetailedFlightEmissionsRequest(typing.TypedDict, total=False):
+    flights: _list[Scope3FlightSegment]
+    modelVersion: ModelVersion
+
+@typing.type_check_only
+class ComputeScope3DetailedFlightEmissionsResponse(typing.TypedDict, total=False):
+    flightsDetailedEmissions: _list[Scope3FlightWithDetailedEmissions]
+    modelVersion: ModelVersion
+
+@typing.type_check_only
 class ComputeScope3FlightEmissionsRequest(typing.TypedDict, total=False):
     flights: _list[Scope3FlightSegment]
     modelVersion: ModelVersion
@@ -156,6 +166,7 @@ class FlightEmissionsDetails(typing.TypedDict, total=False):
 @typing.type_check_only
 class FlightWithDetailedEmissions(typing.TypedDict, total=False):
     emissionsMetadata: EmissionsMetadata
+    errors: _list[Status]
     flight: Flight
     flightEmissionsDetails: FlightEmissionsDetails
 
@@ -169,6 +180,7 @@ class FlightWithEmissions(typing.TypedDict, total=False):
     ]
     easaLabelMetadata: EasaLabelMetadata
     emissionsGramsPerPax: EmissionsGramsPerPax
+    errors: _list[Status]
     flight: Flight
     source: typing.Literal["SOURCE_UNSPECIFIED", "TIM", "EASA"]
 
@@ -185,8 +197,14 @@ class ModelVersion(typing.TypedDict, total=False):
     patch: int
 
 @typing.type_check_only
+class Scope3EmissionsMetadata(typing.TypedDict, total=False):
+    emissionsProvenance: EmissionsProvenance
+    timWebsiteEmissionsCalculatorUrl: str
+
+@typing.type_check_only
 class Scope3FlightEmissions(typing.TypedDict, total=False):
     flight: Scope3FlightSegment
+    modelVersion: ModelVersion
     source: typing.Literal[
         "SCOPE3_DATA_TYPE_UNSPECIFIED",
         "TIM_EMISSIONS",
@@ -210,6 +228,18 @@ class Scope3FlightSegment(typing.TypedDict, total=False):
     origin: str
 
 @typing.type_check_only
+class Scope3FlightWithDetailedEmissions(typing.TypedDict, total=False):
+    emissionsMetadata: Scope3EmissionsMetadata
+    flightEmissions: Scope3FlightEmissions
+
+@typing.type_check_only
+class Status(typing.TypedDict, total=False):
+    code: int
+    details: _list[dict[str, typing.Any]]
+    message: str
+
+@typing.type_check_only
 class TypicalFlightEmissions(typing.TypedDict, total=False):
     emissionsGramsPerPax: EmissionsGramsPerPax
+    errors: _list[Status]
     market: Market

@@ -379,6 +379,13 @@ class GoSettings(typing.TypedDict, total=False):
     renamedServices: dict[str, typing.Any]
 
 @typing.type_check_only
+class GoogleApiFieldInfo(typing.TypedDict, total=False):
+    format: typing.Literal[
+        "FORMAT_UNSPECIFIED", "UUID4", "IPV4", "IPV6", "IPV4_OR_IPV6"
+    ]
+    referencedTypes: _list[TypeReference]
+
+@typing.type_check_only
 class Http(typing.TypedDict, total=False):
     fullyDecodeReservedExpansion: bool
     rules: _list[HttpRule]
@@ -827,6 +834,10 @@ class Type(typing.TypedDict, total=False):
     options: _list[Option]
     sourceContext: SourceContext
     syntax: typing.Literal["SYNTAX_PROTO2", "SYNTAX_PROTO3", "SYNTAX_EDITIONS"]
+
+@typing.type_check_only
+class TypeReference(typing.TypedDict, total=False):
+    typeName: str
 
 @typing.type_check_only
 class UndeleteServiceResponse(typing.TypedDict, total=False):

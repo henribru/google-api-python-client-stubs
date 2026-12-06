@@ -103,6 +103,15 @@ class AndroidPublisherResource(googleapiclient.discovery.Resource):
         ) -> ListAppRecoveriesResponseHttpRequest: ...
 
     @typing.type_check_only
+    class AppsigningResource(googleapiclient.discovery.Resource):
+        def enrollApp(
+            self, *, name: str, body: EnrollAppRequest, **kwargs: typing.Any
+        ) -> EnrollAppResponseHttpRequest: ...
+        def rotateAppSigningKey(
+            self, *, name: str, body: RotateAppSigningKeyRequest, **kwargs: typing.Any
+        ) -> RotateAppSigningKeyResponseHttpRequest: ...
+
+    @typing.type_check_only
     class AppstoreappsreviewResource(googleapiclient.discovery.Resource):
         def createappstorehostedapp(
             self,
@@ -1214,6 +1223,14 @@ class AndroidPublisherResource(googleapiclient.discovery.Resource):
 
         @typing.type_check_only
         class Subscriptionsv2Resource(googleapiclient.discovery.Resource):
+            def activateoffertargeting(
+                self,
+                *,
+                packageName: str,
+                purchaseToken: str,
+                body: ActivateOfferTargetingRequest,
+                **kwargs: typing.Any,
+            ) -> ActivateOfferTargetingResponseHttpRequest: ...
             def cancel(
                 self,
                 *,
@@ -1222,6 +1239,22 @@ class AndroidPublisherResource(googleapiclient.discovery.Resource):
                 body: CancelSubscriptionPurchaseRequest,
                 **kwargs: typing.Any,
             ) -> CancelSubscriptionPurchaseResponseHttpRequest: ...
+            def cancelplantransition(
+                self,
+                *,
+                packageName: str,
+                token: str,
+                body: CancelPlanTransitionRequest,
+                **kwargs: typing.Any,
+            ) -> CancelPlanTransitionResponseHttpRequest: ...
+            def deactivateoffertargeting(
+                self,
+                *,
+                packageName: str,
+                purchaseToken: str,
+                body: DeactivateOfferTargetingRequest,
+                **kwargs: typing.Any,
+            ) -> DeactivateOfferTargetingResponseHttpRequest: ...
             def defer(
                 self,
                 *,
@@ -1241,6 +1274,14 @@ class AndroidPublisherResource(googleapiclient.discovery.Resource):
                 body: RevokeSubscriptionPurchaseRequest,
                 **kwargs: typing.Any,
             ) -> RevokeSubscriptionPurchaseResponseHttpRequest: ...
+            def scheduleplantransition(
+                self,
+                *,
+                packageName: str,
+                token: str,
+                body: SchedulePlanTransitionRequest,
+                **kwargs: typing.Any,
+            ) -> SchedulePlanTransitionResponseHttpRequest: ...
 
         @typing.type_check_only
         class VoidedpurchasesResource(googleapiclient.discovery.Resource):
@@ -1379,6 +1420,7 @@ class AndroidPublisherResource(googleapiclient.discovery.Resource):
     ) -> googleapiclient.http.BatchHttpRequest: ...
     def applications(self) -> ApplicationsResource: ...
     def apprecovery(self) -> ApprecoveryResource: ...
+    def appsigning(self) -> AppsigningResource: ...
     def appstoreappsreview(self) -> AppstoreappsreviewResource: ...
     def appstorecatalog(self) -> AppstorecatalogResource: ...
     def edits(self) -> EditsResource: ...
@@ -1393,6 +1435,14 @@ class AndroidPublisherResource(googleapiclient.discovery.Resource):
     def reviews(self) -> ReviewsResource: ...
     def systemapks(self) -> SystemapksResource: ...
     def users(self) -> UsersResource: ...
+
+@typing.type_check_only
+class ActivateOfferTargetingResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> ActivateOfferTargetingResponse: ...
 
 @typing.type_check_only
 class AddTargetingResponseHttpRequest(googleapiclient.http.HttpRequest):
@@ -1597,6 +1647,14 @@ class CancelAppRecoveryResponseHttpRequest(googleapiclient.http.HttpRequest):
     ) -> CancelAppRecoveryResponse: ...
 
 @typing.type_check_only
+class CancelPlanTransitionResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> CancelPlanTransitionResponse: ...
+
+@typing.type_check_only
 class CancelSubscriptionPurchaseResponseHttpRequest(googleapiclient.http.HttpRequest):
     def execute(
         self,
@@ -1619,6 +1677,14 @@ class CreateAppStoreHostedAppResponseHttpRequest(googleapiclient.http.HttpReques
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> CreateAppStoreHostedAppResponse: ...
+
+@typing.type_check_only
+class DeactivateOfferTargetingResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> DeactivateOfferTargetingResponse: ...
 
 @typing.type_check_only
 class DeferSubscriptionPurchaseResponseHttpRequest(googleapiclient.http.HttpRequest):
@@ -1651,6 +1717,14 @@ class DeviceTierConfigHttpRequest(googleapiclient.http.HttpRequest):
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> DeviceTierConfig: ...
+
+@typing.type_check_only
+class EnrollAppResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> EnrollAppResponse: ...
 
 @typing.type_check_only
 class ExpansionFileHttpRequest(googleapiclient.http.HttpRequest):
@@ -1933,12 +2007,28 @@ class RevokeSubscriptionPurchaseResponseHttpRequest(googleapiclient.http.HttpReq
     ) -> RevokeSubscriptionPurchaseResponse: ...
 
 @typing.type_check_only
+class RotateAppSigningKeyResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> RotateAppSigningKeyResponse: ...
+
+@typing.type_check_only
 class SafetyLabelsUpdateResponseHttpRequest(googleapiclient.http.HttpRequest):
     def execute(
         self,
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> SafetyLabelsUpdateResponse: ...
+
+@typing.type_check_only
+class SchedulePlanTransitionResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> SchedulePlanTransitionResponse: ...
 
 @typing.type_check_only
 class SubscriptionHttpRequest(googleapiclient.http.HttpRequest):

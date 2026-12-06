@@ -13,15 +13,6 @@ _list = list
 @typing.type_check_only
 class SA360Resource(googleapiclient.discovery.Resource):
     @typing.type_check_only
-    class AudienceInsightsResource(googleapiclient.discovery.Resource):
-        def listInsightsEligibleDates(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListInsightsEligibleDatesRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__ListInsightsEligibleDatesResponseHttpRequest: ...
-
-    @typing.type_check_only
     class CustomersResource(googleapiclient.discovery.Resource):
         @typing.type_check_only
         class AdGroupCriterionCustomizersResource(googleapiclient.discovery.Resource):
@@ -62,37 +53,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
                 body: GoogleAdsSearchads360V23Services__MutateGoalsRequest,
                 **kwargs: typing.Any,
             ) -> GoogleAdsSearchads360V23Services__MutateGoalsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class AccountBudgetProposalsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class AccountLinksResource(googleapiclient.discovery.Resource):
-            def create(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__CreateAccountLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__CreateAccountLinkResponseHttpRequest
-            ): ...
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateAccountLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__MutateAccountLinkResponseHttpRequest
-            ): ...
 
         @typing.type_check_only
         class AdGroupAdLabelsResource(googleapiclient.discovery.Resource):
@@ -394,18 +354,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
                 body: GoogleAdsSearchads360V23Services__MutateBiddingStrategiesRequest,
                 **kwargs: typing.Any,
             ) -> GoogleAdsSearchads360V23Services__MutateBiddingStrategiesResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class BillingSetupsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateBillingSetupRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__MutateBillingSetupResponseHttpRequest
-            ): ...
 
         @typing.type_check_only
         class CampaignAssetSetsResource(googleapiclient.discovery.Resource):
@@ -762,26 +710,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             ) -> GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConversionValueSchemaResponseHttpRequest: ...
 
         @typing.type_check_only
-        class CustomerUserAccessInvitationsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class CustomerUserAccessesResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateCustomerUserAccessRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateCustomerUserAccessResponseHttpRequest: ...
-
-        @typing.type_check_only
         class CustomizerAttributesResource(googleapiclient.discovery.Resource):
             def mutate(
                 self,
@@ -790,36 +718,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
                 body: GoogleAdsSearchads360V23Services__MutateCustomizerAttributesRequest,
                 **kwargs: typing.Any,
             ) -> GoogleAdsSearchads360V23Services__MutateCustomizerAttributesResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class DataLinksResource(googleapiclient.discovery.Resource):
-            def create(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__CreateDataLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__CreateDataLinkResponseHttpRequest
-            ): ...
-            def remove(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__RemoveDataLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__RemoveDataLinkResponseHttpRequest
-            ): ...
-            def update(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__UpdateDataLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__UpdateDataLinkResponseHttpRequest
-            ): ...
 
         @typing.type_check_only
         class ExperimentArmsResource(googleapiclient.discovery.Resource):
@@ -888,100 +786,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             ) -> GoogleLongrunning__OperationHttpRequest: ...
 
         @typing.type_check_only
-        class IncentivesResource(googleapiclient.discovery.Resource):
-            def applyIncentive(
-                self,
-                *,
-                customerId: str,
-                selectedIncentiveId: str,
-                body: GoogleAdsSearchads360V23Services__ApplyIncentiveRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__ApplyIncentiveResponseHttpRequest
-            ): ...
-
-        @typing.type_check_only
-        class InvoicesResource(googleapiclient.discovery.Resource):
-            def list(
-                self,
-                *,
-                customerId: str,
-                billingSetup: str | None = ...,
-                includeGranularLevelInvoiceDetails: bool | None = ...,
-                issueMonth: typing.Literal[
-                    "UNSPECIFIED",
-                    "UNKNOWN",
-                    "JANUARY",
-                    "FEBRUARY",
-                    "MARCH",
-                    "APRIL",
-                    "MAY",
-                    "JUNE",
-                    "JULY",
-                    "AUGUST",
-                    "SEPTEMBER",
-                    "OCTOBER",
-                    "NOVEMBER",
-                    "DECEMBER",
-                ]
-                | None = ...,
-                issueYear: str | None = ...,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__ListInvoicesResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class KeywordPlanAdGroupKeywordsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class KeywordPlanAdGroupsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class KeywordPlanCampaignKeywordsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class KeywordPlanCampaignsResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class KeywordPlansResource(googleapiclient.discovery.Resource):
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateKeywordPlansRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__MutateKeywordPlansResponseHttpRequest
-            ): ...
-
-        @typing.type_check_only
         class LabelsResource(googleapiclient.discovery.Resource):
             def mutate(
                 self,
@@ -1014,79 +818,10 @@ class SA360Resource(googleapiclient.discovery.Resource):
             ): ...
 
         @typing.type_check_only
-        class OfflineUserDataJobsResource(googleapiclient.discovery.Resource):
-            def addOperations(
-                self,
-                *,
-                resourceName: str,
-                body: GoogleAdsSearchads360V23Services__AddOfflineUserDataJobOperationsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__AddOfflineUserDataJobOperationsResponseHttpRequest: ...
-            def create(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__CreateOfflineUserDataJobRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__CreateOfflineUserDataJobResponseHttpRequest: ...
-            def run(
-                self,
-                *,
-                resourceName: str,
-                body: GoogleAdsSearchads360V23Services__RunOfflineUserDataJobRequest,
-                **kwargs: typing.Any,
+        class OperationsResource(googleapiclient.discovery.Resource):
+            def get(
+                self, *, name: str, **kwargs: typing.Any
             ) -> GoogleLongrunning__OperationHttpRequest: ...
-
-        @typing.type_check_only
-        class PaymentsAccountsResource(googleapiclient.discovery.Resource):
-            def list(
-                self, *, customerId: str, **kwargs: typing.Any
-            ) -> GoogleAdsSearchads360V23Services__ListPaymentsAccountsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class ProductLinkInvitationsResource(googleapiclient.discovery.Resource):
-            def create(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__CreateProductLinkInvitationRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__CreateProductLinkInvitationResponseHttpRequest: ...
-            def remove(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__RemoveProductLinkInvitationRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__RemoveProductLinkInvitationResponseHttpRequest: ...
-            def update(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__UpdateProductLinkInvitationRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__UpdateProductLinkInvitationResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class ProductLinksResource(googleapiclient.discovery.Resource):
-            def create(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__CreateProductLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__CreateProductLinkResponseHttpRequest
-            ): ...
-            def remove(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__RemoveProductLinkRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__RemoveProductLinkResponseHttpRequest
-            ): ...
 
         @typing.type_check_only
         class RecommendationSubscriptionsResource(googleapiclient.discovery.Resource):
@@ -1097,32 +832,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
                 body: GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionRequest,
                 **kwargs: typing.Any,
             ) -> GoogleAdsSearchads360V23Services__MutateRecommendationSubscriptionResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class RecommendationsResource(googleapiclient.discovery.Resource):
-            def apply(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__ApplyRecommendationRequest,
-                **kwargs: typing.Any,
-            ) -> (
-                GoogleAdsSearchads360V23Services__ApplyRecommendationResponseHttpRequest
-            ): ...
-            def dismiss(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__DismissRecommendationRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__DismissRecommendationResponseHttpRequest: ...
-            def generate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__GenerateRecommendationsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__GenerateRecommendationsResponseHttpRequest: ...
 
         @typing.type_check_only
         class RemarketingActionsResource(googleapiclient.discovery.Resource):
@@ -1196,29 +905,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             ): ...
 
         @typing.type_check_only
-        class SmartCampaignSettingsResource(googleapiclient.discovery.Resource):
-            def getSmartCampaignStatus(
-                self, *, resourceName: str, **kwargs: typing.Any
-            ) -> GoogleAdsSearchads360V23Services__GetSmartCampaignStatusResponseHttpRequest: ...
-            def mutate(
-                self,
-                *,
-                customerId: str,
-                body: GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingsRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingsResponseHttpRequest: ...
-
-        @typing.type_check_only
-        class ThirdPartyAppAnalyticsLinksResource(googleapiclient.discovery.Resource):
-            def regenerateShareableLinkId(
-                self,
-                *,
-                resourceName: str,
-                body: GoogleAdsSearchads360V23Services__RegenerateShareableLinkIdRequest,
-                **kwargs: typing.Any,
-            ) -> GoogleAdsSearchads360V23Services__RegenerateShareableLinkIdResponseHttpRequest: ...
-
-        @typing.type_check_only
         class UserListCustomerTypesResource(googleapiclient.discovery.Resource):
             def mutate(
                 self,
@@ -1249,109 +935,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
         ) -> (
             GoogleAdsSearchads360V23Services__CreateCustomerClientResponseHttpRequest
         ): ...
-        def generateAdGroupThemes(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateAdGroupThemesRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__GenerateAdGroupThemesResponseHttpRequest
-        ): ...
-        def generateAudienceCompositionInsights(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateAudienceCompositionInsightsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateAudienceCompositionInsightsResponseHttpRequest: ...
-        def generateAudienceDefinition(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateAudienceDefinitionRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateAudienceDefinitionResponseHttpRequest: ...
-        def generateAudienceOverlapInsights(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateAudienceOverlapInsightsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateAudienceOverlapInsightsResponseHttpRequest: ...
-        def generateBenchmarksMetrics(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateBenchmarksMetricsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateBenchmarksMetricsResponseHttpRequest: ...
-        def generateInsightsFinderReport(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateInsightsFinderReportRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateInsightsFinderReportResponseHttpRequest: ...
-        def generateKeywordForecastMetrics(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateKeywordForecastMetricsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateKeywordForecastMetricsResponseHttpRequest: ...
-        def generateKeywordHistoricalMetrics(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsResponseHttpRequest: ...
-        def generateKeywordIdeas(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateKeywordIdeasRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponseHttpRequest
-        ): ...
-        def generateKeywordIdeas_next(
-            self,
-            previous_request: GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponseHttpRequest,
-            previous_response: GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponse,
-        ) -> (
-            GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponseHttpRequest
-            | None
-        ): ...
-        def generateReachForecast(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateReachForecastRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__GenerateReachForecastResponseHttpRequest
-        ): ...
-        def generateSuggestedTargetingInsights(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateSuggestedTargetingInsightsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateSuggestedTargetingInsightsResponseHttpRequest: ...
-        def generateTargetingSuggestionMetrics(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__GenerateTargetingSuggestionMetricsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__GenerateTargetingSuggestionMetricsResponseHttpRequest: ...
-        def getIdentityVerification(
-            self, *, customerId: str, **kwargs: typing.Any
-        ) -> (
-            GoogleAdsSearchads360V23Services__GetIdentityVerificationResponseHttpRequest
-        ): ...
         def listAccessibleCustomers(
             self, **kwargs: typing.Any
         ) -> (
@@ -1371,45 +954,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             body: GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetRequest,
             **kwargs: typing.Any,
         ) -> GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetResponseHttpRequest: ...
-        def searchAudienceInsightsAttributes(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__ListAudienceInsightsAttributesRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__ListAudienceInsightsAttributesResponseHttpRequest: ...
-        def startIdentityVerification(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__StartIdentityVerificationRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleProtobuf__EmptyHttpRequest: ...
-        def suggestKeywordThemes(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__SuggestKeywordThemesRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__SuggestKeywordThemesResponseHttpRequest
-        ): ...
-        def suggestSmartCampaignAd(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__SuggestSmartCampaignAdRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__SuggestSmartCampaignAdResponseHttpRequest
-        ): ...
-        def suggestSmartCampaignBudgetOptions(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__SuggestSmartCampaignBudgetOptionsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__SuggestSmartCampaignBudgetOptionsResponseHttpRequest: ...
         def suggestTravelAssets(
             self,
             *,
@@ -1444,21 +988,12 @@ class SA360Resource(googleapiclient.discovery.Resource):
             body: GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsRequest,
             **kwargs: typing.Any,
         ) -> GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsResponseHttpRequest: ...
-        def uploadUserData(
-            self,
-            *,
-            customerId: str,
-            body: GoogleAdsSearchads360V23Services__UploadUserDataRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__UploadUserDataResponseHttpRequest: ...
         def AdGroupCriterionCustomizers(
             self,
         ) -> AdGroupCriterionCustomizersResource: ...
         def CampaignGoalConfigs(self) -> CampaignGoalConfigsResource: ...
         def CustomerCustomizers(self) -> CustomerCustomizersResource: ...
         def Goals(self) -> GoalsResource: ...
-        def accountBudgetProposals(self) -> AccountBudgetProposalsResource: ...
-        def accountLinks(self) -> AccountLinksResource: ...
         def adGroupAdLabels(self) -> AdGroupAdLabelsResource: ...
         def adGroupAds(self) -> AdGroupAdsResource: ...
         def adGroupAssetSets(self) -> AdGroupAssetSetsResource: ...
@@ -1487,7 +1022,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             self,
         ) -> BiddingSeasonalityAdjustmentsResource: ...
         def biddingStrategies(self) -> BiddingStrategiesResource: ...
-        def billingSetups(self) -> BillingSetupsResource: ...
         def campaignAssetSets(self) -> CampaignAssetSetsResource: ...
         def campaignAssets(self) -> CampaignAssetsResource: ...
         def campaignBidModifiers(self) -> CampaignBidModifiersResource: ...
@@ -1523,43 +1057,21 @@ class SA360Resource(googleapiclient.discovery.Resource):
         def customerSkAdNetworkConversionValueSchemas(
             self,
         ) -> CustomerSkAdNetworkConversionValueSchemasResource: ...
-        def customerUserAccessInvitations(
-            self,
-        ) -> CustomerUserAccessInvitationsResource: ...
-        def customerUserAccesses(self) -> CustomerUserAccessesResource: ...
         def customizerAttributes(self) -> CustomizerAttributesResource: ...
-        def dataLinks(self) -> DataLinksResource: ...
         def experimentArms(self) -> ExperimentArmsResource: ...
         def experiments(self) -> ExperimentsResource: ...
-        def incentives(self) -> IncentivesResource: ...
-        def invoices(self) -> InvoicesResource: ...
-        def keywordPlanAdGroupKeywords(self) -> KeywordPlanAdGroupKeywordsResource: ...
-        def keywordPlanAdGroups(self) -> KeywordPlanAdGroupsResource: ...
-        def keywordPlanCampaignKeywords(
-            self,
-        ) -> KeywordPlanCampaignKeywordsResource: ...
-        def keywordPlanCampaigns(self) -> KeywordPlanCampaignsResource: ...
-        def keywordPlans(self) -> KeywordPlansResource: ...
         def labels(self) -> LabelsResource: ...
         def localServices(self) -> LocalServicesResource: ...
         def localServicesLeads(self) -> LocalServicesLeadsResource: ...
-        def offlineUserDataJobs(self) -> OfflineUserDataJobsResource: ...
-        def paymentsAccounts(self) -> PaymentsAccountsResource: ...
-        def productLinkInvitations(self) -> ProductLinkInvitationsResource: ...
-        def productLinks(self) -> ProductLinksResource: ...
+        def operations(self) -> OperationsResource: ...
         def recommendationSubscriptions(
             self,
         ) -> RecommendationSubscriptionsResource: ...
-        def recommendations(self) -> RecommendationsResource: ...
         def remarketingActions(self) -> RemarketingActionsResource: ...
         def searchAds360(self) -> SearchAds360Resource: ...
         def searchAds360Campaigns(self) -> SearchAds360CampaignsResource: ...
         def sharedCriteria(self) -> SharedCriteriaResource: ...
         def sharedSets(self) -> SharedSetsResource: ...
-        def smartCampaignSettings(self) -> SmartCampaignSettingsResource: ...
-        def thirdPartyAppAnalyticsLinks(
-            self,
-        ) -> ThirdPartyAppAnalyticsLinksResource: ...
         def userListCustomerTypes(self) -> UserListCustomerTypesResource: ...
         def userLists(self) -> UserListsResource: ...
 
@@ -1571,27 +1083,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             body: GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsRequest,
             **kwargs: typing.Any,
         ) -> GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsResponseHttpRequest: ...
-
-    @typing.type_check_only
-    class IncentivesResource(googleapiclient.discovery.Resource):
-        def fetchIncentive(
-            self,
-            *,
-            countryCode: str | None = ...,
-            email: str | None = ...,
-            languageCode: str | None = ...,
-            type: typing.Literal["UNSPECIFIED", "UNKNOWN", "ACQUISITION"] | None = ...,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__FetchIncentiveResponseHttpRequest: ...
-
-    @typing.type_check_only
-    class KeywordThemeConstantsResource(googleapiclient.discovery.Resource):
-        def suggest(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__SuggestKeywordThemeConstantsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__SuggestKeywordThemeConstantsResponseHttpRequest: ...
 
     @typing.type_check_only
     class SearchAds360FieldsResource(googleapiclient.discovery.Resource):
@@ -1613,77 +1104,6 @@ class SA360Resource(googleapiclient.discovery.Resource):
             | None
         ): ...
 
-    @typing.type_check_only
-    class V23Resource(googleapiclient.discovery.Resource):
-        def generateConversionRates(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__GenerateConversionRatesRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__GenerateConversionRatesResponseHttpRequest
-        ): ...
-        def listBenchmarksAvailableDates(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListBenchmarksAvailableDatesRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__ListBenchmarksAvailableDatesResponseHttpRequest: ...
-        def listBenchmarksLocations(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListBenchmarksLocationsRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__ListBenchmarksLocationsResponseHttpRequest
-        ): ...
-        def listBenchmarksProducts(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListBenchmarksProductsRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__ListBenchmarksProductsResponseHttpRequest
-        ): ...
-        def listBenchmarksSources(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListBenchmarksSourcesRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__ListBenchmarksSourcesResponseHttpRequest
-        ): ...
-        def listPlannableLocations(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListPlannableLocationsRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__ListPlannableLocationsResponseHttpRequest
-        ): ...
-        def listPlannableProducts(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListPlannableProductsRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__ListPlannableProductsResponseHttpRequest
-        ): ...
-        def listPlannableUserInterests(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListPlannableUserInterestsRequest,
-            **kwargs: typing.Any,
-        ) -> GoogleAdsSearchads360V23Services__ListPlannableUserInterestsResponseHttpRequest: ...
-        def listPlannableUserLists(
-            self,
-            *,
-            body: GoogleAdsSearchads360V23Services__ListPlannableUserListsRequest,
-            **kwargs: typing.Any,
-        ) -> (
-            GoogleAdsSearchads360V23Services__ListPlannableUserListsResponseHttpRequest
-        ): ...
-
     def new_batch_http_request(
         self,
         callback: collections.abc.Callable[
@@ -1696,13 +1116,9 @@ class SA360Resource(googleapiclient.discovery.Resource):
         ]
         | None = None,
     ) -> googleapiclient.http.BatchHttpRequest: ...
-    def audienceInsights(self) -> AudienceInsightsResource: ...
     def customers(self) -> CustomersResource: ...
     def geoTargetConstants(self) -> GeoTargetConstantsResource: ...
-    def incentives(self) -> IncentivesResource: ...
-    def keywordThemeConstants(self) -> KeywordThemeConstantsResource: ...
     def searchAds360Fields(self) -> SearchAds360FieldsResource: ...
-    def v23(self) -> V23Resource: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Resources__CustomColumnHttpRequest(
@@ -1735,16 +1151,6 @@ class GoogleAdsSearchads360V23Services__AddBatchJobOperationsResponseHttpRequest
     ) -> GoogleAdsSearchads360V23Services__AddBatchJobOperationsResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__AddOfflineUserDataJobOperationsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__AddOfflineUserDataJobOperationsResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__AppendLeadConversationResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -1753,26 +1159,6 @@ class GoogleAdsSearchads360V23Services__AppendLeadConversationResponseHttpReques
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__AppendLeadConversationResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyIncentiveResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ApplyIncentiveResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ApplyRecommendationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ApplyRecommendationResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__ConfigureCampaignLifecycleGoalsResponseHttpRequest(
@@ -1795,16 +1181,6 @@ class GoogleAdsSearchads360V23Services__ConfigureCustomerLifecycleGoalsResponseH
     ) -> GoogleAdsSearchads360V23Services__ConfigureCustomerLifecycleGoalsResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateAccountLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__CreateAccountLinkResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__CreateCustomerClientResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -1813,56 +1189,6 @@ class GoogleAdsSearchads360V23Services__CreateCustomerClientResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__CreateCustomerClientResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateDataLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__CreateDataLinkResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateOfflineUserDataJobResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__CreateOfflineUserDataJobResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateProductLinkInvitationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__CreateProductLinkInvitationResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__CreateProductLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__CreateProductLinkResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__DismissRecommendationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__DismissRecommendationResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesResponseHttpRequest(
@@ -1875,182 +1201,6 @@ class GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesResponseHttpReq
     ) -> GoogleAdsSearchads360V23Services__EnablePMaxBrandGuidelinesResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__FetchIncentiveResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__FetchIncentiveResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAdGroupThemesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateAdGroupThemesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceCompositionInsightsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> (
-        GoogleAdsSearchads360V23Services__GenerateAudienceCompositionInsightsResponse
-    ): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceDefinitionResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateAudienceDefinitionResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateAudienceOverlapInsightsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateAudienceOverlapInsightsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateBenchmarksMetricsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateBenchmarksMetricsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateConversionRatesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateConversionRatesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateInsightsFinderReportResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateInsightsFinderReportResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordForecastMetricsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateKeywordForecastMetricsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateKeywordHistoricalMetricsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateKeywordIdeaResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateReachForecastResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateReachForecastResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateRecommendationsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GenerateRecommendationsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateSuggestedTargetingInsightsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> (
-        GoogleAdsSearchads360V23Services__GenerateSuggestedTargetingInsightsResponse
-    ): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GenerateTargetingSuggestionMetricsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> (
-        GoogleAdsSearchads360V23Services__GenerateTargetingSuggestionMetricsResponse
-    ): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GetIdentityVerificationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GetIdentityVerificationResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__GetSmartCampaignStatusResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__GetSmartCampaignStatusResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__ListAccessibleCustomersResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -2061,16 +1211,6 @@ class GoogleAdsSearchads360V23Services__ListAccessibleCustomersResponseHttpReque
     ) -> GoogleAdsSearchads360V23Services__ListAccessibleCustomersResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListAudienceInsightsAttributesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListAudienceInsightsAttributesResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__ListBatchJobResultsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -2079,46 +1219,6 @@ class GoogleAdsSearchads360V23Services__ListBatchJobResultsResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__ListBatchJobResultsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksAvailableDatesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListBenchmarksAvailableDatesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksLocationsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListBenchmarksLocationsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksProductsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListBenchmarksProductsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListBenchmarksSourcesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListBenchmarksSourcesResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__ListCampaignDraftAsyncErrorsResponseHttpRequest(
@@ -2151,76 +1251,6 @@ class GoogleAdsSearchads360V23Services__ListExperimentAsyncErrorsResponseHttpReq
     ) -> GoogleAdsSearchads360V23Services__ListExperimentAsyncErrorsResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListInsightsEligibleDatesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListInsightsEligibleDatesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListInvoicesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListInvoicesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPaymentsAccountsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListPaymentsAccountsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableLocationsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListPlannableLocationsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableProductsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListPlannableProductsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableUserInterestsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListPlannableUserInterestsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__ListPlannableUserListsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__ListPlannableUserListsResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MoveManagerLinkResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -2229,26 +1259,6 @@ class GoogleAdsSearchads360V23Services__MoveManagerLinkResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__MoveManagerLinkResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateAccountBudgetProposalResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateAccountLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateAccountLinkResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateAdGroupAdLabelsResponseHttpRequest(
@@ -2505,16 +1515,6 @@ class GoogleAdsSearchads360V23Services__MutateBiddingStrategiesResponseHttpReque
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__MutateBiddingStrategiesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateBillingSetupResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateBillingSetupResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateCampaignAssetSetsResponseHttpRequest(
@@ -2829,28 +1829,6 @@ class GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConversionValue
     ) -> GoogleAdsSearchads360V23Services__MutateCustomerSkAdNetworkConversionValueSchemaResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> (
-        GoogleAdsSearchads360V23Services__MutateCustomerUserAccessInvitationResponse
-    ): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateCustomerUserAccessResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateCustomerUserAccessResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateCustomizerAttributesResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -2889,58 +1867,6 @@ class GoogleAdsSearchads360V23Services__MutateGoalsResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__MutateGoalsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupKeywordsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanAdGroupsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> (
-        GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignKeywordsResponse
-    ): ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlanCampaignsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateKeywordPlansResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateKeywordPlansResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateLabelsResponseHttpRequest(
@@ -3013,16 +1939,6 @@ class GoogleAdsSearchads360V23Services__MutateSharedSetsResponseHttpRequest(
     ) -> GoogleAdsSearchads360V23Services__MutateSharedSetsResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__MutateSmartCampaignSettingsResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__MutateUserListCustomerTypesResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -3053,16 +1969,6 @@ class GoogleAdsSearchads360V23Services__ProvideLeadFeedbackResponseHttpRequest(
     ) -> GoogleAdsSearchads360V23Services__ProvideLeadFeedbackResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__RegenerateShareableLinkIdResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__RegenerateShareableLinkIdResponse: ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -3071,36 +1977,6 @@ class GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetR
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__RemoveCampaignAutomaticallyCreatedAssetResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveDataLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__RemoveDataLinkResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveProductLinkInvitationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__RemoveProductLinkInvitationResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__RemoveProductLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__RemoveProductLinkResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponseHttpRequest(
@@ -3133,48 +2009,6 @@ class GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsResponseHttpReq
     ) -> GoogleAdsSearchads360V23Services__SuggestGeoTargetConstantsResponse: ...
 
 @typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestKeywordThemeConstantsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__SuggestKeywordThemeConstantsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestKeywordThemesResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__SuggestKeywordThemesResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestSmartCampaignAdResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__SuggestSmartCampaignAdResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__SuggestSmartCampaignBudgetOptionsResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> (
-        GoogleAdsSearchads360V23Services__SuggestSmartCampaignBudgetOptionsResponse
-    ): ...
-
-@typing.type_check_only
 class GoogleAdsSearchads360V23Services__SuggestTravelAssetsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -3183,26 +2017,6 @@ class GoogleAdsSearchads360V23Services__SuggestTravelAssetsResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__SuggestTravelAssetsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UpdateDataLinkResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__UpdateDataLinkResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UpdateProductLinkInvitationResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__UpdateProductLinkInvitationResponse: ...
 
 @typing.type_check_only
 class GoogleAdsSearchads360V23Services__UploadCallConversionsResponseHttpRequest(
@@ -3233,16 +2047,6 @@ class GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsResponseHttpR
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleAdsSearchads360V23Services__UploadConversionAdjustmentsResponse: ...
-
-@typing.type_check_only
-class GoogleAdsSearchads360V23Services__UploadUserDataResponseHttpRequest(
-    googleapiclient.http.HttpRequest
-):
-    def execute(
-        self,
-        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
-        num_retries: int = 0,
-    ) -> GoogleAdsSearchads360V23Services__UploadUserDataResponse: ...
 
 @typing.type_check_only
 class GoogleLongrunning__OperationHttpRequest(googleapiclient.http.HttpRequest):

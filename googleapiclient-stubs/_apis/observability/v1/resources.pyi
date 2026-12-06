@@ -233,6 +233,14 @@ class CloudObservabilityResource(googleapiclient.discovery.Resource):
                     def links(self) -> LinksResource: ...
                     def views(self) -> ViewsResource: ...
 
+                def create(
+                    self,
+                    *,
+                    parent: str,
+                    body: Bucket,
+                    bucketId: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> OperationHttpRequest: ...
                 def get(
                     self, *, name: str, **kwargs: typing.Any
                 ) -> BucketHttpRequest: ...
@@ -250,6 +258,21 @@ class CloudObservabilityResource(googleapiclient.discovery.Resource):
                     previous_request: ListBucketsResponseHttpRequest,
                     previous_response: ListBucketsResponse,
                 ) -> ListBucketsResponseHttpRequest | None: ...
+                def patch(
+                    self,
+                    *,
+                    name: str,
+                    body: Bucket,
+                    updateMask: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> OperationHttpRequest: ...
+                def reprovision(
+                    self,
+                    *,
+                    name: str,
+                    body: ReprovisionBucketRequest,
+                    **kwargs: typing.Any,
+                ) -> OperationHttpRequest: ...
                 def datasets(self) -> DatasetsResource: ...
 
             @typing.type_check_only
@@ -282,6 +305,47 @@ class CloudObservabilityResource(googleapiclient.discovery.Resource):
                     previous_request: ListOperationsResponseHttpRequest,
                     previous_response: ListOperationsResponse,
                 ) -> ListOperationsResponseHttpRequest | None: ...
+
+            @typing.type_check_only
+            class ReportsResource(googleapiclient.discovery.Resource):
+                def create(
+                    self,
+                    *,
+                    parent: str,
+                    body: Report,
+                    reportId: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> OperationHttpRequest: ...
+                def delete(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> OperationHttpRequest: ...
+                def get(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> ReportHttpRequest: ...
+                def list(
+                    self,
+                    *,
+                    parent: str,
+                    pageSize: int | None = ...,
+                    pageToken: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> ListReportsResponseHttpRequest: ...
+                def list_next(
+                    self,
+                    previous_request: ListReportsResponseHttpRequest,
+                    previous_response: ListReportsResponse,
+                ) -> ListReportsResponseHttpRequest | None: ...
+                def patch(
+                    self,
+                    *,
+                    name: str,
+                    body: Report,
+                    updateMask: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> OperationHttpRequest: ...
+                def send(
+                    self, *, name: str, body: SendReportRequest, **kwargs: typing.Any
+                ) -> OperationHttpRequest: ...
 
             @typing.type_check_only
             class ScopesResource(googleapiclient.discovery.Resource):
@@ -366,6 +430,7 @@ class CloudObservabilityResource(googleapiclient.discovery.Resource):
             ) -> OperationHttpRequest: ...
             def buckets(self) -> BucketsResource: ...
             def operations(self) -> OperationsResource: ...
+            def reports(self) -> ReportsResource: ...
             def scopes(self) -> ScopesResource: ...
             def traceScopes(self) -> TraceScopesResource: ...
 
@@ -460,6 +525,14 @@ class ListOperationsResponseHttpRequest(googleapiclient.http.HttpRequest):
     ) -> ListOperationsResponse: ...
 
 @typing.type_check_only
+class ListReportsResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> ListReportsResponse: ...
+
+@typing.type_check_only
 class ListTraceScopesResponseHttpRequest(googleapiclient.http.HttpRequest):
     def execute(
         self,
@@ -490,6 +563,14 @@ class OperationHttpRequest(googleapiclient.http.HttpRequest):
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> Operation: ...
+
+@typing.type_check_only
+class ReportHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> Report: ...
 
 @typing.type_check_only
 class ScopeHttpRequest(googleapiclient.http.HttpRequest):

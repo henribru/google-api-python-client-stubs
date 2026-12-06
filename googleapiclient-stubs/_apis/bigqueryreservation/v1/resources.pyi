@@ -204,6 +204,7 @@ class BigQueryReservationResource(googleapiclient.discovery.Resource):
                     self,
                     *,
                     parent: str,
+                    filter: str | None = ...,
                     pageSize: int | None = ...,
                     pageToken: str | None = ...,
                     **kwargs: typing.Any,
@@ -276,6 +277,9 @@ class BigQueryReservationResource(googleapiclient.discovery.Resource):
                 updateMask: str | None = ...,
                 **kwargs: typing.Any,
             ) -> BiReservationHttpRequest: ...
+            def upgradeEdition(
+                self, *, parent: str, body: UpgradeEditionRequest, **kwargs: typing.Any
+            ) -> UpgradeEditionResponseHttpRequest: ...
             def capacityCommitments(self) -> CapacityCommitmentsResource: ...
             def reservationGroups(self) -> ReservationGroupsResource: ...
             def reservations(self) -> ReservationsResource: ...
@@ -415,3 +419,11 @@ class TestIamPermissionsResponseHttpRequest(googleapiclient.http.HttpRequest):
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> TestIamPermissionsResponse: ...
+
+@typing.type_check_only
+class UpgradeEditionResponseHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> UpgradeEditionResponse: ...

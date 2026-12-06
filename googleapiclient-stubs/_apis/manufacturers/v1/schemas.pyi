@@ -13,6 +13,7 @@ class Attributes(typing.TypedDict, total=False):
     count: Count
     description: str
     disclosureDate: str
+    documentLink: _list[str]
     excludedDestination: _list[str]
     featureDescription: _list[FeatureDescription]
     flavor: str
@@ -24,16 +25,20 @@ class Attributes(typing.TypedDict, total=False):
     includedDestination: _list[str]
     intendedCountry: _list[str]
     itemGroupId: str
+    itemGroupTitle: str
     material: str
     mpn: str
     nutrition: Nutrition
     pattern: str
+    popularityRank: float
     productDetail: _list[ProductDetail]
     productHighlight: _list[str]
     productLine: str
     productName: str
     productPageUrl: str
     productType: _list[str]
+    questionAndAnswer: _list[QuestionAndAnswer]
+    relatedProduct: _list[RelatedProduct]
     releaseDate: str
     richProductContent: _list[str]
     scent: str
@@ -44,6 +49,7 @@ class Attributes(typing.TypedDict, total=False):
     targetClientId: str
     theme: str
     title: str
+    variantOption: _list[VariantOption]
     videoLink: _list[str]
     virtualModelLink: str
 
@@ -56,6 +62,8 @@ class Capacity(typing.TypedDict, total=False):
 class Certification(typing.TypedDict, total=False):
     authority: str
     code: str
+    documentLink: str
+    labelLink: str
     link: str
     logo: str
     name: str
@@ -93,6 +101,8 @@ class FloatUnit(typing.TypedDict, total=False):
 class GoogleShoppingManufacturersV1ProductCertification(typing.TypedDict, total=False):
     authority: str
     code: str
+    documentLink: str
+    labelLink: str
     link: str
     logo: str
     name: str
@@ -236,6 +246,22 @@ class ProductDetail(typing.TypedDict, total=False):
     attributeName: str
     attributeValue: str
     sectionName: str
+
+@typing.type_check_only
+class QuestionAndAnswer(typing.TypedDict, total=False):
+    answer: str
+    question: str
+
+@typing.type_check_only
+class RelatedProduct(typing.TypedDict, total=False):
+    identifier: str
+    identifierType: str
+    relationshipType: str
+
+@typing.type_check_only
+class VariantOption(typing.TypedDict, total=False):
+    name: str
+    value: str
 
 @typing.type_check_only
 class VoluntaryNutritionFact(typing.TypedDict, total=False):

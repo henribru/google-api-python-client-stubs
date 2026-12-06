@@ -68,6 +68,11 @@ class ListOperationsResponse(typing.TypedDict, total=False):
     unreachable: _list[str]
 
 @typing.type_check_only
+class ListReportsResponse(typing.TypedDict, total=False):
+    nextPageToken: str
+    reports: _list[Report]
+
+@typing.type_check_only
 class ListTraceScopesResponse(typing.TypedDict, total=False):
     nextPageToken: str
     traceScopes: _list[TraceScope]
@@ -104,11 +109,40 @@ class OperationMetadata(typing.TypedDict, total=False):
     verb: str
 
 @typing.type_check_only
+class RenderingOptions(typing.TypedDict, total=False):
+    collapsibleGroupsExpanded: bool
+    legendsIncluded: bool
+
+@typing.type_check_only
+class Report(typing.TypedDict, total=False):
+    createTime: str
+    creatorUsername: str
+    dashboard: str
+    description: str
+    displayName: str
+    etag: str
+    latestRunTime: str
+    name: str
+    recipientEmails: _list[str]
+    renderingOptions: RenderingOptions
+    reportType: typing.Literal["REPORT_TYPE_UNSPECIFIED", "PNG", "PDF", "HTML"]
+    schedulingJob: str
+    timeWindow: str
+    updateTime: str
+    updaterUsername: str
+
+@typing.type_check_only
+class ReprovisionBucketRequest(typing.TypedDict, total=False): ...
+
+@typing.type_check_only
 class Scope(typing.TypedDict, total=False):
     logScope: str
     name: str
     traceScope: str
     updateTime: str
+
+@typing.type_check_only
+class SendReportRequest(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
 class Settings(typing.TypedDict, total=False):

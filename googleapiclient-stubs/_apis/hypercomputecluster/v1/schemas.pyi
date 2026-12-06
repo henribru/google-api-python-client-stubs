@@ -28,6 +28,7 @@ class Cluster(typing.TypedDict, total=False):
     orchestrator: Orchestrator
     reconciling: bool
     storageResources: dict[str, typing.Any]
+    uid: str
     updateTime: str
 
 @typing.type_check_only
@@ -313,6 +314,11 @@ class Orchestrator(typing.TypedDict, total=False):
     slurm: SlurmOrchestrator
 
 @typing.type_check_only
+class ServiceAccount(typing.TypedDict, total=False):
+    email: str
+    scopes: _list[str]
+
+@typing.type_check_only
 class SlurmLoginNodes(typing.TypedDict, total=False):
     bootDisk: BootDisk
     count: str
@@ -321,6 +327,7 @@ class SlurmLoginNodes(typing.TypedDict, total=False):
     instances: _list[ComputeInstance]
     labels: dict[str, typing.Any]
     machineType: str
+    serviceAccount: ServiceAccount
     startupScript: str
     storageConfigs: _list[StorageConfig]
     zone: str
@@ -331,6 +338,7 @@ class SlurmNodeSet(typing.TypedDict, total=False):
     computeInstance: ComputeInstanceSlurmNodeSet
     id: str
     maxDynamicNodeCount: str
+    serviceAccount: ServiceAccount
     staticNodeCount: str
     storageConfigs: _list[StorageConfig]
 

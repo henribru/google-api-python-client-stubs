@@ -169,6 +169,11 @@ class ListOperationsResponse(typing.TypedDict, total=False):
     unreachable: _list[str]
 
 @typing.type_check_only
+class ListPhoneNumbersResponse(typing.TypedDict, total=False):
+    nextPageToken: str
+    phoneNumbers: _list[PhoneNumber]
+
+@typing.type_check_only
 class Location(typing.TypedDict, total=False):
     displayName: str
     labels: dict[str, typing.Any]
@@ -197,6 +202,50 @@ class OperationMetadata(typing.TypedDict, total=False):
     statusMessage: str
     target: str
     verb: str
+
+@typing.type_check_only
+class PhoneNumber(typing.TypedDict, total=False):
+    assignmentState: typing.Literal[
+        "ASSIGNMENT_STATE_UNSPECIFIED",
+        "ASSIGNMENT_STATE_UNASSIGNED",
+        "ASSIGNMENT_STATE_ASSIGNED",
+        "ASSIGNMENT_STATE_COOLING_OFF",
+        "ASSIGNMENT_STATE_PORTING_IN",
+        "ASSIGNMENT_STATE_RELEASED",
+    ]
+    carrier: typing.Literal[
+        "CARRIER_UNSPECIFIED",
+        "CARRIER_TWILIO",
+        "CARRIER_VONAGE",
+        "CARRIER_TELNYX",
+        "CARRIER_GTP",
+    ]
+    complianceState: typing.Literal[
+        "COMPLIANCE_STATE_UNSPECIFIED",
+        "COMPLIANCE_STATE_VERIFIED",
+        "COMPLIANCE_STATE_LEGACY_VERIFIED",
+        "COMPLIANCE_STATE_PENDING",
+        "COMPLIANCE_STATE_REJECTED",
+    ]
+    countryCode: str
+    createTime: str
+    numberType: typing.Literal[
+        "NUMBER_TYPE_UNSPECIFIED",
+        "NUMBER_TYPE_LOCAL",
+        "NUMBER_TYPE_TOLL_FREE",
+        "NUMBER_TYPE_MOBILE",
+        "NUMBER_TYPE_NATIONAL",
+    ]
+    phoneNumber: str
+    regulatoryBundleId: str
+    smsState: typing.Literal[
+        "SMS_STATE_UNSPECIFIED",
+        "SMS_STATE_DISABLED",
+        "SMS_STATE_ENABLED",
+        "SMS_STATE_PENDING_REGISTRATION",
+    ]
+    updateTime: str
+    voiceEnabled: bool
 
 @typing.type_check_only
 class PlanningHorizon(typing.TypedDict, total=False):

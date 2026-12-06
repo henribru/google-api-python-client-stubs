@@ -33,6 +33,12 @@ class AddSplitPointsRequest(typing.TypedDict, total=False):
 class AddSplitPointsResponse(typing.TypedDict, total=False): ...
 
 @typing.type_check_only
+class AllowedProcessingUnits(typing.TypedDict, total=False):
+    maxProcessingUnits: int
+    minProcessingUnits: int
+    processingUnitIncrement: int
+
+@typing.type_check_only
 class AsymmetricAutoscalingOption(typing.TypedDict, total=False):
     overrides: AutoscalingConfigOverrides
     replicaSelection: InstanceReplicaSelection
@@ -365,6 +371,12 @@ class Database(typing.TypedDict, total=False):
         "DATABASE_DIALECT_UNSPECIFIED", "GOOGLE_STANDARD_SQL", "POSTGRESQL"
     ]
     defaultLeader: str
+    defaultReadLockMode: typing.Literal[
+        "READ_LOCK_MODE_UNSPECIFIED", "PESSIMISTIC", "OPTIMISTIC"
+    ]
+    defaultTransactionIsolation: typing.Literal[
+        "ISOLATION_LEVEL_UNSPECIFIED", "SERIALIZABLE", "REPEATABLE_READ"
+    ]
     earliestVersionTime: str
     enableDropProtection: bool
     encryptionConfig: EncryptionConfig
@@ -557,10 +569,12 @@ class Instance(typing.TypedDict, total=False):
     processingUnits: int
     replicaComputeCapacity: _list[ReplicaComputeCapacity]
     state: typing.Literal["STATE_UNSPECIFIED", "CREATING", "READY"]
+    tags: dict[str, typing.Any]
     updateTime: str
 
 @typing.type_check_only
 class InstanceConfig(typing.TypedDict, total=False):
+    allowedProcessingUnits: _list[AllowedProcessingUnits]
     baseConfig: str
     configType: typing.Literal["TYPE_UNSPECIFIED", "GOOGLE_MANAGED", "USER_MANAGED"]
     displayName: str

@@ -20,6 +20,13 @@ class RealTimeBiddingResource(googleapiclient.discovery.Resource):
                 self,
                 *,
                 parent: str,
+                adCategoryTaxonomyOverride: typing.Literal[
+                    "AD_CATEGORY_TAXONOMY_UNSPECIFIED",
+                    "GOOGLE_AD_CATEGORY_TAXONOMY",
+                    "IAB_CONTENT_1_0",
+                    "IAB_CONTENT_2_2",
+                ]
+                | None = ...,
                 filter: str | None = ...,
                 pageSize: int | None = ...,
                 pageToken: str | None = ...,
@@ -211,6 +218,9 @@ class RealTimeBiddingResource(googleapiclient.discovery.Resource):
     class BuyersResource(googleapiclient.discovery.Resource):
         @typing.type_check_only
         class CreativesResource(googleapiclient.discovery.Resource):
+            def addDeals(
+                self, *, name: str, body: AddDealsRequest, **kwargs: typing.Any
+            ) -> CreativeHttpRequest: ...
             def create(
                 self, *, parent: str, body: Creative, **kwargs: typing.Any
             ) -> CreativeHttpRequest: ...
@@ -218,6 +228,13 @@ class RealTimeBiddingResource(googleapiclient.discovery.Resource):
                 self,
                 *,
                 name: str,
+                adCategoryTaxonomyOverride: typing.Literal[
+                    "AD_CATEGORY_TAXONOMY_UNSPECIFIED",
+                    "GOOGLE_AD_CATEGORY_TAXONOMY",
+                    "IAB_CONTENT_1_0",
+                    "IAB_CONTENT_2_2",
+                ]
+                | None = ...,
                 view: typing.Literal[
                     "CREATIVE_VIEW_UNSPECIFIED", "SERVING_DECISION_ONLY", "FULL"
                 ]
@@ -228,6 +245,13 @@ class RealTimeBiddingResource(googleapiclient.discovery.Resource):
                 self,
                 *,
                 parent: str,
+                adCategoryTaxonomyOverride: typing.Literal[
+                    "AD_CATEGORY_TAXONOMY_UNSPECIFIED",
+                    "GOOGLE_AD_CATEGORY_TAXONOMY",
+                    "IAB_CONTENT_1_0",
+                    "IAB_CONTENT_2_2",
+                ]
+                | None = ...,
                 filter: str | None = ...,
                 pageSize: int | None = ...,
                 pageToken: str | None = ...,

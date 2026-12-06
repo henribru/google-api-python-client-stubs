@@ -12,6 +12,10 @@ class AdTechnologyProviders(typing.TypedDict, total=False):
     unidentifiedProviderDomains: _list[str]
 
 @typing.type_check_only
+class AddDealsRequest(typing.TypedDict, total=False):
+    dealIds: _list[str]
+
+@typing.type_check_only
 class AddTargetedAppsRequest(typing.TypedDict, total=False):
     appIds: _list[str]
     targetingMode: typing.Literal[
@@ -211,6 +215,7 @@ class CreativeServingDecision(typing.TypedDict, total=False):
         "AD_CATEGORY_TAXONOMY_UNSPECIFIED",
         "GOOGLE_AD_CATEGORY_TAXONOMY",
         "IAB_CONTENT_1_0",
+        "IAB_CONTENT_2_2",
     ]
     detectedClickThroughUrls: _list[str]
     detectedDomains: _list[str]

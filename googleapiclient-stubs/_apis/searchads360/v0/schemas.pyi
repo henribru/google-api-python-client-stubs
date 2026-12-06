@@ -434,6 +434,12 @@ class GoogleAdsSearchads360V0Common__Segments(typing.TypedDict, total=False):
         "YOUTUBE_SEARCH",
         "YOUTUBE_WATCH",
         "MIXED",
+        "YOUTUBE",
+        "GOOGLE_TV",
+        "GOOGLE_OWNED_CHANNELS",
+        "GMAIL",
+        "DISCOVER",
+        "MAPS",
     ]
     assetInteractionTarget: GoogleAdsSearchads360V0Common__AssetInteractionTarget
     conversionAction: str
@@ -546,6 +552,8 @@ class GoogleAdsSearchads360V0Common__Segments(typing.TypedDict, total=False):
     verticalAdsListingCity: str
     verticalAdsListingCountry: str
     verticalAdsListingRegion: str
+    verticalAdsListingUserRating: str
+    verticalAdsListingVenue: str
     verticalAdsPartnerAccount: str
     verticalAdsVertical: typing.Literal[
         "UNSPECIFIED",
@@ -1761,6 +1769,7 @@ class GoogleAdsSearchads360V0Resources__Audience(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class GoogleAdsSearchads360V0Resources__BiddingStrategy(typing.TypedDict, total=False):
+    auctionTimeBiddingEnabled: bool
     campaignCount: str
     currencyCode: str
     effectiveCurrencyCode: str
@@ -1770,6 +1779,7 @@ class GoogleAdsSearchads360V0Resources__BiddingStrategy(typing.TypedDict, total=
     maximizeConversions: GoogleAdsSearchads360V0Common__MaximizeConversions
     name: str
     nonRemovedCampaignCount: str
+    portfolioGroupEnabled: bool
     resourceName: str
     status: typing.Literal["UNSPECIFIED", "UNKNOWN", "ENABLED", "REMOVED"]
     targetCpa: GoogleAdsSearchads360V0Common__TargetCpa
@@ -2543,6 +2553,13 @@ class GoogleAdsSearchads360V0Resources__ProductGroupView(typing.TypedDict, total
     resourceName: str
 
 @typing.type_check_only
+class GoogleAdsSearchads360V0Resources__SearchAds360BiddingStrategy(
+    typing.TypedDict, total=False
+):
+    portfolioGroupBiddingStrategy: str
+    resourceName: str
+
+@typing.type_check_only
 class GoogleAdsSearchads360V0Resources__SearchAds360Field(
     typing.TypedDict, total=False
 ):
@@ -2774,6 +2791,9 @@ class GoogleAdsSearchads360V0Services__SearchAds360Row(typing.TypedDict, total=F
         GoogleAdsSearchads360V0Resources__ProductBiddingCategoryConstant
     )
     productGroupView: GoogleAdsSearchads360V0Resources__ProductGroupView
+    searchAds360BiddingStrategy: (
+        GoogleAdsSearchads360V0Resources__SearchAds360BiddingStrategy
+    )
     segments: GoogleAdsSearchads360V0Common__Segments
     shoppingPerformanceView: GoogleAdsSearchads360V0Resources__ShoppingPerformanceView
     userList: GoogleAdsSearchads360V0Resources__UserList
@@ -3650,6 +3670,11 @@ class GoogleAdsSearchads360V23Errors__ErrorCode(typing.TypedDict, total=False):
         "CANNOT_REMOVE_ASSOCIATED_STRATEGY",
         "BIDDING_STRATEGY_NOT_SUPPORTED",
         "INCOMPATIBLE_BIDDING_STRATEGY_AND_BIDDING_STRATEGY_GOAL_TYPE",
+        "CANNOT_ATTACH_BIDDING_STRATEGY_TO_NON_PORTFOLIO_GROUP",
+        "DIFFERENT_AUCTION_TIME_BIDDING_STATUS_IN_PORTFOLIO_GROUP",
+        "DIFFERENT_BIDDING_STRATEGY_TYPE_IN_PORTFOLIO_GROUP",
+        "DIFFERENT_CURRENCY_IN_PORTFOLIO_GROUP",
+        "CANNOT_ATTACH_PORTFOLIO_GROUP_TO_PORTFOLIO_GROUP",
     ]
     billingSetupError: typing.Literal[
         "UNSPECIFIED",

@@ -18,6 +18,11 @@ class GoogleCloudAiplatformV1beta1ApiAuthApiKeyConfig(typing.TypedDict, total=Fa
     apiKeyString: str
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1beta1AudioMetadata(typing.TypedDict, total=False):
+    endOffset: str
+    startOffset: str
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1beta1AudioResponseFormat(typing.TypedDict, total=False):
     bitRate: int
     delivery: typing.Literal["DELIVERY_UNSPECIFIED", "INLINE", "URI"]
@@ -48,6 +53,8 @@ class GoogleCloudAiplatformV1beta1AudioTranscriptionConfig(
     languageAuto: GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageAuto
     languageCodes: _list[str]
     languageHints: GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints
+    mode: typing.Literal["MODE_UNSPECIFIED", "VERBATIM", "SMART"]
+    sourceText: str
     wordTimestamp: bool
 
 @typing.type_check_only
@@ -135,6 +142,7 @@ class GoogleCloudAiplatformV1beta1Candidate(typing.TypedDict, total=False):
     avgLogprobs: float
     citationMetadata: GoogleCloudAiplatformV1beta1CitationMetadata
     content: GoogleCloudAiplatformV1beta1Content
+    continuationToken: str
     finishMessage: str
     finishReason: typing.Literal[
         "FINISH_REASON_UNSPECIFIED",
@@ -154,6 +162,9 @@ class GoogleCloudAiplatformV1beta1Candidate(typing.TypedDict, total=False):
         "IMAGE_OTHER",
         "UNEXPECTED_TOOL_CALL",
         "NO_IMAGE",
+        "MALFORMED_RESPONSE",
+        "CONTINUATION",
+        "TOO_MANY_TOOL_CALLS",
     ]
     groundingMetadata: GoogleCloudAiplatformV1beta1GroundingMetadata
     index: int
@@ -204,6 +215,14 @@ class GoogleCloudAiplatformV1beta1CountTokensResponse(typing.TypedDict, total=Fa
     promptTokensDetails: _list[GoogleCloudAiplatformV1beta1ModalityTokenCount]
     totalBillableCharacters: int
     totalTokens: int
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1DocumentMediaMetadata(typing.TypedDict, total=False):
+    contentLayers: _list[
+        typing.Literal["CONTENT_LAYER_UNSPECIFIED", "PAGE_IMAGE", "PAGE_TEXT"]
+    ]
+    endPage: int
+    startPage: int
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1DynamicRetrievalConfig(typing.TypedDict, total=False):
@@ -306,21 +325,58 @@ class GoogleCloudAiplatformV1beta1FunctionResponseFileData(
     mimeType: str
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution(
+    typing.TypedDict, total=False
+):
+    level: typing.Literal[
+        "MEDIA_RESOLUTION_UNSPECIFIED",
+        "MEDIA_RESOLUTION_LOW",
+        "MEDIA_RESOLUTION_MEDIUM",
+        "MEDIA_RESOLUTION_HIGH",
+        "MEDIA_RESOLUTION_ULTRA_HIGH",
+    ]
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1beta1FunctionResponsePart(typing.TypedDict, total=False):
+    audioMetadata: GoogleCloudAiplatformV1beta1AudioMetadata
+    documentMetadata: GoogleCloudAiplatformV1beta1DocumentMediaMetadata
     fileData: GoogleCloudAiplatformV1beta1FunctionResponseFileData
     inlineData: GoogleCloudAiplatformV1beta1FunctionResponseBlob
+    mediaProcessing: typing.Literal["MEDIA_PROCESSING_UNSPECIFIED", "STATIC", "AGENTIC"]
+    mediaResolution: GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution
+    spreadsheetMetadata: GoogleCloudAiplatformV1beta1SpreadsheetMetadata
+    videoMetadata: GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata(
+    typing.TypedDict, total=False
+):
+    contentLayers: _list[
+        typing.Literal["CONTENT_LAYER_UNSPECIFIED", "FRAMES", "AUDIO", "TRANSCRIPT"]
+    ]
+    endOffset: str
+    fps: float
+    startOffset: str
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1GenerateContentRequest(typing.TypedDict, total=False):
     cachedContent: str
     contents: _list[GoogleCloudAiplatformV1beta1Content]
+    continuationToken: str
     generationConfig: GoogleCloudAiplatformV1beta1GenerationConfig
     labels: dict[str, typing.Any]
     modelArmorConfig: GoogleCloudAiplatformV1beta1ModelArmorConfig
+    outputConfig: GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig
     safetySettings: _list[GoogleCloudAiplatformV1beta1SafetySetting]
     systemInstruction: GoogleCloudAiplatformV1beta1Content
     toolConfig: GoogleCloudAiplatformV1beta1ToolConfig
     tools: _list[GoogleCloudAiplatformV1beta1Tool]
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1GenerateContentRequestOutputConfig(
+    typing.TypedDict, total=False
+):
+    outputUriPrefix: str
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1GenerateContentResponse(
@@ -407,6 +463,7 @@ class GoogleCloudAiplatformV1beta1GenerationConfig(typing.TypedDict, total=False
     thinkingConfig: GoogleCloudAiplatformV1beta1GenerationConfigThinkingConfig
     topK: float
     topP: float
+    translationConfig: GoogleCloudAiplatformV1beta1TranslationConfig
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1GenerationConfigModelConfig(
@@ -449,7 +506,7 @@ class GoogleCloudAiplatformV1beta1GenerationConfigThinkingConfig(
     includeThoughts: bool
     thinkingBudget: int
     thinkingLevel: typing.Literal[
-        "THINKING_LEVEL_UNSPECIFIED", "LOW", "MEDIUM", "HIGH", "MINIMAL"
+        "THINKING_LEVEL_UNSPECIFIED", "LOW", "MEDIUM", "HIGH", "MINIMAL", "XHIGH"
     ]
 
 @typing.type_check_only
@@ -654,17 +711,24 @@ class GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig(
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1Part(typing.TypedDict, total=False):
+    audioMetadata: GoogleCloudAiplatformV1beta1AudioMetadata
     audioTranscription: GoogleCloudAiplatformV1beta1AudioTranscription
     codeExecutionResult: GoogleCloudAiplatformV1beta1CodeExecutionResult
+    documentMetadata: GoogleCloudAiplatformV1beta1DocumentMediaMetadata
     executableCode: GoogleCloudAiplatformV1beta1ExecutableCode
     fileData: GoogleCloudAiplatformV1beta1FileData
     functionCall: GoogleCloudAiplatformV1beta1FunctionCall
     functionResponse: GoogleCloudAiplatformV1beta1FunctionResponse
     inlineData: GoogleCloudAiplatformV1beta1Blob
+    mediaProcessing: typing.Literal["MEDIA_PROCESSING_UNSPECIFIED", "STATIC", "AGENTIC"]
     mediaResolution: GoogleCloudAiplatformV1beta1PartMediaResolution
+    speechMetadata: GoogleCloudAiplatformV1beta1SpeechMetadata
+    spreadsheetMetadata: GoogleCloudAiplatformV1beta1SpreadsheetMetadata
     text: str
     thought: bool
     thoughtSignature: str
+    toolCall: GoogleCloudAiplatformV1beta1PartToolCall
+    toolResponse: GoogleCloudAiplatformV1beta1PartToolResponse
     videoMetadata: GoogleCloudAiplatformV1beta1VideoMetadata
 
 @typing.type_check_only
@@ -675,6 +739,32 @@ class GoogleCloudAiplatformV1beta1PartMediaResolution(typing.TypedDict, total=Fa
         "MEDIA_RESOLUTION_MEDIUM",
         "MEDIA_RESOLUTION_HIGH",
         "MEDIA_RESOLUTION_ULTRA_HIGH",
+    ]
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1PartToolCall(typing.TypedDict, total=False):
+    args: dict[str, typing.Any]
+    id: str
+    toolType: typing.Literal[
+        "TOOL_TYPE_UNSPECIFIED",
+        "GOOGLE_SEARCH_WEB",
+        "GOOGLE_SEARCH_IMAGE",
+        "URL_CONTEXT",
+        "GOOGLE_MAPS",
+        "MEDIA_PROCESSING",
+    ]
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1PartToolResponse(typing.TypedDict, total=False):
+    id: str
+    response: dict[str, typing.Any]
+    toolType: typing.Literal[
+        "TOOL_TYPE_UNSPECIFIED",
+        "GOOGLE_SEARCH_WEB",
+        "GOOGLE_SEARCH_IMAGE",
+        "URL_CONTEXT",
+        "GOOGLE_MAPS",
+        "MEDIA_PROCESSING",
     ]
 
 @typing.type_check_only
@@ -890,7 +980,23 @@ class GoogleCloudAiplatformV1beta1SpeakerVoiceConfig(typing.TypedDict, total=Fal
 class GoogleCloudAiplatformV1beta1SpeechConfig(typing.TypedDict, total=False):
     languageCode: str
     multiSpeakerVoiceConfig: GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig
+    textNormalization: typing.Literal[
+        "TEXT_NORMALIZATION_UNSPECIFIED", "AUTO", "ENABLED", "DISABLED"
+    ]
     voiceConfig: GoogleCloudAiplatformV1beta1VoiceConfig
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1SpeechMetadata(typing.TypedDict, total=False):
+    speaker: str
+    style: str
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1SpreadsheetMetadata(typing.TypedDict, total=False):
+    contentLayers: _list[
+        typing.Literal["CONTENT_LAYER_UNSPECIFIED", "DATA", "FORMULAS", "VISUAL"]
+    ]
+    sheetIndex: int
+    visibleCells: str
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1TextResponseFormat(typing.TypedDict, total=False):
@@ -916,6 +1022,18 @@ class GoogleCloudAiplatformV1beta1ToolCodeExecution(typing.TypedDict, total=Fals
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1ToolComputerUse(typing.TypedDict, total=False):
+    disabledSafetyPolicies: _list[
+        typing.Literal[
+            "SAFETY_POLICY_UNSPECIFIED",
+            "FINANCIAL_TRANSACTIONS",
+            "SENSITIVE_DATA_MODIFICATION",
+            "COMMUNICATION_TOOL",
+            "ACCOUNT_CREATION",
+            "DATA_MODIFICATION",
+            "USER_CONSENT_MANAGEMENT",
+            "LEGAL_TERMS_AND_AGREEMENTS",
+        ]
+    ]
     enablePromptInjectionDetection: bool
     environment: typing.Literal[
         "ENVIRONMENT_UNSPECIFIED",
@@ -928,6 +1046,7 @@ class GoogleCloudAiplatformV1beta1ToolComputerUse(typing.TypedDict, total=False)
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1ToolConfig(typing.TypedDict, total=False):
     functionCallingConfig: GoogleCloudAiplatformV1beta1FunctionCallingConfig
+    includeServerSideToolInvocations: bool
     retrievalConfig: GoogleCloudAiplatformV1beta1RetrievalConfig
 
 @typing.type_check_only
@@ -972,6 +1091,11 @@ class GoogleCloudAiplatformV1beta1ToolParallelAiSearch(typing.TypedDict, total=F
     customConfigs: dict[str, typing.Any]
     enableDataRetention: bool
     enableZeroDataRetention: bool
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1beta1TranslationConfig(typing.TypedDict, total=False):
+    echoTargetLanguage: bool
+    targetLanguageCode: str
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1UrlContext(typing.TypedDict, total=False): ...
@@ -1022,6 +1146,9 @@ class GoogleCloudAiplatformV1beta1VertexRagStoreRagResource(
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1beta1VideoMetadata(typing.TypedDict, total=False):
+    contentLayers: _list[
+        typing.Literal["CONTENT_LAYER_UNSPECIFIED", "FRAMES", "AUDIO", "TRANSCRIPT"]
+    ]
     endOffset: str
     fps: float
     startOffset: str
@@ -1042,6 +1169,7 @@ class GoogleCloudAiplatformV1beta1VideoResponseFormat(typing.TypedDict, total=Fa
 class GoogleCloudAiplatformV1beta1VoiceConfig(typing.TypedDict, total=False):
     prebuiltVoiceConfig: GoogleCloudAiplatformV1beta1PrebuiltVoiceConfig
     replicatedVoiceConfig: GoogleCloudAiplatformV1beta1ReplicatedVoiceConfig
+    voice: str
 
 @typing.type_check_only
 class LatLng(typing.TypedDict, total=False):

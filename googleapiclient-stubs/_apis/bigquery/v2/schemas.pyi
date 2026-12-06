@@ -203,6 +203,9 @@ class BiEngineStatistics(typing.TypedDict, total=False):
 class BigLakeConfiguration(typing.TypedDict, total=False):
     connectionId: str
     fileFormat: typing.Literal["FILE_FORMAT_UNSPECIFIED", "PARQUET"]
+    metadataExportMode: typing.Literal[
+        "METADATA_EXPORT_MODE_UNSPECIFIED", "ASYNC", "MANUAL"
+    ]
     storageUri: str
     tableFormat: typing.Literal["TABLE_FORMAT_UNSPECIFIED", "ICEBERG"]
 
@@ -383,6 +386,7 @@ class Dataset(typing.TypedDict, total=False):
     etag: str
     externalCatalogDatasetOptions: ExternalCatalogDatasetOptions
     externalDatasetReference: ExternalDatasetReference
+    failoverReservationId: str
     friendlyName: str
     id: str
     isCaseInsensitive: bool
@@ -393,6 +397,7 @@ class Dataset(typing.TypedDict, total=False):
     linkedDatasetSource: LinkedDatasetSource
     location: str
     maxTimeTravelHours: str
+    replicas: _list[Replica]
     resourceTags: dict[str, typing.Any]
     restrictions: RestrictionConfig
     satisfiesPzi: bool
@@ -618,6 +623,7 @@ class ExternalRuntimeOptions(typing.TypedDict, total=False):
     maxBatchingRows: str
     runtimeConnection: str
     runtimeVersion: str
+    volumeMounts: _list[ExternalVolumeMount]
 
 @typing.type_check_only
 class ExternalServiceCost(typing.TypedDict, total=False):
@@ -627,6 +633,11 @@ class ExternalServiceCost(typing.TypedDict, total=False):
     externalService: str
     reservedSlotCount: str
     slotMs: str
+
+@typing.type_check_only
+class ExternalVolumeMount(typing.TypedDict, total=False):
+    mountPath: str
+    sourcePath: str
 
 @typing.type_check_only
 class FeatureValue(typing.TypedDict, total=False):
@@ -840,6 +851,12 @@ class InputDataChange(typing.TypedDict, total=False):
     recordsReadDiffPercentage: float
 
 @typing.type_check_only
+class InstalledPackage(typing.TypedDict, total=False):
+    name: str
+    sourceRepository: str
+    version: str
+
+@typing.type_check_only
 class IntArray(typing.TypedDict, total=False):
     elements: _list[str]
 
@@ -912,7 +929,9 @@ class JobConfigurationExtract(typing.TypedDict, total=False):
     destinationUris: _list[str]
     fieldDelimiter: str
     modelExtractOptions: ModelExtractOptions
+    nativeGeographyExportEnabled: bool
     printHeader: bool
+    secureContext: SecureContext
     sourceModel: ModelReference
     sourceTable: TableReference
     useAvroLogicalTypes: bool
@@ -998,6 +1017,7 @@ class JobConfigurationQuery(typing.TypedDict, total=False):
     rangePartitioning: RangePartitioning
     schemaUpdateOptions: _list[str]
     scriptOptions: ScriptOptions
+    secureContext: SecureContext
     systemVariables: SystemVariables
     tableDefinitions: dict[str, typing.Any]
     timePartitioning: TimePartitioning
@@ -1103,11 +1123,13 @@ class JobStatistics2(typing.TypedDict, total=False):
     performanceInsights: PerformanceInsights
     queryInfo: QueryInfo
     queryPlan: _list[ExplainQueryStage]
+    referencedLogicalViews: _list[TableReference]
     referencedPropertyGraphs: _list[PropertyGraphReference]
     referencedRoutines: _list[RoutineReference]
     referencedTables: _list[TableReference]
     reservationUsage: _list[dict[str, typing.Any]]
     schema: TableSchema
+    searchIndexingStats: SearchIndexingStats
     searchStatistics: SearchStatistics
     sparkStatistics: SparkStatistics
     statementType: str
@@ -1120,6 +1142,7 @@ class JobStatistics2(typing.TypedDict, total=False):
     totalSlotMs: str
     transferredBytes: str
     undeclaredQueryParameters: _list[QueryParameter]
+    vectorSearchIndexingStats: VectorSearchIndexingStats
     vectorSearchStatistics: VectorSearchStatistics
 
 @typing.type_check_only
@@ -1438,7 +1461,9 @@ class PruningStats(typing.TypedDict, total=False):
 
 @typing.type_check_only
 class PythonOptions(typing.TypedDict, total=False):
+    buildConnection: str
     entryPoint: str
+    extraPackageRepositories: _list[str]
     packages: _list[str]
 
 @typing.type_check_only
@@ -1497,6 +1522,7 @@ class QueryRequest(typing.TypedDict, total=False):
     ]
     requestId: str
     reservation: str
+    secureContext: SecureContext
     timeoutMs: int
     useLegacySql: bool
     useQueryCache: bool
@@ -1588,6 +1614,34 @@ class RemoteModelInfo(typing.TypedDict, total=False):
     speechRecognizer: str
 
 @typing.type_check_only
+class Replica(typing.TypedDict, total=False):
+    backfillCompletionTime: str
+    creationTime: str
+    failoverReservationUri: str
+    id: str
+    location: str
+    primaryAssignmentCompletionTime: str
+    primaryAssignmentTime: str
+    replicaOptions: ReplicaOptions
+    replicaState: typing.Literal[
+        "REPLICA_STATE_UNSPECIFIED",
+        "PRIMARY",
+        "SECONDARY",
+        "ASSIGNED_PRIMARY",
+        "PREVIOUSLY_ASSIGNED_PRIMARY",
+        "BACKFILLING",
+    ]
+
+@typing.type_check_only
+class ReplicaOptions(typing.TypedDict, total=False):
+    defaultKmsKeyName: str
+
+@typing.type_check_only
+class ResourcePolicyMember(typing.TypedDict, total=False):
+    iamPolicyNamePrincipal: str
+    iamPolicyUidPrincipal: str
+
+@typing.type_check_only
 class RestrictionConfig(typing.TypedDict, total=False):
     type: typing.Literal["RESTRICTION_TYPE_UNSPECIFIED", "RESTRICTED_DATA_EGRESS"]
 
@@ -1636,6 +1690,7 @@ class RoutineBuildStatus(typing.TypedDict, total=False):
     buildStateUpdateTime: str
     errorResult: ErrorProto
     imageSizeBytes: str
+    installedPackages: _list[InstalledPackage]
 
 @typing.type_check_only
 class RoutineReference(typing.TypedDict, total=False):
@@ -1693,12 +1748,21 @@ class ScriptStatistics(typing.TypedDict, total=False):
     stackFrames: _list[ScriptStackFrame]
 
 @typing.type_check_only
+class SearchIndexingStats(typing.TypedDict, total=False):
+    baseTable: TableReference
+    indexName: str
+
+@typing.type_check_only
 class SearchStatistics(typing.TypedDict, total=False):
     indexPruningStats: _list[IndexPruningStats]
     indexUnusedReasons: _list[IndexUnusedReason]
     indexUsageMode: typing.Literal[
         "INDEX_USAGE_MODE_UNSPECIFIED", "UNUSED", "PARTIALLY_USED", "FULLY_USED"
     ]
+
+@typing.type_check_only
+class SecureContext(typing.TypedDict, total=False):
+    secureParameterEntries: dict[str, typing.Any]
 
 @typing.type_check_only
 class SerDeInfo(typing.TypedDict, total=False):
@@ -1792,6 +1856,7 @@ class StandardSqlDataType(typing.TypedDict, total=False):
         "ARRAY",
         "STRUCT",
         "RANGE",
+        "UUID",
     ]
 
 @typing.type_check_only
@@ -1892,6 +1957,7 @@ class Table(typing.TypedDict, total=False):
     numTotalLogicalBytes: str
     numTotalPhysicalBytes: str
     partitionDefinition: PartitioningDefinition
+    policyMember: ResourcePolicyMember
     rangePartitioning: RangePartitioning
     replicas: _list[TableReference]
     requirePartitionFilter: bool
@@ -2377,6 +2443,11 @@ class UndeleteDatasetRequest(typing.TypedDict, total=False):
 class UserDefinedFunctionResource(typing.TypedDict, total=False):
     inlineCode: str
     resourceUri: str
+
+@typing.type_check_only
+class VectorSearchIndexingStats(typing.TypedDict, total=False):
+    baseTable: TableReference
+    indexName: str
 
 @typing.type_check_only
 class VectorSearchStatistics(typing.TypedDict, total=False):

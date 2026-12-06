@@ -20,6 +20,12 @@ class TravelImpactModelResource(googleapiclient.discovery.Resource):
         def computeFlightEmissions(
             self, *, body: ComputeFlightEmissionsRequest, **kwargs: typing.Any
         ) -> ComputeFlightEmissionsResponseHttpRequest: ...
+        def computeScope3DetailedFlightEmissions(
+            self,
+            *,
+            body: ComputeScope3DetailedFlightEmissionsRequest,
+            **kwargs: typing.Any,
+        ) -> ComputeScope3DetailedFlightEmissionsResponseHttpRequest: ...
         def computeScope3FlightEmissions(
             self, *, body: ComputeScope3FlightEmissionsRequest, **kwargs: typing.Any
         ) -> ComputeScope3FlightEmissionsResponseHttpRequest: ...
@@ -58,6 +64,16 @@ class ComputeFlightEmissionsResponseHttpRequest(googleapiclient.http.HttpRequest
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> ComputeFlightEmissionsResponse: ...
+
+@typing.type_check_only
+class ComputeScope3DetailedFlightEmissionsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> ComputeScope3DetailedFlightEmissionsResponse: ...
 
 @typing.type_check_only
 class ComputeScope3FlightEmissionsResponseHttpRequest(googleapiclient.http.HttpRequest):

@@ -832,6 +832,28 @@ class AiplatformResource(googleapiclient.discovery.Resource):
         def operations(self) -> OperationsResource: ...
 
     @typing.type_check_only
+    class InteractionsResource(googleapiclient.discovery.Resource):
+        def cancel(
+            self, *, name: str, **kwargs: typing.Any
+        ) -> GenaiVertexV1InteractionHttpRequest: ...
+        def getPoll(
+            self,
+            *,
+            name: str,
+            lastEventId: str | None = ...,
+            stream: bool | None = ...,
+            **kwargs: typing.Any,
+        ) -> GenaiVertexV1InteractionHttpRequest: ...
+        def getStream(
+            self,
+            *,
+            name: str,
+            lastEventId: str | None = ...,
+            stream: bool | None = ...,
+            **kwargs: typing.Any,
+        ) -> GenaiVertexV1InteractionStreamingEventHttpRequest: ...
+
+    @typing.type_check_only
     class MediaResource(googleapiclient.discovery.Resource):
         def upload(
             self,
@@ -1425,6 +1447,41 @@ class AiplatformResource(googleapiclient.discovery.Resource):
         @typing.type_check_only
         class LocationsResource(googleapiclient.discovery.Resource):
             @typing.type_check_only
+            class AgentAnomalyDetectionScopesResource(
+                googleapiclient.discovery.Resource
+            ):
+                def create(
+                    self,
+                    *,
+                    parent: str,
+                    body: GoogleCloudAiplatformV1AgentAnomalyDetectionScope,
+                    agentAnomalyDetectionScopeId: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def delete(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def get(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GoogleCloudAiplatformV1AgentAnomalyDetectionScopeHttpRequest: ...
+                def list(
+                    self,
+                    *,
+                    parent: str,
+                    pageSize: int | None = ...,
+                    pageToken: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponseHttpRequest: ...
+                def list_next(
+                    self,
+                    previous_request: GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponseHttpRequest,
+                    previous_response: GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse,
+                ) -> (
+                    GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponseHttpRequest
+                    | None
+                ): ...
+
+            @typing.type_check_only
             class AgentsResource(googleapiclient.discovery.Resource):
                 def create(
                     self,
@@ -1434,15 +1491,23 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                     **kwargs: typing.Any,
                 ) -> GoogleLongrunningOperationHttpRequest: ...
                 def delete(
-                    self, *, name: str, **kwargs: typing.Any
+                    self, *, name: str, force: bool | None = ..., **kwargs: typing.Any
                 ) -> GoogleLongrunningOperationHttpRequest: ...
                 def get(
                     self, *, name: str, **kwargs: typing.Any
                 ) -> GoogleCloudAiplatformV1AgentHttpRequest: ...
+                def getIamPolicy(
+                    self,
+                    *,
+                    resource: str,
+                    options_requestedPolicyVersion: int | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1PolicyHttpRequest: ...
                 def list(
                     self,
                     *,
                     parent: str,
+                    filter: str | None = ...,
                     orderBy: str | None = ...,
                     pageSize: int | None = ...,
                     pageToken: str | None = ...,
@@ -1460,7 +1525,36 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                     body: GoogleCloudAiplatformV1Agent,
                     updateMask: str | None = ...,
                     **kwargs: typing.Any,
-                ) -> GoogleCloudAiplatformV1AgentHttpRequest: ...
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def search(
+                    self,
+                    *,
+                    parent: str,
+                    filter: str | None = ...,
+                    orderBy: str | None = ...,
+                    pageSize: int | None = ...,
+                    pageToken: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleCloudAiplatformV1SearchAgentsResponseHttpRequest: ...
+                def search_next(
+                    self,
+                    previous_request: GoogleCloudAiplatformV1SearchAgentsResponseHttpRequest,
+                    previous_response: GoogleCloudAiplatformV1SearchAgentsResponse,
+                ) -> GoogleCloudAiplatformV1SearchAgentsResponseHttpRequest | None: ...
+                def setIamPolicy(
+                    self,
+                    *,
+                    resource: str,
+                    body: GoogleIamV1SetIamPolicyRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1PolicyHttpRequest: ...
+                def testIamPermissions(
+                    self,
+                    *,
+                    resource: str,
+                    permissions: str | _list[str] | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleIamV1TestIamPermissionsResponseHttpRequest: ...
 
             @typing.type_check_only
             class BatchPredictionJobsResource(googleapiclient.discovery.Resource):
@@ -2323,6 +2417,15 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                         **kwargs: typing.Any,
                     ) -> GoogleLongrunningOperationHttpRequest: ...
 
+                @typing.type_check_only
+                class ResponsesResource(googleapiclient.discovery.Resource):
+                    def delete(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleApiHttpBodyHttpRequest: ...
+                    def get(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleApiHttpBodyHttpRequest: ...
+
                 def computeTokens(
                     self,
                     *,
@@ -2487,6 +2590,7 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                 def invoke(self) -> InvokeResource: ...
                 def openapi(self) -> OpenapiResource: ...
                 def operations(self) -> OperationsResource: ...
+                def responses(self) -> ResponsesResource: ...
 
             @typing.type_check_only
             class EvaluationItemsResource(googleapiclient.discovery.Resource):
@@ -3735,6 +3839,49 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                 def operations(self) -> OperationsResource: ...
 
             @typing.type_check_only
+            class InteractionsResource(googleapiclient.discovery.Resource):
+                def create(
+                    self,
+                    *,
+                    projectsId: str,
+                    locationsId: str,
+                    body: GenaiVertexV1CreateInteractionRequest,
+                    **kwargs: typing.Any,
+                ) -> GenaiVertexV1InteractionHttpRequest: ...
+                def createStream(
+                    self,
+                    *,
+                    projectsId: str,
+                    locationsId: str,
+                    body: GenaiVertexV1CreateInteractionRequest,
+                    **kwargs: typing.Any,
+                ) -> GenaiVertexV1InteractionStreamingEventHttpRequest: ...
+                def delete(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GenaiVertexV1DeleteInteractionResponseHttpRequest: ...
+
+            @typing.type_check_only
+            class InteractionsHttpResource(googleapiclient.discovery.Resource):
+                def cancel(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GoogleApiHttpBodyHttpRequest: ...
+                def create(
+                    self,
+                    *,
+                    parent: str,
+                    body: GenaiVertexV1CreateInteractionHttpRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleApiHttpBodyHttpRequest: ...
+                def get(
+                    self,
+                    *,
+                    name: str,
+                    lastEventId: str | None = ...,
+                    stream: bool | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleApiHttpBodyHttpRequest: ...
+
+            @typing.type_check_only
             class MemoryBanksResource(googleapiclient.discovery.Resource):
                 @typing.type_check_only
                 class MemoriesResource(googleapiclient.discovery.Resource):
@@ -4764,6 +4911,133 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                 def operations(self) -> OperationsResource: ...
 
             @typing.type_check_only
+            class MonitoredAgentsResource(googleapiclient.discovery.Resource):
+                @typing.type_check_only
+                class AnalyzedSessionsResource(googleapiclient.discovery.Resource):
+                    @typing.type_check_only
+                    class AnalyzedInvocationsResource(
+                        googleapiclient.discovery.Resource
+                    ):
+                        def get(
+                            self, *, name: str, **kwargs: typing.Any
+                        ) -> GoogleCloudAiplatformV1AnalyzedInvocationHttpRequest: ...
+                        def list(
+                            self,
+                            *,
+                            parent: str,
+                            pageSize: int | None = ...,
+                            pageToken: str | None = ...,
+                            **kwargs: typing.Any,
+                        ) -> GoogleCloudAiplatformV1ListAnalyzedInvocationsResponseHttpRequest: ...
+                        def list_next(
+                            self,
+                            previous_request: GoogleCloudAiplatformV1ListAnalyzedInvocationsResponseHttpRequest,
+                            previous_response: GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse,
+                        ) -> (
+                            GoogleCloudAiplatformV1ListAnalyzedInvocationsResponseHttpRequest
+                            | None
+                        ): ...
+
+                    def aggregate(
+                        self,
+                        *,
+                        parent: str,
+                        filter: str | None = ...,
+                        pageSize: int | None = ...,
+                        pageToken: str | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseHttpRequest: ...
+                    def aggregate_next(
+                        self,
+                        previous_request: GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseHttpRequest,
+                        previous_response: GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse,
+                    ) -> (
+                        GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseHttpRequest
+                        | None
+                    ): ...
+                    def get(
+                        self,
+                        *,
+                        name: str,
+                        view: typing.Literal[
+                            "ANALYZED_SESSION_VIEW_UNSPECIFIED",
+                            "ANALYZED_SESSION_VIEW_BASIC",
+                            "ANALYZED_SESSION_VIEW_FULL",
+                        ]
+                        | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudAiplatformV1AnalyzedSessionHttpRequest: ...
+                    def list(
+                        self,
+                        *,
+                        parent: str,
+                        filter: str | None = ...,
+                        orderBy: str | None = ...,
+                        pageSize: int | None = ...,
+                        pageToken: str | None = ...,
+                        view: typing.Literal[
+                            "ANALYZED_SESSION_VIEW_UNSPECIFIED",
+                            "ANALYZED_SESSION_VIEW_BASIC",
+                            "ANALYZED_SESSION_VIEW_FULL",
+                        ]
+                        | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> (
+                        GoogleCloudAiplatformV1ListAnalyzedSessionsResponseHttpRequest
+                    ): ...
+                    def list_next(
+                        self,
+                        previous_request: GoogleCloudAiplatformV1ListAnalyzedSessionsResponseHttpRequest,
+                        previous_response: GoogleCloudAiplatformV1ListAnalyzedSessionsResponse,
+                    ) -> (
+                        GoogleCloudAiplatformV1ListAnalyzedSessionsResponseHttpRequest
+                        | None
+                    ): ...
+                    def analyzedInvocations(self) -> AnalyzedInvocationsResource: ...
+
+                def clearTrainingData(
+                    self,
+                    *,
+                    name: str,
+                    body: GoogleCloudAiplatformV1ClearTrainingDataRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def disable(
+                    self,
+                    *,
+                    name: str,
+                    body: GoogleCloudAiplatformV1DisableMonitoredAgentRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def enable(
+                    self,
+                    *,
+                    name: str,
+                    body: GoogleCloudAiplatformV1EnableMonitoredAgentRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def get(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GoogleCloudAiplatformV1MonitoredAgentHttpRequest: ...
+                def list(
+                    self,
+                    *,
+                    parent: str,
+                    filter: str | None = ...,
+                    pageSize: int | None = ...,
+                    pageToken: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleCloudAiplatformV1ListMonitoredAgentsResponseHttpRequest: ...
+                def list_next(
+                    self,
+                    previous_request: GoogleCloudAiplatformV1ListMonitoredAgentsResponseHttpRequest,
+                    previous_response: GoogleCloudAiplatformV1ListMonitoredAgentsResponse,
+                ) -> (
+                    GoogleCloudAiplatformV1ListMonitoredAgentsResponseHttpRequest | None
+                ): ...
+                def analyzedSessions(self) -> AnalyzedSessionsResource: ...
+
+            @typing.type_check_only
             class NasJobsResource(googleapiclient.discovery.Resource):
                 @typing.type_check_only
                 class NasTrialDetailsResource(googleapiclient.discovery.Resource):
@@ -4997,6 +5271,13 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                     updateMask: str | None = ...,
                     **kwargs: typing.Any,
                 ) -> GoogleCloudAiplatformV1NotebookRuntimeTemplateHttpRequest: ...
+                def setDefault(
+                    self,
+                    *,
+                    parent: str,
+                    body: GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateRequest,
+                    **kwargs: typing.Any,
+                ) -> GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponseHttpRequest: ...
                 def setIamPolicy(
                     self,
                     *,
@@ -5404,6 +5685,38 @@ class AiplatformResource(googleapiclient.discovery.Resource):
             @typing.type_check_only
             class PublishersResource(googleapiclient.discovery.Resource):
                 @typing.type_check_only
+                class FilesResource(googleapiclient.discovery.Resource):
+                    def delete(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleCloudAiplatformV1DeleteFileResponseHttpRequest: ...
+                    def download(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleCloudAiplatformV1DownloadFileResponseHttpRequest: ...
+                    def download_media(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> BytesHttpRequest: ...
+                    def get(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleCloudAiplatformV1ClaudeFileHttpRequest: ...
+                    def list(
+                        self,
+                        *,
+                        parent: str,
+                        publishersId: str,
+                        limit: int | None = ...,
+                        page: str | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudAiplatformV1ListFilesResponseHttpRequest: ...
+                    def upload(
+                        self,
+                        *,
+                        parent: str,
+                        publishersId: str,
+                        body: GoogleCloudAiplatformV1CreateFileRequest,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudAiplatformV1ClaudeFileHttpRequest: ...
+
+                @typing.type_check_only
                 class ModelsResource(googleapiclient.discovery.Resource):
                     @typing.type_check_only
                     class InvokeResource(googleapiclient.discovery.Resource):
@@ -5416,6 +5729,15 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                             **kwargs: typing.Any,
                         ) -> GoogleApiHttpBodyHttpRequest: ...
 
+                    def batchEmbedContents(
+                        self,
+                        *,
+                        model: str,
+                        body: GoogleCloudAiplatformV1BatchEmbedContentsRequest,
+                        **kwargs: typing.Any,
+                    ) -> (
+                        GoogleCloudAiplatformV1BatchEmbedContentsResponseHttpRequest
+                    ): ...
                     def computeTokens(
                         self,
                         *,
@@ -5507,9 +5829,16 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                             deployedModelId: str | None = ...,
                             **kwargs: typing.Any,
                         ) -> GoogleApiHttpBodyHttpRequest: ...
+                        def delete(
+                            self, *, name: str, **kwargs: typing.Any
+                        ) -> GoogleApiHttpBodyHttpRequest: ...
+                        def get(
+                            self, *, name: str, **kwargs: typing.Any
+                        ) -> GoogleApiHttpBodyHttpRequest: ...
 
                     def responses(self) -> ResponsesResource: ...
 
+                def files(self) -> FilesResource: ...
                 def models(self) -> ModelsResource: ...
                 def v1(self) -> V1Resource: ...
 
@@ -6018,6 +6347,13 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                             **kwargs: typing.Any,
                         ) -> GoogleLongrunningOperationHttpRequest: ...
 
+                    def authorizeAccess(
+                        self,
+                        *,
+                        name: str,
+                        body: GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessRequest,
+                        **kwargs: typing.Any,
+                    ) -> GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessResponseHttpRequest: ...
                     def create(
                         self,
                         *,
@@ -6512,6 +6848,43 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                         **kwargs: typing.Any,
                     ) -> GoogleLongrunningOperationHttpRequest: ...
 
+                def create(
+                    self,
+                    *,
+                    parent: str,
+                    body: GoogleCloudAiplatformV1ServingProfile,
+                    servingProfileId: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleLongrunningOperationHttpRequest: ...
+                def delete(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GoogleProtobufEmptyHttpRequest: ...
+                def get(
+                    self, *, name: str, **kwargs: typing.Any
+                ) -> GoogleCloudAiplatformV1ServingProfileHttpRequest: ...
+                def list(
+                    self,
+                    *,
+                    parent: str,
+                    pageSize: int | None = ...,
+                    pageToken: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleCloudAiplatformV1ListServingProfilesResponseHttpRequest: ...
+                def list_next(
+                    self,
+                    previous_request: GoogleCloudAiplatformV1ListServingProfilesResponseHttpRequest,
+                    previous_response: GoogleCloudAiplatformV1ListServingProfilesResponse,
+                ) -> (
+                    GoogleCloudAiplatformV1ListServingProfilesResponseHttpRequest | None
+                ): ...
+                def patch(
+                    self,
+                    *,
+                    name: str,
+                    body: GoogleCloudAiplatformV1ServingProfile,
+                    updateMask: str | None = ...,
+                    **kwargs: typing.Any,
+                ) -> GoogleCloudAiplatformV1ServingProfileHttpRequest: ...
                 def operations(self) -> OperationsResource: ...
 
             @typing.type_check_only
@@ -6810,6 +7183,44 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                 ) -> GoogleCloudAiplatformV1StudyHttpRequest: ...
                 def operations(self) -> OperationsResource: ...
                 def trials(self) -> TrialsResource: ...
+
+            @typing.type_check_only
+            class TaskStoresResource(googleapiclient.discovery.Resource):
+                @typing.type_check_only
+                class OperationsResource(googleapiclient.discovery.Resource):
+                    def cancel(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleProtobufEmptyHttpRequest: ...
+                    def delete(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleProtobufEmptyHttpRequest: ...
+                    def get(
+                        self, *, name: str, **kwargs: typing.Any
+                    ) -> GoogleLongrunningOperationHttpRequest: ...
+                    def list(
+                        self,
+                        *,
+                        name: str,
+                        filter: str | None = ...,
+                        pageSize: int | None = ...,
+                        pageToken: str | None = ...,
+                        returnPartialSuccess: bool | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> GoogleLongrunningListOperationsResponseHttpRequest: ...
+                    def list_next(
+                        self,
+                        previous_request: GoogleLongrunningListOperationsResponseHttpRequest,
+                        previous_response: GoogleLongrunningListOperationsResponse,
+                    ) -> GoogleLongrunningListOperationsResponseHttpRequest | None: ...
+                    def wait(
+                        self,
+                        *,
+                        name: str,
+                        timeout: str | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> GoogleLongrunningOperationHttpRequest: ...
+
+                def operations(self) -> OperationsResource: ...
 
             @typing.type_check_only
             class TensorboardsResource(googleapiclient.discovery.Resource):
@@ -7496,6 +7907,9 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                 updateMask: str | None = ...,
                 **kwargs: typing.Any,
             ) -> GoogleLongrunningOperationHttpRequest: ...
+            def agentAnomalyDetectionScopes(
+                self,
+            ) -> AgentAnomalyDetectionScopesResource: ...
             def agents(self) -> AgentsResource: ...
             def batchPredictionJobs(self) -> BatchPredictionJobsResource: ...
             def cachedContents(self) -> CachedContentsResource: ...
@@ -7514,6 +7928,8 @@ class AiplatformResource(googleapiclient.discovery.Resource):
             def hyperparameterTuningJobs(self) -> HyperparameterTuningJobsResource: ...
             def indexEndpoints(self) -> IndexEndpointsResource: ...
             def indexes(self) -> IndexesResource: ...
+            def interactions(self) -> InteractionsResource: ...
+            def interactionsHttp(self) -> InteractionsHttpResource: ...
             def memoryBanks(self) -> MemoryBanksResource: ...
             def metadataStores(self) -> MetadataStoresResource: ...
             def migratableResources(self) -> MigratableResourcesResource: ...
@@ -7521,6 +7937,7 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                 self,
             ) -> ModelDeploymentMonitoringJobsResource: ...
             def models(self) -> ModelsResource: ...
+            def monitoredAgents(self) -> MonitoredAgentsResource: ...
             def nasJobs(self) -> NasJobsResource: ...
             def notebookExecutionJobs(self) -> NotebookExecutionJobsResource: ...
             def notebookRuntimeTemplates(self) -> NotebookRuntimeTemplatesResource: ...
@@ -7544,6 +7961,7 @@ class AiplatformResource(googleapiclient.discovery.Resource):
             def skills(self) -> SkillsResource: ...
             def specialistPools(self) -> SpecialistPoolsResource: ...
             def studies(self) -> StudiesResource: ...
+            def taskStores(self) -> TaskStoresResource: ...
             def tensorboards(self) -> TensorboardsResource: ...
             def trainingPipelines(self) -> TrainingPipelinesResource: ...
             def tuningJobs(self) -> TuningJobsResource: ...
@@ -7556,6 +7974,7 @@ class AiplatformResource(googleapiclient.discovery.Resource):
             *,
             name: str,
             body: GoogleCloudAiplatformV1CacheConfig,
+            updateMask: str | None = ...,
             **kwargs: typing.Any,
         ) -> GoogleLongrunningOperationHttpRequest: ...
         def locations(self) -> LocationsResource: ...
@@ -7926,6 +8345,13 @@ class AiplatformResource(googleapiclient.discovery.Resource):
                     self, *, name: str, timeout: str | None = ..., **kwargs: typing.Any
                 ) -> GoogleLongrunningOperationHttpRequest: ...
 
+            def authorizeAccess(
+                self,
+                *,
+                name: str,
+                body: GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessRequest,
+                **kwargs: typing.Any,
+            ) -> GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessResponseHttpRequest: ...
             def create(
                 self,
                 *,
@@ -8345,6 +8771,40 @@ class AiplatformResource(googleapiclient.discovery.Resource):
         def trials(self) -> TrialsResource: ...
 
     @typing.type_check_only
+    class TaskStoresResource(googleapiclient.discovery.Resource):
+        @typing.type_check_only
+        class OperationsResource(googleapiclient.discovery.Resource):
+            def cancel(
+                self, *, name: str, **kwargs: typing.Any
+            ) -> GoogleProtobufEmptyHttpRequest: ...
+            def delete(
+                self, *, name: str, **kwargs: typing.Any
+            ) -> GoogleProtobufEmptyHttpRequest: ...
+            def get(
+                self, *, name: str, **kwargs: typing.Any
+            ) -> GoogleLongrunningOperationHttpRequest: ...
+            def list(
+                self,
+                *,
+                name: str,
+                filter: str | None = ...,
+                pageSize: int | None = ...,
+                pageToken: str | None = ...,
+                returnPartialSuccess: bool | None = ...,
+                **kwargs: typing.Any,
+            ) -> GoogleLongrunningListOperationsResponseHttpRequest: ...
+            def list_next(
+                self,
+                previous_request: GoogleLongrunningListOperationsResponseHttpRequest,
+                previous_response: GoogleLongrunningListOperationsResponse,
+            ) -> GoogleLongrunningListOperationsResponseHttpRequest | None: ...
+            def wait(
+                self, *, name: str, timeout: str | None = ..., **kwargs: typing.Any
+            ) -> GoogleLongrunningOperationHttpRequest: ...
+
+        def operations(self) -> OperationsResource: ...
+
+    @typing.type_check_only
     class TensorboardsResource(googleapiclient.discovery.Resource):
         @typing.type_check_only
         class ExperimentsResource(googleapiclient.discovery.Resource):
@@ -8606,6 +9066,7 @@ class AiplatformResource(googleapiclient.discovery.Resource):
     def hyperparameterTuningJobs(self) -> HyperparameterTuningJobsResource: ...
     def indexEndpoints(self) -> IndexEndpointsResource: ...
     def indexes(self) -> IndexesResource: ...
+    def interactions(self) -> InteractionsResource: ...
     def media(self) -> MediaResource: ...
     def memoryBanks(self) -> MemoryBanksResource: ...
     def metadataStores(self) -> MetadataStoresResource: ...
@@ -8632,10 +9093,39 @@ class AiplatformResource(googleapiclient.discovery.Resource):
     def skills(self) -> SkillsResource: ...
     def specialistPools(self) -> SpecialistPoolsResource: ...
     def studies(self) -> StudiesResource: ...
+    def taskStores(self) -> TaskStoresResource: ...
     def tensorboards(self) -> TensorboardsResource: ...
     def trainingPipelines(self) -> TrainingPipelinesResource: ...
     def tuningJobs(self) -> TuningJobsResource: ...
     def v1(self) -> V1Resource: ...
+
+@typing.type_check_only
+class GenaiVertexV1DeleteInteractionResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GenaiVertexV1DeleteInteractionResponse: ...
+
+@typing.type_check_only
+class GenaiVertexV1InteractionHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GenaiVertexV1Interaction: ...
+
+@typing.type_check_only
+class GenaiVertexV1InteractionStreamingEventHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GenaiVertexV1InteractionStreamingEvent: ...
 
 @typing.type_check_only
 class GoogleApiHttpBodyHttpRequest(googleapiclient.http.HttpRequest):
@@ -8682,6 +9172,46 @@ class GoogleCloudAiplatformV1AgentHttpRequest(googleapiclient.http.HttpRequest):
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1Agent: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1AgentAnomalyDetectionScopeHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1AgentAnomalyDetectionScope: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1AnalyzedInvocationHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1AnalyzedInvocation: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1AnalyzedSessionHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1AnalyzedSession: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1AnnotationSpecHttpRequest(
@@ -8732,6 +9262,16 @@ class GoogleCloudAiplatformV1AugmentPromptResponseHttpRequest(
     ) -> GoogleCloudAiplatformV1AugmentPromptResponse: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1AuthorizeSandboxEnvironmentAccessResponse: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1BatchCreateTensorboardRunsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -8750,6 +9290,16 @@ class GoogleCloudAiplatformV1BatchCreateTensorboardTimeSeriesResponseHttpRequest
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1BatchCreateTensorboardTimeSeriesResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1BatchEmbedContentsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1BatchEmbedContentsResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1BatchImportEvaluatedAnnotationsResponseHttpRequest(
@@ -8806,6 +9356,14 @@ class GoogleCloudAiplatformV1CancelAsyncQueryReasoningEngineResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1CancelAsyncQueryReasoningEngineResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1ClaudeFileHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ClaudeFile: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1ComputeTokensResponseHttpRequest(
@@ -8882,6 +9440,16 @@ class GoogleCloudAiplatformV1DatasetVersionHttpRequest(
     ) -> GoogleCloudAiplatformV1DatasetVersion: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1DeleteFileResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1DeleteFileResponse: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1DeploymentResourcePoolHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -8910,6 +9478,16 @@ class GoogleCloudAiplatformV1DirectRawPredictResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1DirectRawPredictResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1DownloadFileResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1DownloadFileResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1EmbedContentResponseHttpRequest(
@@ -9200,6 +9778,16 @@ class GoogleCloudAiplatformV1LineageSubgraphHttpRequest(
     ) -> GoogleCloudAiplatformV1LineageSubgraph: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1ListAgentsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -9208,6 +9796,26 @@ class GoogleCloudAiplatformV1ListAgentsResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1ListAgentsResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1ListAnalyzedInvocationsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1ListAnalyzedSessionsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ListAnalyzedSessionsResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1ListAnnotationsResponseHttpRequest(
@@ -9460,6 +10068,16 @@ class GoogleCloudAiplatformV1ListFeaturestoresResponseHttpRequest(
     ) -> GoogleCloudAiplatformV1ListFeaturestoresResponse: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1ListFilesResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ListFilesResponse: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -9588,6 +10206,16 @@ class GoogleCloudAiplatformV1ListModelsResponseHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1ListModelsResponse: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1ListMonitoredAgentsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ListMonitoredAgentsResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1ListNasJobsResponseHttpRequest(
@@ -9770,6 +10398,16 @@ class GoogleCloudAiplatformV1ListSemanticGovernancePoliciesResponseHttpRequest(
     ) -> GoogleCloudAiplatformV1ListSemanticGovernancePoliciesResponse: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1ListServingProfilesResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ListServingProfilesResponse: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1ListSessionsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -9942,6 +10580,16 @@ class GoogleCloudAiplatformV1ModelEvaluationSliceHttpRequest(
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1ModelEvaluationSlice: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1MonitoredAgentHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1MonitoredAgent: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1NasJobHttpRequest(googleapiclient.http.HttpRequest):
@@ -10234,6 +10882,16 @@ class GoogleCloudAiplatformV1ScheduleHttpRequest(googleapiclient.http.HttpReques
     ) -> GoogleCloudAiplatformV1Schedule: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1SearchAgentsResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1SearchAgentsResponse: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1SearchDataItemsResponseHttpRequest(
     googleapiclient.http.HttpRequest
 ):
@@ -10306,12 +10964,32 @@ class GoogleCloudAiplatformV1SemanticGovernancePolicyEngineHttpRequest(
     ) -> GoogleCloudAiplatformV1SemanticGovernancePolicyEngine: ...
 
 @typing.type_check_only
+class GoogleCloudAiplatformV1ServingProfileHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1ServingProfile: ...
+
+@typing.type_check_only
 class GoogleCloudAiplatformV1SessionHttpRequest(googleapiclient.http.HttpRequest):
     def execute(
         self,
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleCloudAiplatformV1Session: ...
+
+@typing.type_check_only
+class GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponseHttpRequest(
+    googleapiclient.http.HttpRequest
+):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> GoogleCloudAiplatformV1SetDefaultNotebookRuntimeTemplateResponse: ...
 
 @typing.type_check_only
 class GoogleCloudAiplatformV1SpecialistPoolHttpRequest(
@@ -10526,3 +11204,11 @@ class GoogleProtobufEmptyHttpRequest(googleapiclient.http.HttpRequest):
         http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
         num_retries: int = 0,
     ) -> GoogleProtobufEmpty: ...
+
+@typing.type_check_only
+class BytesHttpRequest(googleapiclient.http.HttpRequest):
+    def execute(
+        self,
+        http: httplib2.Http | googleapiclient.http.HttpMock | None = None,
+        num_retries: int = 0,
+    ) -> bytes: ...

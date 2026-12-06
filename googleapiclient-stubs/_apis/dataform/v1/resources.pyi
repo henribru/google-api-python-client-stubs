@@ -124,6 +124,13 @@ class DataformResource(googleapiclient.discovery.Resource):
                         body: CompilationResult,
                         **kwargs: typing.Any,
                     ) -> CompilationResultHttpRequest: ...
+                    def createLongRunning(
+                        self,
+                        *,
+                        parent: str,
+                        body: CompilationResult,
+                        **kwargs: typing.Any,
+                    ) -> OperationHttpRequest: ...
                     def get(
                         self, *, name: str, **kwargs: typing.Any
                     ) -> CompilationResultHttpRequest: ...
@@ -301,6 +308,14 @@ class DataformResource(googleapiclient.discovery.Resource):
                         workspaceId: str | None = ...,
                         **kwargs: typing.Any,
                     ) -> WorkspaceHttpRequest: ...
+                    def createLongRunning(
+                        self,
+                        *,
+                        parent: str,
+                        body: Workspace,
+                        workspaceId: str | None = ...,
+                        **kwargs: typing.Any,
+                    ) -> OperationHttpRequest: ...
                     def delete(
                         self, *, name: str, **kwargs: typing.Any
                     ) -> EmptyHttpRequest: ...
